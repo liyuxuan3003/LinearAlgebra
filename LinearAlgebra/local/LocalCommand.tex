@@ -1,0 +1,14 @@
+\newcommand{\C}{\mathbb{C}}
+
+\DeclareMathOperator{\diag}{diag}
+
+\NewDocumentCommand{\matsymb}{smO{m}O{n}}
+{
+    \IfBooleanTF{#1}%
+    {%
+        \qty(#2)_{#3\times #4}
+    }%
+    {%
+        \qty(#2_{ij})_{#3\times #4}
+    }%
+}
