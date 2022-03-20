@@ -1,0 +1,535 @@
+\section{矩阵的分块法}
+对于行数和列数较多的矩阵，为了简化运算，我们通常会使用分块法，使得大矩阵的运算化为一系列小矩阵间的运算，同时也使得原先的大矩阵的结构显得简单且清晰。
+
+为了说明分块的方法，首先考虑以下的例子
+\begin{equation*}
+    \vb*{A}=
+    \left(
+        \begin{array}{c|cc}
+            a_{11}&a_{12}&a_{13}\\
+            a_{21}&a_{22}&a_{23}\\ \hline
+            a_{31}&a_{32}&a_{33}\\
+            a_{41}&a_{42}&a_{43}
+        \end{array}
+    \right)=
+    \begin{pmatrix}
+        \vb*{A}_{11}&\vb*{A}_{12}\\
+        \vb*{A}_{21}&\vb*{A}_{22}\\
+    \end{pmatrix}
+\end{equation*}
+其中的$\vb*{A}_{11},\vb*{A}_{12},\vb*{A}_{21},\vb*{A}_{22}$分别表示
+\begin{align*}
+    \vb*{A}_{11}=
+    \begin{pmatrix}
+        a_{11}\\
+        a_{21}
+    \end{pmatrix}
+    &\quad
+    \vb*{A}_{12}=
+    \begin{pmatrix}
+        a_{12}&a_{13}\\
+        a_{22}&a_{23}\\
+    \end{pmatrix}\\[2mm]
+    \vb*{A}_{21}=
+    \begin{pmatrix}
+        a_{31}\\
+        a_{41}
+    \end{pmatrix}
+    &\quad
+    \vb*{A}_{22}=
+    \begin{pmatrix}
+        a_{32}&a_{33}\\
+        a_{42}&a_{43}\\
+    \end{pmatrix}
+\end{align*}
+% 下面我们给出分块法的形式化定义。
+\begin{Definition}[分块矩阵]
+    设$\vb*{A}$为$m\times n$的矩阵，在矩阵$\vb*{A}$中
+    \begin{itemize}
+        \item 插入$r+1$条横线，分别置于$p_0,p_1,p_2,\cdots,p_r$行的下方，其中$p_0=0$且$p_r=m$，这两者分别代表矩阵$\vb*{A}_{m\times n}$的上下边界，这一系列的横线会将矩阵在横向上分为$r$块。
+        \item 插入$s\hspace{1.2pt}+1$条竖线，分别置于$q_0\hspace{1pt},q_1\hspace{1pt},q_2\hspace{1pt},\cdots,q_s\hspace{0.5pt}$列的右方，其中$q_0=0$且$q_s=n$\hspace{1pt}，这两者分别代表矩阵$\vb*{A}_{m\times n}$的左右边界，这一系列的竖线会将矩阵在纵向上分为$s$块。
+    \end{itemize}
+    这一系列的横线和竖线将矩阵$\vb*{A}$分为$r\times n$块，其中我们将$p_i,p_{i-1},q_j,q_{j-1}$围成的元素所构成的子矩阵，记为$A_{ij}$，称为矩阵$\vb*{A}$的\uwave{子块}，其具有$p_i-p_{i-1}$行和$q_j-q_{j-1}$列。
+
+    我们可以以子块的形式表示矩阵
+    \begin{Equation}[分块矩阵]
+        \vb*{A}=\begin{pmatrix}
+            \vb*{A}_{11}&\cdots&\vb*{A}_{1s}\\
+            \vdots&\ddots&\vdots\\
+            \vb*{A}_{r1}&\cdots&\vb*{A}_{rs}\\
+        \end{pmatrix}=\qty(\vb*{A_{ij}})_{r\times s}
+    \end{Equation}
+    这种形式上以子块为元素表示的矩阵称为\uwave{分块矩阵}，这种表示方法称为\uwave{分块法}。
+\end{Definition}
+
+\Refx{定义}{分块矩阵}较为抽象，我们通过下图再做一些解释
+\begin{Figure}{分块矩阵示例}
+    \begin{tikzpicture}[scale=0.95]
+    \newcommand{\pline}[2]
+    {
+        \draw (-0.15,-#1)--(9,-#1);
+        \draw[->] (-0.8,-#1)--(-0.3,-#1);
+        \node[left] at (-0.8,-#1) {$#2$};
+    }
+    \newcommand{\qline}[2]
+    {
+        \draw (#1,0.15)--(#1,-9);
+        \draw[->] (#1,0.8)--(#1,0.3);
+        \node[above] at (#1,0.8) {$#2$};
+    }
+    \foreach \i in {0.5,1.5,2.5,...,8.5}
+    {
+        \foreach \j in {0.5,1.5,2.5,...,8.5}
+        {
+            \node at (\j,-\i) {$a_{\fpeval{\i+0.5}\fpeval{\j+0.5}}$};
+        }
+    }
+    \pline{0}{p_0=0}
+    \pline{3}{p_1=3}
+    \pline{7}{p_2=7}
+    \pline{9}{p_3=9}
+    \qline{0}{q_0=0}
+    \qline{5}{q_1=5}
+    \qline{7}{q_2=7}
+    \qline{9}{q_3=9}
+
+    \draw[fill=red!50!white] (5,-7) circle (0.05);
+
+    \draw[->] (4,-9.5)--(4,-6);
+    \node[below] at (4,-9.5){$\vb*{A}_{21}$};
+    \draw[gray] (0,-9)--(0,-11);
+    \draw[gray] (5,-9)--(5,-11);
+    \draw[gray,<->] (0,-10.5)--(5,-10.5);
+    \node[below,gray] at (2.5,-10.5) {$q_1-q_0=5$};
+    \node[above,gray] at (2.5,-10.5) {\small 列数};
+
+    \draw[gray] (9,-3)--(11,-3);
+    \draw[gray] (9,-7)--(11,-7);
+    \draw[gray,<->] (10.0,-3)--(10.0,-7);
+    \node[above,gray,rotate=90] at (10.0,-5) {\small 行数};
+    \node[below,gray,rotate=90] at (10.0,-5) {$p_2-p_1=4$};
+    \end{tikzpicture}
+\end{Figure}
+\Refx{图}{分块矩阵示例}中可以看出
+\begin{itemize}
+    \item 同一行的子块，行数相同。例如第$i$行的子块$\vb*{A}_{i1},\vb*{A}_{i2},\cdots,\vb*{A}_{is}$，行数均为$p_{i}-p_{i-1}$。
+    \item 同一列的子块，列数相同。例如第$j$列的子块$\vb*{A}_{1j},\vb*{A}_{2j},\cdots,\vb*{A}_{rj}$，列数均为$q_{j}-q_{j-1}$。
+    \item 子块$A_{xy}$中\footnote{子块和元素的一般项的下标序号通常都用$i,j$，这里由于同时要使用两者，因此将子块的下标序号改用$x,y$。}的元素$a_{ij}$，行序号$p_{x-1}<i\leq p_x$，列序号$q_{y-1}<j\leq q_y$。
+\end{itemize}
+在分块矩阵表示中，通常我们会将上下边界$p_0,p_m$和左右边界$q_0,q_n$省略不画。
+
+在矩阵的分块法中，有两类特殊情况
+\begin{enumerate}
+    \item 若$r=s=1$，那么矩阵以整体作为一个分块。
+    \item 若$r=m,s=n$，那么矩阵的每个元素都构成了一个$1\times 1$的分块。
+\end{enumerate}
+由此可见，以分块表示矩阵和以元素表示矩阵之间并没有严格的界限，后者可以视为前者在每一分块矩阵均为$1\times 1$时的特殊情况。矩阵的分块表示法才是矩阵更一般的表示法。
+
+\subsection{分块矩阵的运算法则}
+下面我们不加证明的给出分块矩阵的运算法则。
+\begin{Theorem}[分块矩阵的加法]
+    设矩阵$\vb*{A},\vb*{B}$为$m\times n$的矩阵，且采取相同的分块法\footnote{对于两个行数列数相同的分块矩阵，如果两者的$r,s$相同，且对应的序列$p_0,p_1,\cdots,p_r$和$q_0,q_1,\cdots,q_s$相同，那么称两者的分块法相同，也就是说，相同的分块法不仅要求子块的总数目一致，每一对应位置的子块还要具有相同的尺寸。}，分别记为$\vb*{A}=(\vb*{A}_{ij})_{r\times s}$和$\vb*{B}=(\vb*{B}_{ij})_{r\times s}$，那么矩阵$\vb*{A}$和$\vb*{B}$的和等价于以下的分块矩阵
+    \begin{Equation}[分块矩阵的加法2]
+        \vb*{A}+\vb*{B}=(\vb*{A}_{ij}+\vb*{B}_{ij})_{r\times s}
+    \end{Equation}
+    也就是说，分块矩阵的加法，可以将分块视为元素相加。
+\end{Theorem}
+
+\begin{Theorem}[分块矩阵的数乘]
+    设数$\lambda$，设矩阵$\vb*{A}$为$m\times n$的矩阵，且采用分块法表示，并记为$\vb*{A}=(\vb*{A}_{ij})_{r\times s}$，那么数$\lambda$与矩阵$\vb*{A}$的数乘等价于以下的分块矩阵
+    \begin{Equation}[分块矩阵的数乘]
+        \lambda\vb*{A}=(\lambda\vb*{A}_{ij})_{r\times s}
+    \end{Equation}
+    也就是说，分块矩阵的数乘，可以将分块视为元素与数相乘。
+\end{Theorem}
+
+\begin{Theorem}[分块矩阵的乘法]
+    设矩阵$\vb*{A},\vb*{B}$分别为$m\times v$和$v\times n$的矩阵，且其分块满足
+    \begin{center}
+        \begin{tabular}{llll}
+            $\vb*{A}_{m\times v}$的行划分&$p_0,p_1,p_2,\cdots,p_r$\qquad\qquad&
+            $\vb*{B}_{v\times n}$的行划分&$y_0,y_1,y_2,\cdots,y_t$\\
+            $\vb*{A}_{m\times v}$的列划分&$y_0,y_1,y_2,\cdots,y_t$\qquad&
+            $\vb*{B}_{v\times n}$的列划分&$q_0,q_1,q_2,\cdots,q_s$
+        \end{tabular}
+    \end{center}
+    即$\vb*{A}$的列划分应与$\vb*{B}$的行划分相同，这一点总是可以实现的，因为$\vb*{A}$的列数和$\vb*{B}$的行数相同，将分块矩阵$\vb*{A}_{m\times v}$和$\vb*{B}_{v\times n}$分别记为$\vb*{A}=(\vb*{A}_{ij})_{r\times t}$和$\vb*{B}=(\vb*{B}_{ij})_{t\times s}$。
+
+    那么矩阵$\vb*{A}$和$\vb*{B}$的积等价于以下的分块矩阵
+    \begin{Equation}[分块矩阵的积]
+        \vb*{A}\vb*{B}=\qty(\Sum{k=1}{t}{\vb*{A}_{ik}\vb*{B}_{kj}})_{r\times s}
+    \end{Equation}
+    也就是说，分块矩阵的乘法，可以将分块视为元素相乘。
+\end{Theorem}
+\begin{Proof}
+    关于定理做一些简要说明，式\ref{式:分块矩阵的积}中的矩阵乘法$\vb*{A}_{ik}\vb*{B}_{kj}$总是可以进行的，因为$\vb*{A}$的列划分与$\vb*{B}$的行划分相同，因此$\vb*{A}_{ik}$的列数和$\vb*{B}_{kj}$的行数均为$y_{k}-y_{k-1}$，故可以相乘。
+\end{Proof}
+\begin{Theorem}[分块矩阵的转置]
+    设矩阵$\vb*{A}$为$m\times n$的分块矩阵，且$\vb*{A}=(\vb*{A}_{ij})_{r\times s}$。
+
+    那么矩阵$\vb*{A}$的转置等价于以下的分块矩阵
+    \begin{Equation}[分块矩阵的转置]
+        \vb*{A}^T=(\vb*{A}_{ij}^T)_{s\times r}
+    \end{Equation}
+    也就是说，分块矩阵的转置，在将分块视为元素随整个矩阵转置时，分块自身也要转置。
+\end{Theorem}
+
+分块矩阵与普通矩阵的运算是相似的，只不过分块矩阵中的元素不再是“数”而是“子块”，且元素层面的运算由“数的运算”更换为对应的“矩阵的运算”，整体规则是完全相同的。
+
+分块矩阵中唯一需要注意的是转置运算，在分块矩阵中，元素随矩阵整体转置后自身也需要转置，这一点在普通矩阵中是无法被察觉的，因为普通矩阵的元素是数，而数的转置\footnote{数可以视为一个$1\times 1$的矩阵。}即为其自身，因此先前我们在讨论普通矩阵的转置时从未提到过元素本身还要发生什么变化。
+
+从连续过渡的观点看，我们可以认为普通矩阵转置时，每个元素也发生了一次没有实际效果的隐式转置，这样普通矩阵的转置运算和分块矩阵的转置运算就完全一致了。
+
+分块矩阵在大矩阵的运算中是十分有效的工具，例如对于矩阵
+\begin{equation*}
+    \vb*{A}=
+    \left(
+        \begin{array}{cc|cc}
+            0&0&1&2\\
+            0&0&3&4\\ \hline
+            1&2&1&0\\
+            3&4&0&1\\
+        \end{array}
+    \right)=
+    \begin{pmatrix}
+        \vb*{O}&\vb*{B}\\
+        \vb*{B}&\vb*{E}
+    \end{pmatrix}
+\end{equation*}
+其平方可以运用\Refx{定理}{分块矩阵的乘法}表示为
+\begin{equation*}
+    \vb*{A}^2=
+    \begin{pmatrix}
+        \vb*{O}&\vb*{B}\\
+        \vb*{B}&\vb*{E}
+    \end{pmatrix}
+    \begin{pmatrix}
+        \vb*{O}&\vb*{B}\\
+        \vb*{B}&\vb*{E}
+    \end{pmatrix}=
+    \begin{pmatrix}
+        \vb*{O}\vb*{O}+\vb*{B}\vb*{B}&\vb*{O}\vb*{B}+\vb*{B}\vb*{E}\\
+        \vb*{E}\vb*{O}+\vb*{E}\vb*{B}&\vb*{B}\vb*{B}+\vb*{E}\vb*{E}
+    \end{pmatrix}
+\end{equation*}
+关注到$\vb*{O}\vb*{O}=\vb*{O},~\vb*{E}\vb*{E}=\vb*{E},~\vb*{O}\vb*{B}=\vb*{B}\vb*{O}=\vb*{O},~\vb*{E}\vb*{B}=\vb*{B}\vb*{E}=\vb*{B}$，记$\vb*{B}\vb*{B}=\vb*{B}^2$，且
+\begin{equation*}
+    \vb*{B}^2=
+    \begin{pmatrix}
+        1&2\\
+        3&4
+    \end{pmatrix}
+    \begin{pmatrix}
+        1&2\\
+        3&4
+    \end{pmatrix}=
+    \begin{pmatrix}
+        8&10\\
+        15&23
+    \end{pmatrix}
+\end{equation*}
+因此
+\begin{equation*}
+    \vb*{A}^2=\begin{pmatrix}
+        \vb*{B}^2&\vb*{B}\\
+        \vb*{B}\hphantom{^2}&\vb*{B}^2+\vb*{E}
+    \end{pmatrix}=\left(\begin{array}{cc|cc}
+        7&10&1&2\\
+        15&22&3&4\\ \hline
+        1&2&8&10\\
+        3&4&15&23\\
+    \end{array}\right)
+\end{equation*}
+由此可见，当矩阵中包含“零矩阵”，“单位矩阵”这样的特殊分块以及出现重复的分块（例如该例子中的$\vb*{B}$出现了两次）时，通过分块矩阵进行乘法运算会大大简化运算的复杂程度。
+
+\subsection{分块矩阵与行列向量}
+我们常通过小写字母$\vb*{\alpha},\vb*{\beta},\vb*{\gamma}$表示列向量，而用其转置$\vb*{\alpha}^T,\vb*{\beta}^T,\vb*{\gamma}^T$表示行向量。
+
+% 下面给出一对非常重要的列向量和行向量。
+\begin{Definition}[单位列向量]
+    记$\vb*{e}_i$为一个$m$维列向量，其第$i$个元素为$1$，其余元素为$0$。
+    \begin{Equation}[单位列向量]
+        \vb*{e}_i=\begin{pmatrix}
+            0\\
+            0\\
+            \vdots\\
+            1\\
+            \vdots\\
+            0
+        \end{pmatrix}_{m\times 1}
+    \end{Equation}
+    其中$\vb*{e}_i$称为$m$维\uwave{单位列向量}，而列向量组$\vb*{e}_1,\vb*{e}_2,\cdots,\vb*{e}_m$称为$\R^{m\times 1}$的\uwave{标准单位向量组}。
+\end{Definition}
+
+\begin{Definition}[单位行向量]
+    记$\vb*{e}_j^T$为一个$n$维行向量，其第$j$个元素为$1$，其余元素为$0$。
+    \begin{Equation}[单位行向量]
+        \vb*{e}^T_j=\begin{pmatrix}
+            0&0&\cdots&1&\cdots&0
+        \end{pmatrix}_{1\times n}
+    \end{Equation}
+    其中$\vb*{e}_j^T$称为$n$维\uwave{单位行向量}，而行向量组$\vb*{e}_1^T,\vb*{e}_2^T,\cdots,\vb*{e}_m^T$称为$\R^{1\times n}$的\uwave{标准单位向量组}。
+\end{Definition}
+\Refx{定义}{单位列向量}和\Refx{定义}{单位行向量}给出的列向量和行向量是非常重要的，应当指出，对于两个$s$维的单位列向量$\vb*{e}_k$和单位行向量$\vb*{e}_k^T$，后者确实是前者的转置，这也是的为何我们可以使用相同的字母$\vb*{e}$来同时表示单位行向量和单位列向量，而不会引发冲突。
+
+\begin{Definition}[矩阵的按列和按行分块]
+    设$\vb*{A}$是一个$m\times n$的矩阵。
+
+    记以下的分块矩阵，为矩阵$\vb*{A}$的\uwave{按列分块}
+    \begin{Equation}[矩阵的按列分块]
+        \vb*{A}=
+        \left(
+            \begin{array}{c|c|c|c}
+                a_{11}&a_{12}&\cdots&a_{1n}\\
+                a_{21}&a_{22}&\cdots&a_{2n}\\
+                \vdots&\vdots&\ddots&\vdots\\
+                a_{m1}&a_{m2}&\cdots&a_{mn}
+            \end{array}
+        \right)=
+        \begin{pmatrix}
+            \vb*{\beta}_1&\vb*{\beta}_2&\cdots&\vb*{\beta}_n
+        \end{pmatrix}\qquad
+        \vb*{\beta}_j=
+        \begin{pmatrix}
+            a_{1j}\\
+            a_{2j}\\
+            \vdots\\
+            a_{mj}
+        \end{pmatrix}
+    \end{Equation}
+    记以下的分块矩阵，为矩阵$\vb*{A}$的\uwave{按行分块}
+    \begin{Equation}[矩阵的按行分块]
+        \vb*{A}=
+        \left(
+            \begin{array}{cccc}
+                a_{11}&a_{12}&\cdots&a_{1n}\\ \hline
+                a_{21}&a_{22}&\cdots&a_{2n}\\ \hline
+                \vdots&\vdots&\ddots&\vdots\\ \hline
+                a_{m1}&a_{m2}&\cdots&a_{mn}
+            \end{array}
+        \right)=
+        \begin{pmatrix}
+            \vb*{\alpha}_{1}^T\\
+            \vb*{\alpha}_{2}^T\\
+            \vdots\\
+            \vb*{\alpha}_{m}^T
+        \end{pmatrix}
+        \qquad
+        \vb*{\alpha}_{i}^T=
+        \begin{pmatrix}
+            a_{i1}&
+            a_{i2}&
+            \cdots&
+            a_{in}
+        \end{pmatrix}
+    \end{Equation}
+    在式\ref{式:矩阵的按行分块}和式\ref{式:矩阵的按列分块}中，$\vb*{\alpha}_i^T$代表第$i$行的行向量，$\vb*{\beta}_j$代表第$j$列的列向量。
+\end{Definition}
+\Refx{定义}{矩阵的按列和按行分块}中，应注意矩阵的行向量和列向量选取了不同的小写希腊字母$\vb*{\alpha}^T,\vb*{\beta}$，这是因为对于一般的矩阵而言，其对应列的列向量的转置尽管在实质上是一个行向量，但并不是矩阵对应行的行向量，因此$\vb*{\alpha}^T,\vb*{\alpha},\vb*{\beta}^T,\vb*{\beta}$事实上代表四个不同的向量
+\begin{Table}{矩阵的行向量和列向量的辨析}{|c|c|c|}
+    \hline
+    源&\qquad\qquad 实质是行向量\qquad\qquad\qquad&\qquad\qquad 实质是列向量\qquad\qquad\qquad\\ \hline
+    第$i$行的行向量$\vb*{\alpha}_i^T$&
+    $\vb*{\alpha}_{i}^T=
+    \begin{pmatrix}
+        a_{i1}&
+        a_{i2}&
+        \cdots&
+        a_{in}
+    \end{pmatrix}_{1\times n}$&
+    $\vb*{\alpha}_{i}=
+    \begin{pmatrix}
+        a_{i1}\\
+        a_{i2}\\
+        \vdots\\
+        a_{in}
+    \end{pmatrix}_{1\times m}$\\
+    $\longrightarrow$&第$i$行的行向量&第$i$行的行向量的转置\\ \hline
+    第$j$行的行向量$\vb*{\beta}_j$&
+    $\vb*{\beta}_{j}^T=
+    \begin{pmatrix}
+        a_{1j}&
+        a_{2j}&
+        \cdots&
+        a_{mj}
+    \end{pmatrix}_{n\times 1}$&
+    $\vb*{\beta}_{j}=
+    \begin{pmatrix}
+        a_{1j}\\
+        a_{2k}\\
+        \vdots\\
+        a_{mj}
+    \end{pmatrix}_{m\times 1}$\\
+    $\longrightarrow$&第$j$列的列向量的转置&第$j$列的列向量\\ \hline
+\end{Table}
+\Refx{表}{矩阵的行向量和列向量的辨析}揭示了记号$\vb*{\alpha}^T,\vb*{\alpha},\vb*{\beta}^T,\vb*{\beta}$的关系。
+
+根据\Refx{定理}{分块矩阵的转置}，矩阵的转置，等于其各个行向量的转置构成的矩阵
+\begin{Equation}
+    \vb*{A}_{m\times n}^T=
+    \begin{pmatrix}
+        \vb*{\alpha}_{1}^T\\
+        \vb*{\alpha}_{2}^T\\
+        \vdots\\
+        \vb*{\alpha}_{m}^T
+    \end{pmatrix}^T_{m\times 1}=
+    \begin{pmatrix}
+        \vb*{\alpha}_1&\vb*{\alpha}_2&\cdots&\vb*{\alpha}_m
+    \end{pmatrix}_{1\times m}
+\end{Equation}
+根据\Refx{定理}{分块矩阵的转置}，矩阵的转置，等于其各个列向量的转置构成的矩阵
+\begin{Equation}
+    \vb*{A}_{m\times n}^T=
+    \begin{pmatrix}
+        \vb*{\beta}_1&\vb*{\beta}_2&\cdots&\vb*{\beta}_n
+    \end{pmatrix}_{1\times n}^T=
+    \begin{pmatrix}
+        \vb*{\beta}_{1}^T\\
+        \vb*{\beta}_{2}^T\\
+        \vdots\\
+        \vb*{\beta}_{n}^T
+    \end{pmatrix}_{n\times 1}
+\end{Equation}
+设$\vb*{A}$是一个$m\times n$的矩阵，那么当其左乘一个大小与之相适应的$n\times 1$\hspace{5pt}的单位列向量$\vb*{e}_{j}$时，这将会得到一个大小为$m\times 1$的列向量，该列向量恰为$\vb*{A}$的第$j$列的列向量，即
+\begin{Equation}
+    \vb*{A}\vb*{e}_{j}=\vb*{\beta}_{j}
+\end{Equation}
+设$\vb*{A}$是一个$m\times n$的矩阵，那么当其右乘一个大小与之相适应的$1\times m$的单位行向量$\vb*{e}_{i}^T$时，这将会得到一个大小为$1\times n$的行向量，该行向量恰为$\vb*{A}$的第$i$行的行向量，即\footnote{因为
+$\vb*{A}\vb*{e}_{j}=
+(
+    \vb*{\beta}_1~\vb*{\beta}_2~\cdots~\vb*{\beta}_j~\cdots~\vb*{\beta}_n
+)
+\begin{pmatrix}
+    0\\
+    0\\
+    \vdots\\
+    1\\
+    \vdots\\
+    0
+\end{pmatrix}=\vb*{\beta}_{j}$
+，以及
+$\vb*{e}^T_i\vb*{A}=
+(
+    0~0~\cdots~1~\cdots~0
+)
+\begin{pmatrix}
+    \vb*{\alpha}_{1}^T\\
+    \vb*{\alpha}_{2}^T\\
+    \vdots\\
+    \vb*{\alpha}_{i}^T\\
+    \vdots\\
+    \vb*{\alpha}_{m}^T
+\end{pmatrix}=\vb*{\alpha}_i^T$。}
+\begin{Equation}
+    \vb*{e}^T_i\vb*{A}=\vb*{\alpha}_i^T
+\end{Equation}
+由于考虑到$a_{ij}=\vb*{e}_i^T\vb*{\beta}_j=\vb*{\alpha}_i^T\vb*{e}_j$，因此有下式成立
+\begin{Equation}
+    a_{ij}=\vb*{e}^T_i\qty(\vb*{A}\vb*{e}_j)
+    =(\vb*{e}_i^T\vb*{A})\vb*{e}_j
+\end{Equation}
+对于矩阵的乘法，我们也可以通过分块矩阵来理解，设$\vb*{A}=(a_{ij})_{m\times s}$，设$\vb*{B}=(b_{ij})_{s\times n}$。
+
+对$\vb*{A}$按行分块并记行向量为$\vb*{\alpha}_i^T$，对$\vb*{B}$按列分块并记列向量$\vb*{\beta}_j$，那么$\vb*{A}\vb*{B}$就可以记为
+\begin{Equation}[矩阵乘法的分块矩阵表示]
+    \vb*{A}\vb*{B}=
+    \begin{pmatrix}
+        \vb*{\alpha}_{1}^T\\
+        \vb*{\alpha}_{2}^T\\
+        \vdots\\
+        \vb*{\alpha}_{m}^T
+    \end{pmatrix}
+    \begin{pmatrix}
+        \vb*{\beta}_1&\vb*{\beta}_2&\cdots&\vb*{\beta}_n
+    \end{pmatrix}=
+    \begin{pmatrix}
+        \vb*{\alpha}_1^T\vb*{\beta}_1&\vb*{\alpha}_1^T\vb*{\beta}_2&\cdots&\vb*{\alpha}_1^T\vb*{\beta}_n\\
+        \vb*{\alpha}_2^T\vb*{\beta}_1&\vb*{\alpha}_2^T\vb*{\beta}_2&\cdots&\vb*{\alpha}_2^T\vb*{\beta}_n\\
+        \vdots&\vdots&\ddots&\vdots\\
+        \vb*{\alpha}_m^T\vb*{\beta}_1&\vb*{\alpha}_m^T\vb*{\beta}_2&\cdots&\vb*{\alpha}_m^T\vb*{\beta}_n\\
+    \end{pmatrix}_{m\times n}
+\end{Equation}
+式\ref{式:矩阵乘法的分块矩阵表示}就揭示了矩阵乘法“行向量乘列向量”的本质。
+
+式\ref{式:矩阵乘法的分块矩阵表示}的一个重要应用是证明下面的定理。
+
+\begin{Theorem}[矩阵为零矩阵的充要条件]
+    矩阵$\vb*{A}=\vb*{O}$的充分必要条件是$\vb*{A}^T\vb*{A}=\vb*{O}$。\footnote{此处假定$\vb*{A}$是实矩阵。}
+\end{Theorem}
+\begin{Proof}
+    定理的必要性是非常显然的，下面证明其充分性，已知$\vb*{A}^T\vb*{A}=\vb*{O}$，现欲证明$\vb*{A}=\vb*{O}$，设$\vb*{A}=(a_{ij})_{m\times n}$，将$\vb*{A}$按列分块为$A=(\vb*{\beta}_1~\vb*{\beta_2}~\cdots~\vb*{\beta_n})$，那么就有
+    \begin{equation*}
+        \vb*{A}^T\vb*{A}=
+        \begin{pmatrix}
+            \vb*{\beta}_1^T\\
+            \vb*{\beta}_2^T\\
+            \vdots\\
+            \vb*{\beta}_n^T\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vb*{\beta}_1&\vb*{\beta}_2&\cdots&\vb*{\beta}_n
+        \end{pmatrix}=
+        \begin{pmatrix}
+            \vb*{\beta}_1^T\vb*{\beta}_1&\vb*{\beta}_1^T\vb*{\beta}_2&\cdots&\vb*{\beta}_1^T\vb*{\beta}_n\\
+            \vb*{\beta}_2^T\vb*{\beta}_1&\vb*{\beta}_2^T\vb*{\beta}_2&\cdots&\vb*{\beta}_2^T\vb*{\beta}_n\\
+            \vdots&\vdots&\ddots&\vdots\\
+            \vb*{\beta}_n^T\vb*{\beta}_1&\vb*{\beta}_n^T\vb*{\beta}_2&\cdots&\vb*{\beta}_n^T\vb*{\beta}_n\\
+        \end{pmatrix}_{n\times n}
+    \end{equation*}
+    即矩阵$\vb*{A}^T\vb*{A}$的$(i,j)$元为$\vb*{\beta}_i^T\vb*{\beta}_j$，考虑到$\vb*{A}^T\vb*{A}=\vb*{O}$，因此就有
+    \begin{equation*}
+        \vb*{\beta}_i^T\vb*{\beta}_j=0\qquad i,j=1,2,\cdots,n
+    \end{equation*}
+    现在我们考虑$i,j$相等均为$k$的特殊情况
+    \begin{equation*}
+        \vb*{\beta}_k^T\vb*{\beta}_k=0\qquad k=1,2,\cdots,n
+    \end{equation*}
+    因此有
+    \begin{equation*}
+        \vb*{\beta}_k^T\vb*{\beta}_k=
+        \begin{pmatrix}
+            a_{1k}&a_{2k}&\cdots&a_{mk}
+        \end{pmatrix}
+        \begin{pmatrix}
+            a_{1k}\\
+            a_{2k}\\
+            \vdots\\
+            a_{mk}
+        \end{pmatrix}=a_{1k}^2+a_{2k}^2+\cdots+a_{mk}^2=0
+    \end{equation*}
+    由于$a_{ij}$均为实数，因此上式即
+    \begin{equation*}
+        a_{1k}=a_{2k}=\cdots=a_{mk}=0\qquad k=1,2,\cdots,n
+    \end{equation*}
+    由于$k$可以取遍$1,2,\cdots,n$，因此上式就相当于$a_{ij}=0$，故
+    \begin{equation*}
+        \vb*{A}=\vb*{O}
+    \end{equation*}
+    这就由$\vb*{A}^T\vb*{A}=\vb*{O}$证明了$\vb*{A}=\vb*{O}$。
+\end{Proof}
+
+在本节的最后，我们定义一种特殊的分块矩阵
+\begin{Definition}[准对角矩阵]
+    设$\vb*{A}$为$n$阶方阵，若$\vb*{A}$的分块矩阵只有在对角线上有非零子块，其余子块均为零矩阵，且在对角线上的子块$A_i~(i=1,2,\cdots,s)$均为方阵，即
+    \begin{Equation}
+        \vb*{A}=\begin{pmatrix}
+            \vb*{A}_1&\vb*{O}&\cdots&\vb*{O}\\
+            \vb*{O}&\vb*{A}_2&\cdots&\vb*{O}\\
+            \vdots&\vdots&\ddots&\vdots\\
+            \vb*{O}&\vb*{O}&\cdots&\vb*{A}_s\\
+        \end{pmatrix}
+    \end{Equation}
+    简记为
+    \begin{Equation}
+        \vb*{A}=\diag{(\vb*{A}_1,\vb*{A}_2,\cdots,\vb*{A}_s)}
+    \end{Equation}
+    那么将$\vb*{A}$称为\uwave{分块对角矩阵}或\uwave{准对角矩阵}。
+\end{Definition}
+对于$\vb*{A}=\diag(\vb*{A}_1,\vb*{A}_2,\cdots,\vb*{A}_s)$和$\vb*{B}=\diag(\vb*{B}_1,\vb*{B}_2,\cdots,\vb*{B}_s)$，有以下运算律
+\begin{enumerate}
+    \item $\vb*{A}+\vb*{B}=\diag(\vb*{A}_1+\vb*{B}_1,\vb*{A}_2+\vb*{B}_2,\cdots,\vb*{A}_s+\vb*{B}_s)$
+    \item $\vb*{A}\vb*{B}=\diag(\vb*{A}_1\vb*{B}_1,\vb*{A}_2\vb*{B}_2,\cdots,\vb*{A}_s\vb*{B}_s)$
+    \item $\vb*{A}^k=\diag(\vb*{A}_1^k,\vb*{A}_2^k,\cdots,\vb*{A}_s^k)$
+\end{enumerate}
+
+类似的，我们也可以形式化的定义\uwave{分块上三角矩阵}和\uwave{分块下三角矩阵}。

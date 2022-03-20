@@ -12,3 +12,48 @@
         \qty(#2_{ij})_{#3\times #4}
     }%
 }
+
+\newcommand{\A}{\vb*{A}}
+\newcommand{\B}{\vb*{B}}
+\newcommand{\E}{\vb*{E}}
+\newcommand{\vP}{\vb*{P}}
+\newcommand{\vL}{\vb*{\Lambda}}
+
+\makeatletter
+\def\sim@x@scale{.15}
+\def\sim@y@scale{.05}
+\def\sim@y@thick{.02}
+
+\newsavebox\sim@upper
+\newsavebox\sim@lower
+
+% extensible sim symbol
+\NewDocumentCommand{\xSim}{ O{} m }{%
+  \TextOrMath{%
+    \PackageError{TEST}{`\string\xSim` is valid in math mode only.}{}%
+  }{
+    % math mode only, hence no need to eliminate spaces
+    \sbox\sim@upper{\scriptsize$#2$}
+    \sbox\sim@lower{\scriptsize$#1$}
+    \pgfmathparse{min(max(\wd\sim@upper/1em, \wd\sim@lower/1em, 1.0), 1.5)}
+    \edef\sim@ratio{\pgfmathresult}
+    \def\sim@x {\sim@x@scale * \sim@ratio}
+    \def\sim@y {\sim@y@scale * \sim@ratio}
+    \def\sim@@y{\sim@y@thick * \sim@ratio}
+    \pgfmathparse{floor(max(\wd\sim@upper/1em, \wd\sim@lower/1em)) + 1}
+    \edef\sim@wd{\pgfmathresult em}
+    \mathrel{
+      \begin{tikzpicture}[baseline=-.7ex]
+        \filldraw[line width=.2pt] 
+          (0, 0)
+            .. controls +(\sim@x, \sim@y+\sim@@y) and +(-\sim@x, -\sim@y) .. 
+          +(\sim@wd, 0) 
+            node[midway, above] {\usebox\sim@upper} 
+            node[midway, below] {\usebox\sim@lower}
+            .. controls +(-\sim@x, -\sim@y-\sim@@y) and +(\sim@x, \sim@y) .. 
+          (0, 0);
+      \end{tikzpicture}
+    }
+  }%
+}
+\makeatother

@@ -450,7 +450,7 @@
     设纯量矩阵$k\vb*{E}$，其与任何同阶矩阵$\vb*{A}$均可交换。
 \end{Theorem}
 \begin{Proof}
-    我们知道，纯良矩阵$k\vb*{E}$可以视为数$k$与单位矩阵$\vb*{E}$的数乘。
+    我们知道，纯量矩阵$k\vb*{E}$可以视为数$k$与单位矩阵$\vb*{E}$的数乘。
 
     根据式\ref{式:单位矩阵的矩阵乘法}和\Refx{定理}{矩阵乘法运算的性质}
     \begin{equation*}
@@ -460,7 +460,7 @@
     因此就有$(k\vb*{E})\vb*{A}=\vb*{A}(k\vb*{E})$，根据\Refx{定义}{可交换矩阵}，$(k\vb*{E})$与$\vb*{A}$可交换。
 \end{Proof}
 
-\begin{Theorem}[对角矩阵的可交换下]
+\begin{Theorem}[对角矩阵的自交换性]
     设对角矩阵$\vb*{\Lambda}_{n\times n}$
     \begin{equation*}
         \vb*{\Lambda}=\diag(\lambda_1,\lambda_2,\cdots,\lambda_n)
@@ -592,10 +592,22 @@
     其中，$\vb*{A}$称为\uwave{系数矩阵}，$\vb*{x}$称为\uwave{未知列向量}，$\vb*{b}$称为\uwave{常数列向量}。
 
     当$\vb*{b}\neq\vb*{0}$式\ref{式:线性方程组矩阵表示2}称为\uwave{非齐次线性方程组}，当$\vb*{b}=\vb*{0}$式\ref{式:线性方程组矩阵表示2}称为\uwave{齐次线性方程组}\footnote{这里的$\vb*{0}$表示全为零的列向量，我们习惯将零矩阵$\vb*{O}$在其为列向量时改用记号$\vb*{0}$表示。}。
-    
-    我们将齐次线性方程组$\vb*{A}\vb*{x}=\vb*{0}$，称为系数矩阵$\vb*{A}$和未知列向量$\vb*{x}$与之相同的非齐次线性方程组$\vb*{A}\vb*{x}=\vb*{b}$的\uwave{导出组}。另外，如果某一列向量$\vb*{x}_0$满足
-    \begin{Equation}[线性方程组矩阵表示3]
-        \vb*{A}\vb*{X}_0=\vb*{B}
+
+    我们将系数矩阵$\vb*{A}$和常数列向量$\vb*{b}$拼接而成的矩阵$\vb*{B}$称为\uwave{增广矩阵}，即
+    \begin{Equation}[增广矩阵]
+        \vb*{B}=
+        \begin{pmatrix}
+            a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+            a_{21}&a_{21}&\cdots&a_{2n}&b_2\\
+            \vdots&\vdots&\ddots&\vdots&\vdots\\
+            a_{m1}&a_{m2}&\cdots&a_{mn}&b_n\\ 
+        \end{pmatrix}
     \end{Equation}
-    那么就称列向量$\vb*{X}_0$为线性方程组$\vb*{A}\vb*{X}=\vb*{B}$的\uwave{解}。
+    
+    我们将齐次线性方程组$\vb*{A}\vb*{x}=\vb*{0}$，称为系数矩阵$\vb*{A}$和未知列向量$\vb*{x}$与之相同的非齐次线性方程组$\vb*{A}\vb*{x}=\vb*{b}$的\uwave{导出组}。另外，如果某一列向量$\vb*{x}_0$可以满足
+    \begin{Equation}[线性方程组矩阵表示3]
+        \vb*{A}\vb*{x}_0=\vb*{b}
+    \end{Equation}
+    那么就称列向量$\vb*{x}_0$为线性方程组$\vb*{A}\vb*{x}=\vb*{B}$的\uwave{解}。
 \end{Definition}
+

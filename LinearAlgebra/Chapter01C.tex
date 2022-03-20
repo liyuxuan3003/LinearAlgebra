@@ -1,0 +1,565 @@
+\section{逆矩阵}
+在本章第一节中，我们已经引入了矩阵的加法、减法、乘法运算，那么现在的问题是，我们是否可以定义矩阵的除法，这个问题就相当于，我们能否找到矩阵的\uwave{乘法逆元}。
+\begin{Definition}[逆矩阵]
+    对于$n$阶矩阵$\vb*{A}$，如果存在一个$n$阶矩阵$\vb*{B}$，使得
+    \begin{Equation}[逆矩阵]
+        \vb*{A}\vb*{B}=\vb*{B}\vb*{A}=\vb*{E}
+    \end{Equation}
+    那么就称矩阵$\vb*{A}$是\uwave{可逆}的，并将矩阵$\vb*{B}$称为$\vb*{A}$的\uwave{逆矩阵}，简称\uwave{逆阵}。
+
+    如果矩阵$\vb*{A}$是可逆的，那么就称$\vb*{A}$是\uwave{可逆矩阵}，否则称$\vb*{A}$是\uwave{不可逆矩阵}。
+\end{Definition}
+\Refx{定义}{逆矩阵}定义了矩阵的乘法逆元，但讨论范围仅限于方阵，这是因为根据第一节中的\Refx{定义}{可交换矩阵}及其前序讨论，我们知道只有两个同阶方阵才可能满足式\ref{式:逆矩阵}所要求的$\vb*{A}\vb*{B}=\vb*{B}\vb*{A}$，因此只有对方阵我们才有可能讨论逆矩阵。
+
+\Refx{定义}{逆矩阵}中，并非所有的方阵都可以定义逆矩阵，例如
+\begin{Equation}
+    \vb*{A}=\begin{pmatrix}
+        1&0\\
+        0&0\\
+    \end{pmatrix}\qquad
+    \vb*{A}=\begin{pmatrix}
+        0&0\\
+        0&0\\
+    \end{pmatrix}
+\end{Equation}
+对于这两个矩阵$\vb*{A}$，我们就无法找到$\vb*{B}$使得$\vb*{A}\vb*{B}=\vb*{B}\vb*{A}=\vb*{E}$，因此这两个矩阵就不存在逆矩阵，因而称为不可逆矩阵，该示例也同时指出，\textbf{零矩阵是不可逆矩阵}。
+
+另外根据式\ref{式:单位矩阵的矩阵乘法}也指出
+\begin{Equation}[单位矩阵是可逆矩阵]
+    \vb*{E}\vb*{E}=\vb*{E}
+\end{Equation}
+这就说明，\textbf{单位矩阵是可逆矩阵且逆矩阵是其自身}，这就是单位矩阵\uwave{乘法幺元}的体现。
+
+\begin{Theorem}[逆矩阵的唯一性]
+    对于可逆矩阵$\vb*{A}$，其逆矩阵$\vb*{B}$唯一，记作$\vb*{A}^{-1}$，即
+    \begin{Equation}
+        \vb*{A}\vb*{A}^{-1}=\vb*{A}^{-1}\vb*{A}=\vb*{E}
+    \end{Equation}
+    该定理指出，\textbf{可逆矩阵的乘法逆元是唯一的}。
+\end{Theorem}
+\begin{Proof}
+    设$\vb*{B},\vb*{C}$均为$\vb*{A}$的逆矩阵
+    \begin{equation*}
+        \vb*{B}=\vb*{B}\vb*{E}\xlongequal{\text{$C$是$\vb*{A}$的逆矩阵}}\vb*{B}(\vb*{A}\vb*{C})\xlongequal{\text{乘法结合律}}(\vb*{B}\vb*{A})\vb*{C}\xlongequal{\text{$\vb*{B}$是$\vb*{A}$的逆矩阵}}\vb*{E}\vb*{C}=\vb*{C}
+    \end{equation*}
+    这就证明了逆矩阵$\vb*{B},\vb*{C}$相等，即$\vb*{A}$的逆矩阵唯一，故可以记作$\vb*{A}^{-1}$。
+\end{Proof}
+
+\begin{Theorem}[逆矩阵的单边性]
+    对于可逆矩阵$\vb*{A}$，若存在$\vb*{B}$使得
+    \begin{Equation}
+        \vb*{A}\vb*{B}=\vb*{E}\qquad\text{或}\qquad\vb*{B}\vb*{A}=\vb*{E}
+    \end{Equation}
+    那么就必有$\vb*{A}\vb*{B}=\vb*{B}\vb*{A}=\vb*{A}$成立，即$\vb*{B}=\vb*{A}^{-1}$。
+
+    该定理指出，\textbf{可逆矩阵的乘法不存在不同于其逆矩阵的右逆元和左逆元}。
+\end{Theorem}
+\begin{Proof}
+    我们以$\vb*{A}\vb*{B}=\vb*{E}$的条件为例证明，对于$\vb*{B}\vb*{A}=\vb*{E}$的情况可以完全类似的证明。
+
+    由于$\vb*{A}$是可逆的，那么就存在$\vb*{A}^{-1}$使得$\vb*{A}^{-1}A=\vb*{E}$
+    \begin{equation*}
+        \vb*{B}=\vb*{E}\vb*{B}\xlongequal{\vb*{A}^{-1}\vb*{A}=\vb*{E}}(\vb*{A}^{-1}\vb*{A})\vb*{B}\xlongequal{\text{乘法结合律}}\vb*{A}^{-1}(\vb*{A}\vb*{B})\xlongequal{\text{条件$\vb*{A}\vb*{B}=\vb*{E}$}}\vb*{A}^{-1}\vb*{E}=\vb*{A}^{-1}
+    \end{equation*}
+    这就证明了$\vb*{B}=\vb*{A}^{-1}$，即可逆矩阵的右乘法逆元必为其逆矩阵。
+\end{Proof}
+\Refx{定理}{逆矩阵的单边性}需要在已知$\vb*{A}$为可逆矩阵时才能使用，但事实上，这一条件是可以略去的，因为后续有理论可以证明，由$\vb*{A}\vb*{B}=\vb*{E}$可以推出$\vb*{A}$可逆。我们先不加证明的接受略去该条件的加强形式的定理，其在接下来证明逆矩阵的运算律时是非常实用。
+
+\begin{Theorem}[逆矩阵的运算律]
+    ~
+
+    \begin{enumerate}
+        \item 若$\vb*{A}$可逆，则$\vb*{A}^{-1}$也可逆，且$(\vb*{A}^{-1})^{-1}=\vb*{A}$
+        \item 若$\vb*{A}$可逆，则$\vb*{A}^T$\hspace{5pt}也可逆，且$(\vb*{A}^T)^{-1}=(\vb*{A}^{-1})^T$
+        \item 若$\vb*{A}$可逆，且数$\lambda\neq 0$，则$\lambda\vb*{A}$可逆，且$(\lambda\vb*{A})^{-1}=\lambda^{-1}\vb*{A}$
+        \item 若$\vb*{A}\vb*{B}$为同阶可逆矩阵，则$\vb*{A}\vb*{B}$可逆，且$(\vb*{A}\vb*{B})^{-1}=\vb*{B}^{-1}\vb*{A}^{-1}$
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    性质1证明如下，由于在$\vb*{A}\vb*{A}^{-1}=\vb*{A}^{-1}\vb*{A}=\vb*{E}$中，矩阵$\vb*{A}$和矩阵$\vb*{A}^{-1}$的地位对等，因此，其既可以说明$\vb*{A}$的逆矩阵为$\vb*{A}^{-1}$，也可以说明$\vb*{A}^{-1}$的逆矩阵为$\vb*{A}$，即$$(\vb*{A}^{-1})^{-1}=\vb*{A}$$
+    性质2证明如下，我们要证明$\vb*{A}^T$的逆矩阵为$(\vb*{A}^{-1})^T$
+    \begin{equation*}
+        \A^T(\A^{-1})^T\xlongequal{\text{转置的逆交换律}}(\A^{-1}\A)^T=\E^T=\E
+    \end{equation*}
+    性质3证明如下，我们要证明$\lambda\vb*{A}$的逆矩阵为$\lambda^{-1}\vb*{A}^{-1}$
+    \begin{equation*}
+        (\lambda\vb*{A})(\lambda^{-1}\vb*{A}^{-1})\xlongequal{\text{数乘结合律}}\lambda\lambda^{-1}(\vb*{A}\vb*{A}^{-1})=\vb*{A}\vb*{A}^{-1}=\E
+    \end{equation*}
+    性质4证明如下，我们要证明$\vb*{A}\vb*{B}$的逆矩阵为$\vb*{B}^{-1}\vb*{A}^{-1}$
+    \begin{equation*}
+        (\A\B)(\B^{-1}\A^{-1})\xlongequal{\text{乘法结合律}}\A(\B\B^{-1})\A^{-1}\xlongequal{\B\B^{-1}=\E}\vb*{A}\vb*{E}\vb*{A}^{-1}=\A\A^{-1}\xlongequal{\A\A^{-1}=\E}\E
+    \end{equation*}
+    这就证明了四条运算律。
+\end{Proof}
+\Refx{定理}{逆矩阵的运算律}的$(\A^T)^{-1}=(\A^{-1})^T$可以视为矩阵的求逆和转置可交换。
+
+\Refx{定理}{逆矩阵的运算律}与\Refx{定理}{矩阵转置运算的性质}的部分性质十分相似
+\begin{equation*}
+    \begin{cases}
+        (\A^{-1})^{-1}=\A\\
+        (\A\B)^{-1}=\B^{-1}\A^{-1}
+    \end{cases}
+    \qquad
+    \begin{cases}
+        (\A^T)^T=\A\\
+        (\A\B)^T=\B^T\A^T
+    \end{cases}
+\end{equation*}
+\Refx{定理}{逆矩阵的运算律}的的性质4指出，两个可逆矩阵$\A,\B$的乘积$\A\B$也是可逆的，由此可以说明，逆矩阵的对矩阵乘法运算封闭，先前的\Refx{定理}{矩阵乘法运算的性质}保证了矩阵乘法具有结合律，同时，可逆矩阵$\vb*{A}$也存在乘法幺元$\vb*{E}$和乘法逆元$\vb*{A}^{-1}$，因此
+\begin{center}
+    同一数域上的全体同阶可逆矩阵和矩阵乘法，构成一个群。
+\end{center}
+\Refx{定理}{逆矩阵的唯一性}和\Refx{定理}{逆矩阵的单边性}成立的深层次原因是，全体同阶可逆矩阵和矩阵乘法构成群，而群的一般性质包含“逆元唯一”和“左右逆元相等”。
+
+\begin{Theorem}[可逆矩阵的消去律]
+    若$\vb*{A}$是可逆矩阵。
+    
+    若有$\A\B=\A\vb*{C}$成立，则可以推出$\B=\vb*{C}$，即可逆矩阵满足左消去律。
+
+    若有$\B\A=\vb*{C}\A$成立，则可以推出$\B=\vb*{C}$，即可逆矩阵满足右消去律。
+\end{Theorem}
+\begin{Proof}
+    我们以已知$\vb*{A}\vb*{B}=\vb*{A}\vb*{C}$的情况为例证明，两侧同时左乘$\vb*{A}^{-1}$
+    \begin{equation*}
+        \A^{-1}\A\B=\A^{-1}\A\vb*{C}
+    \end{equation*}
+    由于矩阵和逆矩阵的积为单位矩阵
+    \begin{equation*}
+        \E\B=\E\vb*{C}
+    \end{equation*}
+    由于单位矩阵和任何矩阵的积仍为该矩阵
+    \begin{equation*}
+        \B=\vb*{C}
+    \end{equation*}
+    对于已知$\vb*{B}\vb*{A}=\vb*{C}\A$的情况，只要由左乘$\A^{-1}$改为右乘$\A^{-1}$即可类似证明。
+\end{Proof}
+\Refx{定理}{可逆矩阵的消去律}指出，等式两侧的可逆矩阵总是可以直接消去，即便与其相乘的不是可逆矩阵，该定理也反映了消去律和逆元存在性的密切关联。
+
+\Refx{定理}{可逆矩阵的消去律}的一个简单推论是，若$\A\B=\vb*{O}$且$\A$为可逆矩阵，那么我们就可以推定$\B=\vb*{O}$，这可以视为该定理在$\A\B=\A\vb*{C}$中$\vb*{C}=\vb*{O}$时的特殊情况\footnote{此时$\A\B=\A\vb*{O}$，又考虑到$\A\vb*{O}=\vb*{O}$，这就得到$\A\B=\vb*{O}$。}。
+
+当$\vb*{A}$可逆时，如果我们补充矩阵幂的定义
+\begin{Equation}[可逆矩阵的幂的定义扩充]
+    \vb*{A}^0=\E\qquad \vb*{A}^{-k}=(\vb*{A}^{-1})^k
+\end{Equation}
+这时式\ref{式:矩阵的幂运算律}中$\vb*{A}^{k}\vb*{A}^{t}=\vb*{A}^{k+t}~,~(\vb*{A}^{k})^{t}=\vb*{A}^{kt}$运算律中的正整数$k,t$就可以取整数了，最为直观的例证是$\A\A^{-1}=\E$和$(\A^{-1})^{-1}=\A$，两者分别有$1+(-1)=0$和$(-1)\cdot(-1)=1$。
+
+下面我们来看逆矩阵的一个应用，常常有这样一类问题，已知$\vb*{A}=\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}$，现求一个关于矩阵$\vb*{A}$的多项式，例如$\vb*{A}^3+\vb*{A}^2$，这就需要计算矩阵$\vb*{A}$的幂，但是我们知道，计算矩阵的幂是困难的，这需要通过尝试归纳规律，而通过逆矩阵，我们可以找到简便的计算方法。
+
+\begin{Definition}[矩阵多项式]
+    设$\vb*{A}$是$n$阶矩阵，将下式
+    \begin{Equation}[矩阵的多项式]
+        \varphi(\vb*{A})=a_0\E+a_1\A+a_2\A^2+\cdots+a_k\vb*{A}^k
+    \end{Equation}
+    定义为矩阵$\vb*{A}$的$k$次多项式，记为$\varphi(\vb*{A})$。
+\end{Definition}
+\begin{Theorem}[矩阵多项式的可交换性]
+    设$\vb*{A}$是$n$阶矩阵，设$\varphi_1(\vb*{A}),\varphi_2(\vb*{A})$是两个多项式，则
+    \begin{Equation}[矩阵多项式的可交换性]
+        \varphi_1(\vb*{A})\varphi_2(\vb*{A})=\varphi_2(\vb*{A})\varphi_1(\vb*{A})
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    证明是容易的，因为$\E,\A$可以分别视为$\A^0,\A^1$，因此两个矩阵多项式的乘积，实际就是一系列幂次$k$不同的$\vb*{A}^k$的和，多项式的相乘顺序，只会决定每一项中的$\vb*{A}^k$具体是由哪一多项式提供前半部分和后半部分，但是并不会改变幂次，因此可交换。
+\end{Proof}
+\Refx{定理}{矩阵多项式的可交换性}指出，关于矩阵$\vb*{A}$的多项式可以像普通的多项式那样，进行因式相乘或因式分解，例如$(\vb*{E}+\vb*{A})(\vb*{E}-\vb*{A})=\E^2-\A^2$和$(\vb*{E}+\vb*{A})^2=\vb*{E}^2+2\E\A+\A^2$。
+
+以上的定义和定理完成了准备工作，下面给出计算法则。
+\begin{Theorem}[矩阵多项式的计算法则]
+    设$\vb*{A}=\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}$，其中$\vb*{P}$是已知的可逆矩阵，而$\vb*{\Lambda}$是已知的对角矩阵，那么关于矩阵$\vb*{A}$的多项式$\varphi(\vb*{A})$存在以下的运算法则
+    \begin{Equation}[矩阵多项式的计算法则]
+        \varphi(\vb*{A})=\vb*{P}\varphi(\vb*{\Lambda})\vb*{P}^{-1}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    由于$\vb*{A}=\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}$，因此
+    \begin{equation*}
+        \vb*{A}^k
+        =(\vb*{P}\vb*{\Lambda}\vb*{P}^{-1})^k
+        =\overbrace{\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}\cdots\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}}^{\text{共$k$项相乘}}
+        \xlongequal[\text{$\vb*{\Lambda}$逐项幂次累积}]
+        {\text{$\vb*{P},\vb*{P}^{-1}$逐项相消}}
+        \vb*{P}\vb*{\Lambda}^k\vb*{P}^{-1}
+    \end{equation*}
+    因此就有
+    \begin{align*}
+        \varphi(\vb*{A})
+        &=a_0\vb*{E}+a_1\vb*{A}+a_2\vb*{A}^2+\cdots+a_k\vb*{A}^k\\
+        &=a_0\vb*{P}\E\vb*{P}^{-1}+a_1\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}+a_2\vb*{P}\vb*{\Lambda}^2\vb*{P}^{-1}+\cdots+a_k\vb*{P}\vb*{\Lambda}^k\vb*{P}^{-1}\\
+        &=\vb*{P}(a_0\vb*{E}+a_1\vb*{\Lambda}+a_2\vb*{\Lambda}^2+\cdots+a_k\vb*{\Lambda}^k)\vb*{P}^{-1}\\
+        &=\vb*{P}\varphi(\vb*{\Lambda})\vb*{P}^{-1}
+    \end{align*}
+    这就证明了式\ref{式:矩阵多项式的计算法则}的结论。
+\end{Proof}
+
+\Refx{定理}{矩阵多项式的计算法则}指出，当有$\vb*{A}=\vb*{P}\vb*{\Lambda}\vb*{P}^{-1}$，通过$\A^k=\vb*{P}\vb*{\Lambda}^k\vb*{P}^{-1}$，我们可以将关于$\vb*{A}$的多项式$\varphi(\vb*{A})$转换为计算$\varphi(\vb*{\Lambda})$，而后者相比之下是容易计算的，因为对于对角矩阵$\vb*{\Lambda}=\diag(\lambda_1,\lambda_2,\cdots,\lambda_n)$，其幂$\vb*{\Lambda}^k=\diag(\lambda_1^k,\lambda_2^k,\cdots,\lambda_n^k)$是极为容易计算的。
+
+\Refx{定理}{矩阵多项式的计算法则}的一个实例如下所示
+\begin{Example}[矩阵多项式的计算法则的实例]
+    设$\A\vP=\vP\vL$，其中
+    \begin{equation*}
+        \vP=
+        \begin{pmatrix}
+            1&2\\
+            3&4
+        \end{pmatrix}\qquad
+        \vL=
+        \begin{pmatrix}
+            1&0\\
+            0&2
+        \end{pmatrix}=\diag(1,2)
+    \end{equation*}
+    且$\vP$存在逆矩阵$\vP^{-1}$，试求$\vb*{A}^3+\vb*{A}^2$。
+\end{Example}
+\begin{Solution}
+    这里给出的条件$\A\vP=\vP\vL$与我们所期望的$\A=\vP\vL\vP^{-1}$不相符。
+    
+    但由于$\vP$可逆，因此可以在$\A\vP=\vP\vL$两侧同时右乘$\vP^{-1}$，得到$\A\vP\vP^{-1}=\vP\vL\vP^{-1}$，从而得到$\A=\vP\vL\vP^{-1}$，这就化归至\Refx{定理}{矩阵多项式的计算法则}的情形。
+
+    该例中$\vP^{-1}$没有直接给出，因此我们要首先求出$\vP$的逆矩阵$\vP^{-1}$，设
+    \begin{equation*}
+        \vP^{-1}=
+        \begin{pmatrix}
+            a&b\\
+            c&d
+        \end{pmatrix}
+    \end{equation*}
+    由于$\vP^{-1}\vP=\E$，因此
+    \begin{equation*}
+        \begin{pmatrix}
+            a&b\\
+            c&d
+        \end{pmatrix}
+        \begin{pmatrix}
+            1&2\\
+            3&4
+        \end{pmatrix}=
+        \begin{pmatrix}
+            1&0\\
+            0&1
+        \end{pmatrix}
+    \end{equation*}
+
+    根据矩阵的乘法
+    \begin{equation*}
+        \begin{pmatrix}
+            a+3b&2a+4b\\
+            c+3d&2c+4d
+        \end{pmatrix}=
+        \begin{pmatrix}
+            1&0\\
+            0&1
+        \end{pmatrix}
+    \end{equation*}
+
+    这就得到了线性方程组
+    \begin{equation*}
+        \begin{cases}
+            a+3b=1\\
+            c+3d=0\\
+            2a+4b=0\\
+            2c+4d=1\\
+        \end{cases}\qquad
+        \begin{cases}
+            a=-2\\
+            b=1\\
+            c=\frac{3}{2}\\
+            d=-\frac{1}{2}
+        \end{cases}
+    \end{equation*}
+    
+    从而就得到
+    \begin{equation*}
+        \vP^{-1}=
+        \begin{pmatrix}
+            -2&1\\
+            \frac{3}{2}&-\frac{1}{2}
+        \end{pmatrix}
+    \end{equation*}
+
+    根据\Refx{定理}{矩阵多项式的计算法则}
+    \begin{align*}
+        \A^3+\A^2
+        &=\vP(\vL^3+\vL^2)\vP^{-1}\\
+        &=\vP\qty[\diag(1^3,2^3)+\diag(1^2,2^2)]\vP^{-1}\\
+        &=\vP\diag(1,12)\vP^{-1}
+    \end{align*}
+    将上式展开得到
+    \begin{equation*}
+        \A^3+\A^2=
+        \begin{pmatrix}
+            1&2\\
+            3&4
+        \end{pmatrix}
+        \begin{pmatrix}
+            1&0\\
+            0&12
+        \end{pmatrix}
+        \begin{pmatrix}
+            -2&1\\
+            \frac{3}{2}&-\frac{1}{2}
+        \end{pmatrix}=
+        \begin{pmatrix}
+            34&-11\\
+            66&-21
+        \end{pmatrix}
+    \end{equation*}
+    这就求得了$\A^3+\A^2$。
+\end{Solution}
+\Refx{例}{矩阵多项式的计算法则的实例}中展示的求逆矩阵的方法可以称为“待定系数法”，这是现阶段求逆矩阵的主要方法，在求解的过程中，我们关注到其最终演化为了线性方程组的求解，而我们知道线性方程组与行列式密切相关，这就指示，\textbf{逆矩阵的每个元素可以用原矩阵的元素通过某种方式构成的一系列行列式表示}，这种关系将在下一章被揭示。
+
+\Refx{例}{矩阵多项式的计算法则的实例}验证了\Refx{定理}{矩阵多项式的计算法则}确实能在已知$\A=\vP\vL\vP^{-1}$时通过将$\varphi(\A)$转化为$\varphi(\vL)$简化运算，第五章将进一步讨论该问题。
+
+\subsection{分块矩阵的逆矩阵}
+在本节的最后，我们关注一些特殊的四分块矩阵的求逆问题。
+\begin{Table}{四分块矩阵的逆矩阵}{|c|c|c|p{80pt}p{150pt}|}
+    \hline
+    对角类型&三角类型&编号&原矩阵&逆矩阵\\ \hline
+    %-------%
+    \multirow{3}{*}{\makecell{\vspace{-82.5pt}主对角}}
+    &对角&(1)&
+    \begin{math}
+        \vP=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}&\vb*{O}\\
+            s&\vb*{O}&\vb*{D}\\
+            &&
+        \end{pNiceMatrix} 
+    \end{math}&
+    \begin{math}
+        \vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}^{-1}&\vb*{O}\\
+            s&\vb*{O}&\vb*{D}^{-1}\\
+            &&
+        \end{pNiceMatrix}
+    \end{math}\\ \cline{2-5}
+    &上三角&(2)&
+    \begin{math}
+            \vP=
+            \begin{pNiceMatrix}[first-row,first-col,last-row]
+                &r&s\\
+                r&\vb*{A}&\vb*{B}\\
+                s&\vb*{O}&\vb*{D}\\
+                &&
+            \end{pNiceMatrix} 
+    \end{math}&
+    \begin{math}
+        \vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}^{-1}&-\vb*{A}^{-1}\vb*{B}\vb*{D}^{-1}\\
+            s&\vb*{O}&\vb*{D}^{-1}\\
+            &&
+        \end{pNiceMatrix}
+    \end{math}\\ \cline{2-5}
+    &下三角&(3)&
+    \begin{math}
+        \vP=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}&\vb*{O}\\
+            s&\vb*{C}&\vb*{D}\\
+            &&
+        \end{pNiceMatrix} 
+    \end{math}&
+    \begin{math}
+        \vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}^{-1}&\vb*{O}\\
+            s&-\vb*{D}^{-1}\vb*{C}\vb*{A}^{-1}&\vb*{D}^{-1}\\
+            &&
+        \end{pNiceMatrix}
+    \end{math}\\ \hline
+    %-------%
+    \multirow{3}{*}{\makecell{\vspace{-82.5pt}副对角}}
+    &对角&(4)&
+    \begin{math}
+         \vP=
+         \begin{pNiceMatrix}[first-row,first-col,last-row]
+             &r&s\\
+             s&\vb*{O}&\vb*{B}\\
+             r&\vb*{C}&\vb*{O}\\
+             &&
+         \end{pNiceMatrix} 
+    \end{math}&
+    \begin{math}
+         \vP^{-1}=
+         \begin{pNiceMatrix}[first-row,first-col,last-row]
+             &s&r\\
+             r&\vb*{O}&\vb*{C}^{-1}\\
+             s&\vb*{B}^{-1}&\vb*{O}\\
+             &&
+         \end{pNiceMatrix}
+     \end{math}\\ \cline{2-5}
+     &上三角&(4)&
+     \begin{math}
+          \vP=
+          \begin{pNiceMatrix}[first-row,first-col,last-row]
+              &r&s\\
+              s&\vb*{A}&\vb*{B}\\
+              r&\vb*{C}&\vb*{O}\\
+              &&
+          \end{pNiceMatrix} 
+     \end{math}&
+     \begin{math}
+          \vP^{-1}=
+          \begin{pNiceMatrix}[first-row,first-col,last-row]
+              &s&r\\
+              r&\vb*{O}&\vb*{C}^{-1}\\
+              s&\vb*{B}^{-1}&-\vb*{B}^{-1}\vb*{D}\vb*{C}^{-1}\\
+              &&
+          \end{pNiceMatrix}
+      \end{math}\\ \cline{2-5}
+      &下三角&(4)&
+      \begin{math}
+           \vP=
+           \begin{pNiceMatrix}[first-row,first-col,last-row]
+               &r&s\\
+               s&\vb*{O}&\vb*{B}\\
+               r&\vb*{C}&\vb*{D}\\
+               &&
+           \end{pNiceMatrix} 
+      \end{math}&
+      \begin{math}
+           \vP^{-1}=
+           \begin{pNiceMatrix}[first-row,first-col,last-row]
+               &s&r\\
+               r&-\vb*{C}^{-1}\vb*{D}\vb*{B}^{-1}&\vb*{C}^{-1}\\
+               s&\vb*{B}^{-1}&\vb*{O}\\
+               &&
+           \end{pNiceMatrix}
+       \end{math}\\ \hline
+\end{Table}
+关于\Refx{表}{四分块矩阵的逆矩阵}中的结论，我们先做几点说明
+\begin{itemize}
+    \item 主对角型和副对角型的分块矩阵，所要求的分块方式是不同的。
+    \begin{itemize}
+        \item 主对角型要求主对角线上的两个分块$\vb*{A},\vb*{D}$为方阵，行分块为$r,s$，列分块为$r,s$。
+        \item 副对角型要求副对角线上的两个分块$\vb*{C},\vb*{B}$为方阵，行分块为$s,r$，列分块为$r,s$。
+    \end{itemize}
+    \item 关于对角线元素的变化
+    \begin{itemize}
+        \item 主对角型在求逆后，主对角线上的两个分块分别求逆，且位置\textbf{保持不变}。对于其中三角型的情况，上三角型求逆后仍为上三角型，下三角型求逆后仍为下三角型。
+        \item 副对角型在求逆后，副对角线上的两个分块分别求逆，且位置\textbf{相互交换}。对于其中三角型的情况，上三角型求逆后变为下三角型，下三角型求逆后变为上三角型。
+    \end{itemize}
+\end{itemize}
+对于三角型的情况，其求逆后不在对角线上的那一分块的表达式是较为复杂的，但通过观察可以发现，其总是具有$-[1]^{-1}[2][3]^{-1}$的结构，其中$[2]$为原矩阵中不在对角线上的分块。
+
+对于上三角型求逆，$[1]^{-1},[3]^{-1}$是逆矩阵中对角线上的分块自左向右正向填充。
+
+对于下三角型求逆，$[1]^{-1},[3]^{-1}$是逆矩阵中对角线上的分块自右向左逆向填充。
+
+% \begin{Proof}
+%     仅以结论(1)和结论(4)为例予以证明。
+
+    对于结论(1)，通过待定系数法设出$\vb*{P}^{-1}$，其行列分块应使$\vb*{P}\vb*{P}^{-1}$和$\vb*{P}^{-1}\vb*{P}$均有意义
+    \begin{Equation}
+        \vb*{P}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{A}&\vb*{O}\\
+            s&\vb*{O}&\vb*{D}\\
+        \end{pNiceMatrix}\qquad
+        \vb*{P}^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{Q}_{11}&\vb*{Q}_{12}\\
+            s&\vb*{Q}_{21}&\vb*{Q}_{22}\\
+        \end{pNiceMatrix}\qquad
+    \end{Equation}
+    根据$\vP\vP^{-1}=\E$，即有
+    \begin{Equation}
+        \vP\vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\A\vb*{Q}_{11}&\A\vb*{Q}_{12}\\
+            s&\vb*{D}\vb*{Q}_{21}&\vb*{D}\vb*{Q}_{22}\\
+        \end{pNiceMatrix}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\E&\vb*{O}\\
+            s&\vb*{O}&\E\\
+        \end{pNiceMatrix}
+        =\E
+    \end{Equation}
+    根据对应元素相等的原理
+    \begin{Equation}[主对角型3]
+        \begin{cases}
+            \A\vb*{Q}_{11}=\E\\
+            \A\vb*{Q}_{12}=\vb*{O}\\
+            \vb*{D}\vb*{Q}_{21}=\vb*{O}\\
+            \vb*{D}\vb*{Q}_{22}=\E
+        \end{cases}\qquad
+        \begin{cases}
+            \vb*{Q}_{11}=\A^{-1}\\
+            \vb*{Q}_{12}=\vb*{O}\\
+            \vb*{Q}_{21}=\vb*{O}\\
+            \vb*{Q}_{22}=\vb*{D}^{-1}
+        \end{cases}\quad
+        \vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &r&s\\
+            r&\vb*{A}^{-1}&\vb*{O}\\
+            s&\vb*{O}&\vb*{D}^{-1}\\
+            &&
+        \end{pNiceMatrix}
+    \end{Equation}
+    对于结论(4)，通过待定系数法设出$\vb*{P}^{-1}$，其行列分块应使$\vb*{P}\vb*{P}^{-1}$和$\vb*{P}^{-1}\vb*{P}$均有意义
+    \begin{Equation}
+        \vb*{P}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            s&\vb*{O}&\vb*{B}\\
+            r&\vb*{C}&\vb*{O}\\
+        \end{pNiceMatrix}\qquad
+        \vb*{P}^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &s&r\\
+            r&\vb*{Q}_{11}&\vb*{Q}_{12}\\
+            s&\vb*{Q}_{21}&\vb*{Q}_{22}\\
+        \end{pNiceMatrix}\qquad
+    \end{Equation}
+    根据$\vP\vP^{-1}=\E$，即有
+    \begin{Equation}
+        \vP\vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &s&r\\
+            s&\B\vb*{Q}_{21}&\B\vb*{Q}_{22}\\
+            r&\vb*{C}\vb*{Q}_{11}&\vb*{C}\vb*{Q}_{12}\\
+        \end{pNiceMatrix}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &s&r\\
+            s&\E&\vb*{O}\\
+            r&\vb*{O}&\E\\
+        \end{pNiceMatrix}
+        =\E
+    \end{Equation}
+    根据对应元素相等的原理
+    \begin{Equation}
+        \begin{cases}
+            \B\vb*{Q}_{21}=\E\\
+            \B\vb*{Q}_{22}=\vb*{O}\\
+            \vb*{C}\vb*{Q}_{11}=\vb*{O}\\
+            \vb*{C}\vb*{Q}_{12}=\E
+        \end{cases}\qquad
+        \begin{cases}
+            \vb*{Q}_{21}=\vb*{B}^{-1}\\
+            \vb*{Q}_{22}=\vb*{O}\\
+            \vb*{Q}_{11}=\vb*{O}\\
+            \vb*{Q}_{12}=\vb*{C}^{-1}
+        \end{cases}\quad
+        \vP^{-1}=
+        \begin{pNiceMatrix}[first-row,first-col,last-row]
+            &s&r\\
+            r&\vb*{O}&\vb*{C}^{-1}\\
+            s&\vb*{B}^{-1}&\vb*{O}\\
+            &&
+        \end{pNiceMatrix}
+    \end{Equation}
+    结论(2),(3)和结论(5),(6)可以类似于结论(1)和结论(4)证明。
+% \end{Proof}
+
+通过该证明，我们可以理解两点。首先如果矩阵$\vb*{P}$的分块是四个矩形（而没有方阵），那么就不存在$\vb*{P}^{-1}$的某种行列分块能同时使得$\vb*{P}\vb*{P}^{-1}$和$\vP^{-1}\vP$同时有意义。其次如果$\vb*{P}$是主对角型，但其分块却使得副对角线上的元素为方阵，那么在式\ref{式:主对角型3}中的$\vb*{A},\vb*{D}$就不是方阵，从而不存在逆矩阵$\vb*{A}^{-1},\vb*{D}^{-1}$，这就无法解出$\vb*{Q}_{11},\vb*{Q}_{22}$。因此，只有在“主对角型的主对角线为方阵”和“副对角型的副对角线为方阵”的情形下，逆矩阵才能用分块的逆表示。

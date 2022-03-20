@@ -1,0 +1,778 @@
+\section{矩阵的初等变换}
+我们首先来研究一个线性方程组
+\begin{equation*}
+    \begin{cases}
+        a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1\\
+        a_{21}x_1+a_{21}x_2+\cdots+a_{2n}x_n=b_2\\
+        ~\vdots\\
+        a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m
+    \end{cases}
+\end{equation*}
+我们关注到，如果对该方程组施加以下三种变换，并不会改变方程组的解
+\begin{itemize}
+    \item 将方程组中的任意两个方程交换。
+    \item 将方程组中的某个方程的两侧同乘若干倍，替换该方程。
+    \item 将方程组中的某个方程的两侧同乘若干倍，加到另一个方程上。
+\end{itemize}
+如果我们考虑方程组对应的增广矩阵
+\begin{equation*}
+    \begin{pmatrix}
+        a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+        a_{21}&a_{21}&\cdots&a_{2n}&b_2\\
+        \vdots&\vdots&\ddots&\vdots&\vdots\\
+        a_{m1}&a_{m2}&\cdots&a_{mn}&b_n\\ 
+    \end{pmatrix}
+\end{equation*}
+那么以上三种变换就是作用在增广矩阵的行上的三种变换，我们可以将这种变换推广到一般的矩阵上，而不再考虑这种矩阵变换对应到线性方程组上的意义，并且在原先的三种行变换的基础上对称的扩充出另外三种列变换，这就得到了矩阵的初等变换的概念。
+
+\subsection{初等变换与初等矩阵}
+\begin{Definition}[换法变换]
+    设$\vb*{A}$是一个$m\times n$的矩阵，其经过变换后的矩阵记为$\vb*{B}$。
+
+    定义\uwave{行换法变换}，为对调$\vb*{A}$的$x,y$两行的元素，记为$\vb*{A}\xlongrightarrow{r_x\leftrightarrow r_y}\vb*{B}$。
+
+    定义\uwave{列换法变换}，为对调$\vb*{A}$的$x,y$两列的元素，记为$\vb*{A}\xlongrightarrow{c_x\leftrightarrow c_y}\vb*{B}$。
+
+    将矩阵的行换法变换和列换法变换，统称为矩阵的\uwave{换法变换}。
+\end{Definition}
+
+\begin{Definition}[倍法变换]
+    设$\vb*{A}$是一个$m\times n$的矩阵，其经过变换后的矩阵记为$\vb*{B}$。
+
+    定义\uwave{行倍法变换}，为将$\vb*{A}$的第$x$行的元素以非零数$k$同乘，记为$\vb*{A}\xlongrightarrow{kr_x}\vb*{B}$。
+
+    定义\uwave{列倍法变换}，为将$\vb*{A}$的第$x$列的元素以非零数$k$同乘，记为$\vb*{A}\xlongrightarrow{kc_x}\vb*{B}$。
+
+    将矩阵的行倍法变换和列倍法变换，统称为矩阵的\uwave{倍法变换}。
+\end{Definition}
+
+\begin{Definition}[消法变换]
+    设$\vb*{A}$是一个$m\times n$的矩阵，其经过变换后的矩阵记为$\vb*{B}$。
+
+    定义\uwave{行消法变换}，为将$\vb*{A}$的第$x$行的元素加上第$y$行的$k$倍，记为$\vb*{A}\xlongrightarrow{r_x+kr_y}\vb*{B}$。
+
+    定义\uwave{列消法变换}，为将$\vb*{A}$的第$x$列的元素加上第$y$列的$k$倍，记为$\vb*{A}\xlongrightarrow{c_x+kc_y}\vb*{B}$。
+
+    将矩阵的行消法变换和列消法变换，统称为矩阵的\uwave{消法变换}。
+\end{Definition}
+以上三个定义中，$r$表示row即代表\textbf{行}变换，$c$代表column即代表\textbf{列}变换。
+
+\Refx{定义}{倍法变换}中应注意在某一行或列上同乘的数$k\neq 0$，因为初等变换均来源于线性方程组中不改变方程组解的动作，如果我们在矩阵的某一行上同乘零，这相当于将线性方程组中对应行的方程直接抹去，这直接减少一个约束条件，必然会导致解的改变。
+
+\Refx{定义}{消法变换}中应注意变换对象的问题，记号$r_x+kr_y$代表是将第$y$行乘以$k$倍后加到第$x$行上，在这个过程中，第$x$行发生变换，第$y$行则没有变化，只是参与运算，这一点在当$k=\pm 1$时尤其容易引起困惑，因为那时的记号会变为$r_x+r_y$或$r_x-r_y$，但总之牢记被改变的总是记号中靠前的即可。另外消法变换允许$k=0$，因为这相当于不做变换。
+
+如果我们用程序语言的方式描述三种变换
+\begin{lstlisting}
+swap(x,y);              /* 换法变换 */
+
+x*=k;                   /* 倍法变换 */
+x=x*k;                  /* 倍法变换 */
+
+x+=k*y;                 /* 消法变换 */
+x=x+k*y;                /* 消法变换 */
+\end{lstlisting}
+
+\begin{Definition}[初等变换]
+    将换法变换、倍法变换、消法变换统称为矩阵的\uwave{初等变换}。
+
+    其中，行换法变换、行倍法变换、行消法变换统称为矩阵的\uwave{初等行变换}。
+
+    其中，列换法变换、列倍法变换、列消法变换统称为矩阵的\uwave{初等列变换}。
+\end{Definition}
+
+那么，现在的问题是，尽管我们定义了一系列的符号来表示初等变换，但是否存在这样一种可能，我们事实上可以通过通常意义上的矩阵运算来表示矩阵的初等变换？
+
+这个问题的回答是肯定的，为此我们需要首先引入初等矩阵的概念。
+
+\begin{Definition}[换法阵]
+    定义$\vb*{E}(x,y)$为换法变换作用在单位矩阵$\vb*{E}$上的变换结果，即
+    \begin{Equation}[换法阵1]
+        \vb*{E}\xlongrightarrow{r_x\leftrightarrow r_y}\vb*{E}(x,y)\qquad\vb*{E}\xlongrightarrow{c_x\leftrightarrow c_y}\vb*{E}(x,y)
+    \end{Equation}
+    
+    不难验证，通过单位矩阵$\vb*{E}$的行换法和列换法定义的$\vb*{E}(x,y)$是一致的，记为
+    \begin{Equation}[换法阵2]
+        \begin{pNiceMatrix}[first-row,first-col]
+            &1&\cdots&x&\cdots&y&\cdots&n&\\
+            1&1&0&\cdots\\
+            \vdots~&0&\ddots\\
+            x&\vdots&&0&\cdots&1\\
+            \vdots~&&&\vdots&\ddots&\vdots\\
+            y&&&1&\cdots&0&&\vdots\\
+            \vdots~&&&&&&\ddots&0\\
+            n&&&&&\cdots&0&1
+        \end{pNiceMatrix}
+    \end{Equation}
+    由于矩阵$\vb*{E}(x,y)$是由单位矩阵$\vb*{E}$通过一次换法变换形成，因此也称为\uwave{换法阵}。
+\end{Definition}
+% \Refx{定义}{换法阵}的式\ref{式:换法阵2}中的主对角线是以$1$为主的，列出的$0$是主对角线上唯二的$0$。
+
+\begin{Definition}[倍法阵]
+    定义$\vb*{E}(x(k))$为倍法变换作用在单位矩阵$\vb*{E}$上的变换结果，即
+    \begin{Equation}[倍法阵1]
+        \vb*{E}\xlongrightarrow{kr_x}\vb*{E}(x(k))\qquad\vb*{E}\xlongrightarrow{kc_x}\vb*{E}(x(k))
+    \end{Equation}
+    
+    不难验证，通过单位矩阵$\vb*{E}$的行倍法和列倍法定义的$\vb*{E}(x(k))$是一致的，记为
+    \begin{Equation}[倍法阵2]
+        \begin{pNiceMatrix}[first-row,first-col]
+            &1&\cdots&&x&&\cdots&n&\\
+            1&1&0&\cdots\\
+            \vdots~&0&\ddots\\
+            &\vdots&&1&&\\
+            x&&&&k&\\
+            &&&&&1&&\vdots\\
+            \vdots~&&&&&&\ddots&0\\
+            n&&&&&\cdots&0&1
+        \end{pNiceMatrix}
+    \end{Equation}
+    由于矩阵$\vb*{E}(x(k))$是由单位矩阵$\vb*{E}$通过一次倍法变换形成，因此也称为\uwave{倍法阵}。
+\end{Definition}
+
+\begin{Definition}[消法阵]
+    定义$\vb*{E}(x,y(k))$为消法变换作用在单位矩阵$\vb*{E}$上的变换结果，即
+    \begin{Equation}[消法阵1]
+        \vb*{E}\xlongrightarrow{r_x+kr_y}\vb*{E}(x,y(k))\qquad\vb*{E}\xlongrightarrow{c_x+kc_y}\vb*{E}(x,y(k))
+    \end{Equation}
+    
+    不难验证，通过单位矩阵$\vb*{E}$的行消法和列消法定义的$\vb*{E}(x,y(k))$是一致的，记为
+    \begin{Equation}[消法阵2]
+        \begin{pNiceMatrix}[first-row,first-col]
+            &1&\cdots&x&\cdots&y&\cdots&n&\\
+            1&1&0&\cdots\\
+            \vdots~&0&\ddots\\
+            x&\vdots&&1&\cdots&k\\
+            \vdots~&&&&\ddots&\vdots\\
+            y&&&&&1&&\vdots\\
+            \vdots~&&&&&&\ddots&0\\
+            n&&&&&\cdots&0&1
+        \end{pNiceMatrix}
+    \end{Equation}
+    由于矩阵$\vb*{E}(x,y(k))$是由单位矩阵$\vb*{E}$通过一次消法变换形成，因此也称为\uwave{消法阵}。
+\end{Definition}
+% \Refx{定义}{消法阵}中的式\ref{式:消法阵2}中央部分的$k$和$1$之间的元素都是$0$。
+
+% \Refx{定义}{消法阵}中仍应注意记号$\vb*{E}(x,y(k))$是代表$x$行或列有变化，而不是反之。
+
+\begin{Definition}[初等矩阵]
+    定义单位矩阵$\vb*{E}$经过一次初等变换得到的矩阵，称为\uwave{初等矩阵}。
+    
+    这就是说，换法阵、倍法阵、消法阵可以统称为初等矩阵。
+\end{Definition}
+应当指出，初等变换存在行列之分，初等矩阵则没有，因为换法阵、倍法阵、消法阵都是从单位矩阵经对应初等变换而来的，而单位矩阵经同种初等变换的行列作用的结果是一致的。
+
+下面我们来研究，初等矩阵和初等变换之间的关系。
+\begin{Theorem}[初等矩阵与初等变换]
+    设$\vb*{A}$是一个$m\times n$的矩阵。
+
+    如果我们对$\vb*{A}$左乘一个的$m$阶初等矩阵，这相当于对$\vb*{A}$实施一次对应的初等行变换。
+
+    如果我们对$\vb*{A}$右乘一个的$n$\hspace{6pt}阶初等矩阵，这相当于对$\vb*{A}$实施一次对应的初等列变换。
+
+    这可以用数学式表示为
+    \begin{align*}
+        &\vb*{A}_{m\times n}\xlongrightarrow{r_x\leftrightarrow r_y}\vb*{E}_{m}(x,y)\vb*{A}\qquad
+        \vb*{A}_{m\times n}\xlongrightarrow{kr_x}\vb*{E}_{m}(x(k))\vb*{A}\qquad
+        \vb*{A}_{m\times n}\xlongrightarrow{r_x+kr_y}\vb*{E}_{m}(x,y(k))\vb*{A}\\[2mm]
+        &\vb*{A}_{m\times n}\xlongrightarrow{c_x\leftrightarrow c_y}\vb*{A}\vb*{E}_{n}(x,y)\qquad\hspace{3pt}
+        \vb*{A}_{m\times n}\xlongrightarrow{kc_x}\vb*{A}\vb*{E}_{n}(x(k))\qquad\hspace{2.5pt}
+        \vb*{A}_{m\times n}\xlongrightarrow{c_x+kc_y}\vb*{A}\vb*{E}_{n}(x,y(k))
+    \end{align*}
+\end{Theorem}
+\begin{Proof}
+    通过将初等矩阵和矩阵$\vb*{A}$列出，即可很容易的观察到这一结论，此处证明从略。
+\end{Proof}
+\Refx{定理}{初等矩阵与初等变换}指出，矩阵的初等变换可以归结为与初等矩阵做矩阵乘法，行初等变换对应初等矩阵的左乘，列初等变换对应初等矩阵的右乘，这就使得我们将矩阵乘法和初等变换联系在一起，从而可以通过矩阵乘法的方式对初等变换进行更深入的研究\footnote{虽说“换法阵、倍法阵、消法阵”中的法阵两字\textbf{与魔法阵毫无关系}，但是也不妨这样来理解，试想初等变换事实上就是作用在矩阵上的某种奇妙的魔法，那么施法有两种模式，第一种便是直接对矩阵施加魔法，即矩阵的初等变换，第二种是先将魔法以魔法阵的形式存储在某种标准的魔法卷轴中，随后在用魔法卷轴对矩阵施加魔法，即矩阵与初等矩阵相乘。}。
+
+下面我们来研究初等矩阵的一些性质。
+\begin{Theorem}[初等矩阵的可逆性]
+    初等矩阵均为可逆矩阵，且其逆矩阵为同类型的初等矩阵
+    \begin{equation*}
+        \vb*{E}(x,y)^{-1}=\vb*{E}({x,y})\qquad
+        \vb*{E}(x(k))^{-1}=\vb*{E}({x(k^{-1})})\qquad
+        \vb*{E}(x,y(k))^{-1}=\vb*{E}({x,y(-k)})
+    \end{equation*}
+    该定理等价于，一切初等变换均存在逆变换，且逆变换仍为同型的初等变换。
+\end{Theorem}
+\begin{Proof}
+    如果将某种初等行变换$\alpha_1$对应的初等矩阵记为$\vb*{E}_1$，假设其逆变换$\alpha_2$存在，且仍为同型的初等行变换，记其对应的初等矩阵为$\vb*{E}_2$。由于$\alpha_1,\alpha_2$互逆，因此其先后作用在同一矩阵上的变换效果将相互抵消，那么现在我们考虑两者作用在单位矩阵$\vb*{E}$上的情况。
+    
+    根据\Refx{定理}{初等矩阵与初等变换}，若$\alpha_1,\alpha_2$先后作用在$\vb*{E}$上且相互抵消
+    \begin{equation*}
+        \vb*{E}_2(\vb*{E}_1\vb*{E})=\vb*{E}\quad\Rightarrow\quad
+        \vb*{E}_2\vb*{E}_1=\vb*{E}
+    \end{equation*}
+    根据\Refx{定理}{初等矩阵与初等变换}，若$\alpha_2,\alpha_1$先后作用在$\vb*{E}$上且相互抵消
+    \begin{equation*}
+        \vb*{E}_1(\vb*{E}_2\vb*{E})=\vb*{E}\quad\Rightarrow\quad
+        \vb*{E}_1\vb*{E}_2=\vb*{E}
+    \end{equation*}
+    从而根据\Refx{定义}{逆矩阵}，就可以说明初等矩阵$\vb*{E}_1$的逆矩阵为$\vb*{E}_2$。
+
+    现在就只需要要找到三类初等行变换对应的逆变换，且确认其仍为同型初等行变换即可
+    \begin{itemize}
+        \item 对于换法行变换$r_x\leftrightarrow r_y$，其实质是交换了矩阵的$x,y$两行，那么其逆变换自然是再次交换矩阵的$x,y$两行，即其逆变换仍为$r_x\leftrightarrow r_y$，因此$\vb*{E}(x,y)^{-1}=\vb*{E}({x,y})$。
+        \item 对于倍法变换$kr_x$，其实质是将矩阵的第$x$行翻了$k$倍，那么只要我们再将第$x$行除以$k$倍就可以恢复原貌，即其逆变换为$k^{-1}r_x$，因此$\vb*{E}(x(k))^{-1}=\vb*{E}({x(k^{-1})})$。
+        \item 对于消法变化$r_x+kr_y$，其实质是将矩阵的第$x$行加上了第$y$行的$k$倍，那么对应的就应在第$x$行减去该增量，即其逆变换为$r_x-kr_y$，因此$\vb*{E}(x,y(k))^{-1}=\vb*{E}({x,y(-k)})$。
+    \end{itemize}
+    这就证明了初等矩阵总是存在逆矩阵，且找到了这样的逆矩阵。
+\end{Proof}
+
+\subsection{初等变换与矩阵相抵}
+\begin{Definition}[矩阵的相抵]
+    如果矩阵$\vb*{A}$可以通过有限次初等变换得到矩阵$\vb*{B}$
+    
+    那么就称矩阵$\vb*{A}$和矩阵$\vb*{B}$~\uwave{相抵}或\uwave{等价}，记为
+    \begin{equation*}
+        \vb*{A}\sim\vb*{B}
+    \end{equation*}
+    如果只需要有限次初等行变换，那么称矩阵$\vb*{A},\vb*{B}$~\uwave{行相抵}或\uwave{行等价}，记为$\vb*{A}\xSim{r}\vb*{B}$。
+
+    如果只需要有限次初等列变换，那么称矩阵$\vb*{A},\vb*{B}$~\uwave{列相抵}或\uwave{列等价}，记为$\vb*{A}\xSim{c}\vb*{B}$。
+\end{Definition}
+
+不难验证，矩阵的相抵具有以下性质。
+\begin{Theorem}[矩阵相抵的性质]
+    设$\vb*{A},\vb*{B},\vb*{C}$均为$m\times n$型的矩阵。
+    \begin{enumerate}
+        \item 相抵的自反性\quad 即$\vb*{A}\sim\vb*{A}$
+        \item 相抵的对称性\quad 若$\vb*{A}\sim\vb*{B}$，则$\vb*{B}\sim\vb*{A}$
+        \item 相抵的传递性\quad 若$\vb*{A}\sim\vb*{B}$，且$\vb*{B}\sim\vb*{C}$，那么$\vb*{A}\sim\vb*{C}$
+    \end{enumerate}
+    以上三项性质对行相抵和列相抵也是成立的。
+\end{Theorem}
+\begin{Theorem}[矩阵相抵的必要条件]
+    设$\vb*{A},\vb*{B}$均为$m\times n$型的矩阵。
+    
+    \begin{enumerate}
+        \item 如果$\vb*{A}$与$\vb*{B}$相抵，即$\vb*{A}\sim\vb*{B}$，那么存在$\vb*{P}_{m\times m}$和$\vb*{Q}_{n\times n}$，使得
+        \begin{Equation}[矩阵相抵的必要条件]
+            \vb*{P}\vb*{A}\vb*{Q}=\vb*{B}
+        \end{Equation}
+        \item 如果$\vb*{A}$与$\vb*{B}$行相抵，即$\vb*{A}\xSim{r}\vb*{B}$，那么存在$m$阶可逆矩阵$\vb*{P}$使得$\vb*{P}\vb*{A}=\vb*{B}$。
+        \item 如果$\vb*{A}$与$\vb*{B}$列相抵，即$\vb*{A}\xSim{c}\vb*{B}$，那么存在$n$\hspace{6pt}阶可逆矩阵$\vb*{Q}$使得$\vb*{A}\vb*{Q}=\vb*{B}$。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以性质1为例证明，另外两条性质可以完全类似的证明。
+
+    由于$\vb*{A}\sim\vb*{B}$，即$\vb*{A}$经过有限次初等变换可以得到$\vb*{B}$，设$r$次为行变换，设$s$次为列变换，且假定两者按变换实施先后分别对应初等矩阵列$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$和$\vb*{Q}_1,\vb*{Q}_2,\cdots,\vb*{Q}_s$。
+    
+    那么根据\Refx{定理}{初等矩阵与初等变换}\footnote{由于先实施的变换应更靠近$\vb*{A}$，因此，左乘的行变换逆序排列，右乘的列变换正序排列。}
+    \begin{Equation}[矩阵相抵的必要条件1]
+        \overbrace{\vb*{P}_r\cdots\vb*{P}_2\vb*{P_1}}^{\text{共$r$项}}\vb*{A}~\overbrace{\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s}^{\text{共$s$项}}=\vb*{B}
+    \end{Equation}
+    上式本应按照初等变换实际进行的次序添加相应的括号，但是根据\Refx{定理}{矩阵乘法运算的性质}，矩阵乘法满足结合律，因此所有括号均可以去除，变为上式。
+
+    那么如果我们记$\vb*{P}=\vb*{P}_r\cdots\vb*{P}_2\vb*{P_1}$且记$\vb*{Q}=\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s$，这就有
+    \begin{equation*}
+        \vb*{P}\vb*{A}\vb*{Q}=\vb*{B}
+    \end{equation*}
+    由于$\vb*{P}_r,\cdots,\vb*{P}_2,\vb*{P}_1$和$\vb*{Q}_1,\vb*{Q_2},\cdots,\vb*{Q}_s$均为初等矩阵，而根据\Refx{定理}{初等矩阵的可逆性}可知一切初等矩阵均为可逆矩阵，再根据\Refx{定理}{逆矩阵的运算律}，有限个可逆矩阵的乘积仍为可逆矩阵，因此$\vb*{P}=\vb*{P}_r\cdots\vb*{P}_2\vb*{P_1}$和$\vb*{Q}=\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s$均可逆。
+\end{Proof}
+
+\Refx{定理}{矩阵相抵的必要条件}的证明中可以看出，\textbf{初等行变换和初等列变换的实施先后顺序一定时，两者如何交叉并不影响初等变换的结果}，这是由矩阵乘法的结合律保证的。
+
+但是如果改变了初等行变换和初等列变换的内部顺序，那么初等变换的结果就可能发生变换，因为矩阵乘法不满足交换律，即便考虑初等矩阵均为可逆矩阵，可逆矩阵也仅仅是和其逆矩阵可交换，可逆矩阵之间也未必满足交换律。反例非常容易举出，例如
+\begin{enumerate}
+    \item 将矩阵的第$1$行加上第$2$行的五倍。
+    \item 将矩阵的第$2$行和第$3$行交换。
+\end{enumerate}
+如果以$1,2$顺序实施，那么第$1$行最终加的是原先第$2$行的五倍。
+
+如果以$2,1$顺序实施，那么第$1$行最终加的是原先第$3$行的五倍。
+
+\subsection{行阶梯矩阵和行最简矩阵}
+本小节将讨论，仅通过初等行变换，能否将矩阵变为某种较为统一和简单的形式。
+
+本小节的内容与线性方程组具有密切的关联，因为如果考虑矩阵作为增广矩阵表示线性方程组的意义，那么只有初等行变换继承了不改变线性方程组解的特性，而扩充出的初等列变换不具有这样的良好性质，这也是本小节首先单独讨论初等行变换的必要性所在。
+
+这也是为何尽管“行变换”和“列变换”作为两个完全对等的概念，我们却选择前者为例予以讨论，这就是因为初等行变换具有求解线性方程组这一实际意义，讨论的价值更大。
+
+\begin{Definition}[首非零元]
+    若矩阵的某行全为$0$，那就称该行为\uwave{零行}，否则称为\uwave{非零行}。对于矩阵的某一非零行，称该该行从左至右的第一个非零元素，为该非零行的\uwave{首非零元}。
+\end{Definition}
+例如在以下的矩阵中
+\begin{equation*}
+    \begin{pmatrix}
+        1&2&3&4\\
+        0&0&0&0\\
+        0&0&5&6\\
+    \end{pmatrix}
+\end{equation*}
+
+第$2$为零行，第$1,3$行为非零行，其首非零元分别为$1$和$5$。
+
+\begin{Definition}[行阶梯矩阵]
+    若矩阵$\vb*{A}$为$m\times n$的矩阵，且满足以下两项条件
+    \begin{enumerate}
+        \item 如果矩阵$\vb*{A}$同时存在非零行和零行，那么零行总是位于所有非零行的下方。
+        \item 如果矩阵$\vb*{A}$的第$x$行为非零行且有$x\geq 2$，那么第$x$行的首非零元$(x,y_{x})$必须位于第$x-1$行的首非零元$(x,y_{x-1})$的右侧，即始终有列数$y_{x}>y_{x-1}$成立。
+    \end{enumerate}
+    那么我们就将矩阵$\vb*{A}$称为一个$m\times n$的\uwave{行阶梯矩阵}。
+\end{Definition}
+根据\Refx{定义}{行阶梯矩阵}，零矩阵也是一个行阶梯矩阵。
+
+根据\Refx{定义}{行阶梯矩阵}，行阶梯矩阵的特征是，可以通过一条自左上至右下的阶梯锯齿线，将矩阵中的零元素和非零元素分开，每层阶梯可以具有多列，但至少要有一列。
+
+以下是两个行阶梯矩阵的示例
+\begin{Equation}[行阶梯矩阵1]
+    \begin{pmatrix}
+        0&a_{12}&a_{13}&a_{14}&\cdots&\cdots&a_{1s}&\cdots&a_{1n}\\
+        0&0&a_{23}&a_{24}&\cdots&\cdots&a_{2s}&\cdots&a_{2n}\\
+        0&0&0&a_{34}&\cdots&\cdots&a_{3s}&\cdots&a_{3n}\\
+        0&0&0&0&\ddots&&\vdots&&\vdots\\
+        \vdots&\vdots&\vdots&\vdots&&\ddots&\vdots&&\vdots\\
+        0&0&0&0&\cdots&\cdots&a_{ms}&\cdots&a_{mn}\\
+    \end{pmatrix}_{m\times n}
+\end{Equation}
+式\ref{式:行阶梯矩阵1}是每一行的首非零元仅向右移动一位的情况，即每层的阶梯均只有一列。
+\begin{Equation}[行阶梯矩阵2]
+    \begin{pmatrix}
+        0&a_{12}&a_{13}&a_{14}&a_{15}&\cdots&a_{1s}&\cdots&a_{1n}\\
+        0&0&0&a_{24}&a_{25}&\cdots&a_{2s}&\cdots&a_{2n}\\
+        0&0&0&0&a_{35}&\cdots&a_{3s}&\cdots&a_{3n}\\
+        \vdots&\vdots&\vdots&\vdots&\hphantom{a_{mn}}&\ddots&\vdots&\hphantom{a_n}&\vdots\\
+        0&0&0&0&\cdots&\cdots&a_{rs}&\cdots&a_{rn}\\
+        0&0&0&0&\cdots&\cdots&0&\cdots&0
+    \end{pmatrix}_{m\times n}
+\end{Equation}
+式\ref{式:行阶梯矩阵1}在第二行的首非零元向右移动了两位，且最后有一个零行。
+
+\begin{Theorem}[初等行变换和行阶梯矩阵]
+    设矩阵$\vb*{A}$是任意$m\times n$型的矩阵，那么矩阵$\vb*{A}$总是可以通过有限次的初等行变换，变为一个$m\times n$型的行阶梯矩阵。
+\end{Theorem}
+\begin{Proof}
+    若$\vb*{A}$是零矩阵，则其已经为行阶梯矩阵。若$\vb*{A}$不是零矩阵，那么就对矩阵$\vb*{A}$的行数运用数学归纳法，记行数为$r$，当$r=1$时矩阵$\vb*{A}$为行向量，显然为行阶梯矩阵。
+
+    当$r=m-1$时，假设此时矩阵$\vb*{A}$可以通过有限次初等行变换变为行阶梯矩阵。
+
+    当$r=m$时，我们需要分情况予以讨论
+
+    如果矩阵$\vb*{A}$的第$1$列不全为零，由于我们总是可以通过行换法变换使得$a_{11}\neq 0$，那么就不妨设$a_{11}\neq 0$，现对于$2\leq x\leq m$，实施行消法变换$r_{x}-\dfrac{a_{x1}}{a_{11}}r_{1}$，这就得到矩阵$\vb*{A}_1$
+    \begin{equation*}
+        \vb*{A}_1=
+        \left(
+        \begin{array}{c|ccc}
+            a_{11}&a_{12}&\cdots&a_{1n}\\ \hline
+            0&a_{22}-\frac{a_{21}}{a_{11}}a_{12}&\cdots&a_{2n}-\frac{a_{21}}{a_{11}}a_{1n}\\
+            \vdots&\vdots&&\vdots\\
+            0&a_{m2}-\frac{a_{m1}}{a_{11}}a_{12}&\cdots&a_{mn}-\frac{a_{m1}}{a_{11}}a_{1n}
+        \end{array}
+        \right)=
+        \begin{pmatrix}
+            &\\
+            \vb*{O}&\vb*{J}_1
+        \end{pmatrix}
+    \end{equation*}
+    如果矩阵$\vb*{A}$的第$2$列不全为零，由于我们总是可以通过行换法变换使得$a_{12}\neq 0$，那么就不妨设$a_{12}\neq 0$，现对于$3\leq x\leq m$，实施行消法变换$r_{x}-\dfrac{a_{x1}}{a_{12}}r_{1}$，这就得到矩阵$\vb*{A}_2$
+    \begin{equation*}
+        \vb*{A}_2=
+        \left(
+        \begin{array}{cc|ccc}
+            a_{11}&a_{12}&a_{13}&\cdots&a_{1n}\\ \hline
+            0&0&a_{23}-\frac{a_{21}}{a_{12}}a_{13}&\cdots&a_{2n}-\frac{a_{21}}{a_{11}}a_{1n}\\
+            \vdots&\vdots&&\vdots\\
+            0&0&a_{m3}-\frac{a_{m1}}{a_{12}}a_{13}&\cdots&a_{mn}-\frac{a_{m1}}{a_{11}}a_{mn}
+        \end{array}
+        \right)=
+        \begin{pmatrix}
+            &\\
+            \vb*{O}&\vb*{J}_2
+        \end{pmatrix}
+    \end{equation*}
+    其中分别记$\vb*{A}_1$的$(m-1)\times(n-1)$和$\vb*{A}_2$的$(m-1)\times (n-2)$的右下分块为$\vb*{J}_1,\vb*{J}_2$。
+
+    由于矩阵$\vb*{A}$不是零矩阵，因此我们总能在$1\leq k\leq n$找到一个$k$使得第$k$列不全为零，从而实施以上过程得到$\vb*{A}_k$和$\vb*{J}_k$，而$\vb*{J}_k$是$(m-1)\times (n-k)$的矩阵，根据归纳假设，其可以通过有限次初等行变换变为行阶梯矩阵$\vb*{J}_k^{*}$，且当$\vb*{J}_k$嵌入$\vb*{A}_k$时，由于$\vb*{J}_k$左侧的列是由零矩阵$\vb*{O}_{(m-1)\times k}$构成，因此$(\vb*{O}~\vb*{J}_{k})$也可以经过相同的初等行变换变为$(\vb*{O}~\vb*{J}_{k}^{*})$。
+
+    如果矩阵$\vb*{A}_k$经过以上关于$(\vb*{O}~\vb*{J}_{k})\rightarrow (\vb*{O}~\vb*{J}_{k}^{*})$的初等行变换得到的矩阵为$\vb*{A}_k^{*}$，那么
+    \begin{equation*}
+        \vb*{A}_{1}^{*}=
+        \begin{pNiceArray}{c|ccc}[margin]
+            a_{11}&a_{12}&\cdots&a_{1n}\\ \hline
+            0&\Block{3-3}<\LARGE>{\vb*{J}_1^{*}}\\
+            \vdots&&&\\
+            0&&&\\
+        \end{pNiceArray}\quad
+        \vb*{A}_{2}^{*}=
+        \begin{pNiceArray}{cc|ccc}[margin]
+            a_{11}&a_{12}&a_{13}&\cdots&a_{1n}\\ \hline
+            0&0&\Block{3-3}<\LARGE>{\vb*{J}_2^{*}}\\
+            \vdots&\vdots&&&\\
+            0&0&&&\\
+        \end{pNiceArray}\quad\cdots\quad
+        \vb*{A}_{k}^{*}
+    \end{equation*}
+
+    不难看出$\vb*{A}_{k}^{*}$也是行阶梯矩阵，这就证明了行数$r=m$的矩阵也可以通过有限次初等行变换变为行阶梯矩阵，根据数学归纳法的原理，这就证明了该定理是成立的。
+\end{Proof}
+
+\Refx{定理}{初等行变换和行阶梯矩阵}指出，任何矩阵都可以通过有限次初等行变换变为行阶梯矩阵，但很明显这种行阶梯矩阵并不唯一，例如将一个行阶梯矩阵的任何一行乘以一个系数，得到的仍为行阶梯矩阵。那么是否存在某种形式更为简单的矩阵？答案是肯定的。
+\begin{Definition}[行最简矩阵]
+    若矩阵$\vb*{A}$为$m\times n$矩阵，且满足以下三项条件
+    \begin{enumerate}
+        \item 矩阵$\vb*{A}$是一个行阶梯矩阵。
+        \item 矩阵$\vb*{A}$的每个非零行的首非零元均为$1$。
+        \item 矩阵$\vb*{A}$的每个非零行的首非零元所在列的其他元素均为$0$。
+    \end{enumerate}
+    那么我们就将矩阵$\vb*{A}$称为一个$m\times n$的\uwave{行最简矩阵}。
+\end{Definition}
+
+以下是两个行最简矩阵的示例
+以下是两个行阶梯矩阵的示例
+\begin{Equation}[行最简矩阵1]
+    \begin{pmatrix}
+        0&1&0&0&\cdots&\cdots&0&a_{1s}&\cdots&a_{1n}\\
+        0&0&1&0&\cdots&\cdots&0&a_{2s}&\cdots&a_{2n}\\
+        0&0&0&1&\cdots&\cdots&0&a_{3s}&\cdots&a_{3n}\\
+        0&0&0&0&\ddots&&\vdots&\vdots&&\vdots\\
+        \vdots&\vdots&\vdots&\vdots&&\ddots&\vdots&\vdots&&\vdots\\
+        0&0&0&0&\cdots&\cdots&1&a_{ms}&\cdots&a_{mn}\\
+    \end{pmatrix}_{m\times n}
+\end{Equation}
+式\ref{式:行最简矩阵1}是每一行的首非零元仅向右移动一位的情况，即每层的阶梯均只有一列。
+\begin{Equation}[行最简矩阵2]
+    \begin{pmatrix}
+        0&1&0&0&0&\cdots&0&a_{1s}&\cdots&a_{1n}\\
+        0&0&0&1&0&\cdots&0&a_{2s}&\cdots&a_{2n}\\
+        0&0&0&0&1&\cdots&0&a_{3s}&\cdots&a_{3n}\\
+        \vdots&\vdots&\vdots&\vdots&&\ddots&\vdots&\vdots&\hphantom{a_{ms}}&\vdots\\
+        0&0&0&0&\cdots&\cdots&1&a_{rs}&\cdots&a_{rn}\\
+        0&0&0&0&\cdots&\cdots&0&0&\cdots&0
+    \end{pmatrix}_{m\times n}
+\end{Equation}
+式\ref{式:行最简矩阵2}在第二行的首非零元向右移动了两位，且最后有一个零行。
+
+\begin{Theorem}[初等行变换和行最简矩阵]
+    设矩阵$\vb*{A}$是任意$m\times n$型的矩阵，那么矩阵$\vb*{A}$总是可以通过有限次的初等行变换，变为一个$m\times n$型的行最简矩阵。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{初等行变换和行阶梯矩阵}，任何矩阵均可以通过有限次的初等行变换变为行阶梯矩阵，因此我们现在研究行阶梯矩阵$\vb*{A}$如何变为行最简矩阵。
+
+    对矩阵$\vb*{A}$的每一非零行$x$，记第$x$行的首非零元为$a_{xy}$，并对第$x$行作倍法变换$a_{xy}^{-1}r_{x}$，这就使得每一非零行的首非零元的值均变为$1$，满足\Refx{定义}{行最简矩阵}的第$2$项要求。
+
+    从矩阵$\vb*{A}$的最后一个非零行$x=r$起始，设该非零行的首非零元位于$(x,y)$，且前序的变换已经使得首非零元的值均为$1$，而首非零元左侧的值均为$0$，那么现对$s=1,2,\cdots,x-1$行作一系列消法变换$r_{s}-a_{sy}r_{x}$，使第$x$行的首非零元$(x,y)$所在列的其他元素均变为$0$，且不会改变位于$(x,y)$左上的任何元素的值，那么就可以对$x=r,\cdots,2,1$重复该过程，这就使得所有首非零元所在列的其他元素均为$0$，满足\Refx{定义}{行最简矩阵}的第3项要求。
+\end{Proof}
+
+在此，我们不加证明的指出，对于某一特定的矩阵$\vb*{A}$，其对应的行最简矩阵是唯一的。
+
+在本小节的最后，让我们来考察行阶梯矩阵和行最简矩阵与线性方程组求解的联系
+\begin{equation*}
+    \begin{pmatrix}
+        2&0&1&1&9\\
+        0&3&1&0&9\\
+        0&0&1&1&7\\
+        0&0&0&2&8\\
+    \end{pmatrix}\qquad
+    \begin{pmatrix}
+        1&0&0&0&1\\
+        0&1&0&0&2\\
+        0&0&1&0&3\\
+        0&0&0&1&4\\
+    \end{pmatrix}
+\end{equation*}
+不难验证，以上两个行阶梯矩阵和行最简矩阵分别对应以下两个同解的线性方程组
+\begin{equation*}
+    \begin{cases}
+        ~2x_1+0x_2+1x_3+1x_4=9\\
+        ~0x_1+3x_2+1x_3+0x_4=9\\
+        ~0x_1+0x_2+1x_3+1x_4=7\\
+        ~0x_1+0x_2+0x_3+2x_4=8\\
+    \end{cases}\qquad
+    \begin{cases}
+        ~x_1=1\\
+        ~x_2=2\\
+        ~x_3=3\\
+        ~x_4=4\\
+    \end{cases}
+\end{equation*}
+这就为线性方程组的求解指明了思路，首先要通过初等行变换将其变为行阶梯矩阵，再将其变为行最简矩阵，而上述的\Refx{定理}{初等行变换和行阶梯矩阵}和\Refx{定理}{初等行变换和行最简矩阵}证明了这两个过程均是可行的，且给出了实现该过程的具体变换方法。
+
+这一示例也揭示了行最简矩阵的意义，即线性方程组的解的表示。
+
+我们将在第四章中进一步讨论线性方程组的求解问题。
+
+\subsection{相抵标准型}
+本小节将在上一小节的基础上，脱离线性方程组的背景和初等行变换的限制，讨论通过一般的初等变换，能否进一步将矩阵变为一种更为简单的形式，从而引出矩阵的一个重要性质。
+\begin{Definition}[相抵标准形]
+    若矩阵$\vb*{F}$为$m\times n$矩阵，且
+    \begin{Equation}[相抵标准形]
+        \vb*{F}=\begin{pmatrix}
+            \vb*{E}_{r}&\vb*{O}\\
+            \vb*{O}&\vb*{O}
+        \end{pmatrix}_{m\times n}
+    \end{Equation}
+    其中$0\leq r\leq\cmin{m,n}$，那我们就称$\vb*{F}$是一个\uwave{相抵标准形}。
+\end{Definition}
+\Refx{定义}{相抵标准形}指出，相抵标准形完全由$m,n,r$三个数确定，其中$r$为左上角$\vb*{E}_r$的阶数，当$r=0$时标准形$\vb*{F}$为零矩阵\footnote
+{
+    当$r=0$时，有
+    $\vb*{F}_{m\times n}=
+    \begin{pNiceMatrix}[first-row,first-col]
+        &0&n\\
+        0&\vb*{E}_r&\vb*{O}\\
+        m&\vb*{O}&\vb*{O}
+    \end{pNiceMatrix}=\vb*{O}_{m\times n}$
+}
+，当$r=m=n$时标准形$\vb*{F}$为单位矩阵\footnote
+{
+    当$r=m=n$时，有
+    $\vb*{F}_{m\times n}=
+    \begin{pNiceMatrix}[first-row,first-col]
+        &r&0\\
+        r&\vb*{E}_r&\vb*{O}\\
+        0&\vb*{O}&\vb*{O}
+    \end{pNiceMatrix}=\vb*{E}_{r}$
+}
+。
+
+以下列出的三个矩阵均为相抵标准形
+\begin{Equation}[相抵标准形]
+    \left(
+    \begin{array}{ccc}
+        1&0&0\\
+        0&1&0\\ 
+        0&0&1\\
+    \end{array}
+    \right)
+    \qquad
+    \left(
+    \begin{array}{cc|c}
+        1&0&0\\
+        0&1&0\\ \hline
+        0&0&0\\
+    \end{array}
+    \right)
+    \qquad
+    \left(
+    \begin{array}{cc|cc}
+        1&0&0&0\\
+        0&1&0&0\\ \hline
+        0&0&0&0\\
+    \end{array}
+    \right)
+\end{Equation}
+
+\begin{Theorem}[相抵标准型与初等变换]
+    设矩阵$\vb*{A}$是任意$m\times n$型的矩阵，那么矩阵$\vb*{A}$总是可以通过有限次的初等变换，变为一个$m\times n$型的相抵标准形。
+\end{Theorem}
+\begin{Proof}
+    若$\vb*{A}$是零矩阵，则其已经为相抵标准形。若$\vb*{A}$不是零矩阵，那么就对矩阵$\vb*{A}$的行数和列数的较小者运用数学归纳法，记$p$为行数和列数的较小者，即$p=\cmin{m,n}$。
+
+    当$p=1$时，矩阵$\vb*{A}$为行向量或列向量，此时$\vb*{A}$显然可以通过初等变换变为相抵标准型。
+    \begin{equation*}
+        \vb*{A}^{*}=\begin{pmatrix}
+            1&0&0&\cdots&0
+        \end{pmatrix}\qquad
+        \vb*{A}^{*}=\begin{pmatrix}
+            1\\
+            0\\
+            0\\
+            \vdots\\
+            0\\
+        \end{pmatrix}
+    \end{equation*}
+
+    当$p=\cmin{m-1,n-1}$时，假设此时矩阵$\vb*{A}$可以通过有限次初等变换变为相抵标准型
+
+    当$p=\cmin{m,n}$时，由于矩阵$\vb*{A}$不是零矩阵，因此总能通过换法变换使得$a_{11}\neq 0$，进而可以通过倍法变换使得$a_{11}=1$，故不妨设$a_{11}=1$，现对矩阵$\vb*{A}$进行两轮初等变换。
+    \begin{enumerate}
+        \item 对于$2\leq x\leq m$，实施初等行变换$r_{x}-\dfrac{a_{x1}}{a_{11}}r_{1}$，使得第一列除$a_{11}=1$的元素均变为$0$。
+        \item 对于$2\leq y\leq n$\hspace{3pt}，实施初等列变换$c_{y}-\dfrac{a_{1y}}{a_{11}}c_{1}$，使得第一行除$a_{11}=1$的元素均变为$0$。
+    \end{enumerate}
+    这就得到了矩阵$\vb*{A}_1$
+    \begin{equation*}
+        \vb*{A}_1=
+        \left(
+        \begin{array}{c|ccc}
+            1&0&\cdots&0\\ \hline
+            0&a_{22}-\frac{a_{21}}{a_{11}}a_{12}-\frac{a_{12}}{a_{11}}a_{21}&\cdots&a_{2n}-\frac{a_{21}}{a_{11}}a_{1n}-\frac{a_{1n}}{a_{11}}a_{21}\\
+            \vdots&\vdots&&\vdots\\
+            0&a_{m2}-\frac{a_{m1}}{a_{11}}a_{12}-\frac{a_{12}}{a_{11}}a_{m1}&\cdots&a_{mn}-\frac{a_{m1}}{a_{11}}a_{1n}-\frac{a_{1n}}{a_{11}}a_{m1}
+        \end{array}
+        \right)=
+        \begin{pmatrix}
+            1&\vb*{0}^{T}\\
+            \vb*{0}&\vb*{F}_1
+        \end{pmatrix}
+    \end{equation*}
+
+    其中我们记$\vb*{A}_1$的$(m-1)\times(n-1)$的右下分块为$\vb*{F}_1$。
+
+    由于矩阵$\vb*{F}_1$是一个$(m-1)\times (n-1)$的矩阵，其$p=\cmin{m-1,n-1}$，根据归纳假设，矩阵$\vb*{F}_1$可以通过有限次初等变换变为相抵标准型$\vb*{F}_1^{*}$，且当$\vb*{F}_1$嵌入矩阵$\vb*{A}_1$，对应的初等行变换和初等列变换的实施，完全不会影响其左侧的列向量$\vb*{0}$和上侧的行向量$\vb*{0}^T$。
+
+    如果我们记$\vb*{A}_1^{*}$为矩阵$\vb*{A}_1$经由其分块$\vb*{F}_1\rightarrow\vb*{F}_1^{*}$的初等变换后形成的矩阵，那么
+    \begin{equation*}
+        \vb*{A}_{1}^{*}=
+        \begin{pNiceArray}{c|ccc}[margin]
+            1&0&\cdots&0\\ \hline
+            0&\Block{3-3}<\LARGE>{\vb*{F}_1^{*}}\\
+            \vdots&&&\\
+            0&&&\\
+        \end{pNiceArray}
+    \end{equation*}
+
+    不难看出$\vb*{A}_{1}^{*}$也是相抵标准型，这就证明了$p=\cmin{m,n}$的矩阵也可以通过有限次初等变换变为相抵标准型，根据数学归纳法的原理，这就证明了该定理是成立的。
+\end{Proof}
+
+\Refx{定理}{相抵标准型与初等变换}指出，任何矩阵都可以通过有限次初等变换变为相抵标准形，而在下一节中我们还会进一步证明每个矩阵变换得到的相抵标准形是唯一的。\footnote{为了本节剩余内容的证明，我们需要先暂时的承认这一点。}
+
+\subsection{初等变换与可逆矩阵}
+本小节将给出矩阵可逆的若干充要条件，并给出利用初等变换求逆矩阵的实用方法。
+
+\begin{Theorem}[矩阵可逆与相抵标准形]
+    设矩阵$\vb*{A}$是一个$n$阶方阵。
+
+    矩阵$\vb*{A}$可逆的充分必要条件是，矩阵$\vb*{A}$的相抵标准形是$n$阶单位矩阵$\vb*{E}_{n}$。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知矩阵$\vb*{A}$可逆，欲证明矩阵$\vb*{A}$的相抵标准形是$n$阶单位矩阵$\vb*{E}$。
+
+    不妨设$\vb*{A}$的相抵标准型为$n$阶矩阵$\vb*{F}$
+    \begin{equation*}
+        \vb*{F}=\begin{pmatrix}
+            \vb*{E}_r&\vb*{O}\\
+            \vb*{O}&\vb*{O}
+        \end{pmatrix}
+    \end{equation*}
+
+    由于$\vb*{A}\sim\vb*{F}$，根据\Refx{定理}{矩阵相抵的必要条件}，存在可逆矩阵$\vb*{P},\vb*{Q}$，使得
+    \begin{equation*}
+        \vb*{P}\vb*{A}\vb*{Q}=
+        \begin{pmatrix}
+            \vb*{E}_r&\vb*{O}\\
+            \vb*{O}&\vb*{O}
+        \end{pmatrix}=\vb*{F}_{n}
+    \end{equation*}
+    使用反证法，假设$r<n$，由于$\vb*{F}_{n}$的第$\vb*{r}+1$列为零列向量，因此
+    \begin{Equation}
+        \vb*{P}\vb*{A}\vb*{Q}\vb*{e}_{r+1}=\vb*{0}
+    \end{Equation}
+    但是$\vb*{P},\vb*{A},\vb*{Q}$均为可逆矩阵，根据\Refx{定理}{可逆矩阵的消去律}，三者均可以消去，即
+    \begin{Equation}
+        \vb*{e}_{r+1}=\vb*{0}
+    \end{Equation}
+    但是$\vb*{e}_{r+1}$作为单位列向量，其第$r+1$行应为$1$，这就与上式推出$\vb*{e}_{r+1}=\vb*{0}$相矛盾，因此假设不成立，故有$r=n$，此时相抵标准形$\vb*{F}_n=\vb*{E}$，这就证明了必要性。
+
+    \textbf{充分性}\quad 已知矩阵$\vb*{A}$的相抵标准形是$n$阶单位矩阵$\vb*{E}$，欲证明矩阵$\vb*{A}$可逆。
+
+    由于$\vb*{A}\sim\vb*{E}$，根据\Refx{定理}{矩阵相抵的必要条件}可知存在可逆矩阵$\vb*{P},\vb*{Q}$使得
+    \begin{Equation}
+        \vb*{P}\vb*{A}\vb*{Q}=\vb*{E}
+    \end{Equation}
+    那么在上式两侧同时左乘$\vb*{P}^{-1}$并右乘$\vb*{Q}^{-1}$，这就得到
+    \begin{Equation}
+        \vb*{A}=\vb*{P}^{-1}\vb*{E}\vb*{Q}^{-1}=\vb*{P}^{-1}\vb*{Q}^{-1}
+    \end{Equation}
+    根据\Refx{定理}{逆矩阵的运算律}可知，可逆矩阵$\vb*{P},\vb*{Q}$的逆矩阵$\vb*{P}^{-1},\vb*{Q}^{-1}$仍然可逆，且两个可逆的矩阵的积$\vb*{P}^{-1}\vb*{Q}^{-1}=\vb*{A}$也为可逆矩阵，即矩阵$\vb*{A}$可逆，这就证明了充分性。
+\end{Proof}
+
+\begin{Theorem}[矩阵可逆与初等矩阵]
+    设矩阵$\vb*{A}$是一个$n$阶方阵。
+
+    矩阵$\vb*{A}$可逆的充分必要条件是，矩阵$\vb*{A}$可以表示为有限个初等矩阵的乘积。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知矩阵$\vb*{A}$可逆，欲证明矩阵$\vb*{A}$可以表示为有限个初等矩阵的乘积。
+
+    根据\Refx{定理}{矩阵可逆与相抵标准形}可知，可逆矩阵$\vb*{A}$的相抵标准型为单位矩阵$\vb*{E}$，这就可以推出$\vb*{A}\sim\vb*{E}$，即矩阵$\vb*{A}$可以通过有限次初等变换变为单位矩阵$\vb*{E}$。
+    
+    根据\Refx{定理}{初等矩阵与初等变换}，存在初等矩阵$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$和$\vb*{Q}_1,\vb*{Q}_2,\cdots,\vb*{Q}_s$
+    \begin{Equation}[矩阵可逆与初等矩阵1]
+        \overbrace{\vb*{P}_r\cdots\vb*{P}_2\vb*{P}_1}^{\text{共$r$项}}\vb*{A}~\overbrace{\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s}^{\text{共$s$项}}=\vb*{E}
+    \end{Equation}
+    此处的式\ref{式:矩阵可逆与初等矩阵1}与先前\Refx{定理}{矩阵相抵的必要条件}中的式\ref{式:矩阵相抵的必要条件1}相似，但目的不同。
+
+    从而在式\ref{式:矩阵可逆与初等矩阵1}两侧左乘$\vb*{P}_1^{-1}\vb*{P}_2^{-1}\cdots\vb*{P}_r^{-1}$并右乘$\vb*{Q}_{s}^{-1}\cdots\vb*{Q}_{2}^{-1}\vb*{Q}_{1}^{-1}$，得到
+    \begin{Equation}[矩阵可逆与初等矩阵2]
+        \vb*{A}=\overbrace{\vb*{P}_1^{-1}\vb*{P}_2^{-1}\cdots\vb*{P}_r^{-1}}^{\text{共$r$项}}\overbrace{\vb*{Q}_{s}^{-1}\cdots\vb*{Q}_{2}^{-1}\vb*{Q}_{1}^{-1}}^{\text{共$s$项}}
+    \end{Equation}
+    根据\Refx{定理}{初等矩阵的可逆性}，初等矩阵$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$和$\vb*{Q}_1,\vb*{Q}_2,\cdots,\vb*{Q}_s$的逆矩阵也均为初等矩阵，因此式\ref{式:矩阵可逆与初等矩阵2}就说明了$\vb*{A}$可以表示为有限个初等矩阵的乘积。
+
+    \textbf{充分性}\quad 已知矩阵$\vb*{A}$可以表示为有限个初等矩阵的乘积，欲证明矩阵$\vb*{A}$可逆。
+
+    这是容易的，因为根据\Refx{定理}{初等矩阵的可逆性}可知一切初等矩阵均为可逆矩阵，而根据\Refx{定理}{逆矩阵的运算律}可知有限个可逆矩阵的乘积仍为可逆矩阵，因此$\vb*{A}$可逆。
+\end{Proof}
+
+在先前\Refx{定理}{逆矩阵的单边性}中，我们知道当$\vb*{A}$可逆时，由$\vb*{A}\vb*{B}=\vb*{E}$或$\vb*{B}\vb*{A}=\vb*{E}$是可以推出$\vb*{B}$是$\vb*{A}$的逆矩阵。当时我们也提及到事实上$\vb*{A}$可逆的条件是不必要的，即仅需通过$\vb*{A}\vb*{B}=\vb*{E}$或$\vb*{B}\vb*{A}=\vb*{E}$就可以推出$\vb*{A}$可逆且$\vb*{A}^{-1}=\vb*{B}$，下面的定理将证明这一点。
+
+\begin{Theorem}[矩阵可逆的单边形式]
+    设矩阵$\vb*{A}$是一个$n$阶方阵。
+
+    矩阵$\vb*{A}$可逆的充分必要条件是，存在$n$阶矩阵$\vb*{B}$使得$\vb*{A}\vb*{B}=\vb*{E}$或$\vb*{B}\vb*{A}=\vb*{E}$。
+\end{Theorem}
+\begin{Proof}
+    必要性是显然的，当已知$\vb*{A}$可逆时，根据\Refx{定义}{逆矩阵}可以立即得到$\vb*{B}=\vb*{A}^{-1}$满足要求，下面我们证明充分性，即已知$\vb*{A}\vb*{B}=\vb*{E}$或$\vb*{B}\vb*{A}=\vb*{E}$，欲证$\vb*{A}$可逆。
+
+    为了证明的简洁，这里假设已知条件是$\vb*{A}\vb*{B}=\vb*{E}$，对于$\vb*{B}\vb*{A}=\vb*{E}$的情况可以类似证明。
+
+    不妨设$\vb*{A}$的相抵标准型为$n$阶矩阵$\vb*{F}$
+    \begin{equation*}
+        \vb*{F}=\begin{pmatrix}
+            \vb*{E}_r&\vb*{O}\\
+            \vb*{O}&\vb*{O}
+        \end{pmatrix}
+    \end{equation*}
+
+    由于$\vb*{A}\sim\vb*{F}$，根据\Refx{定理}{矩阵相抵的必要条件}，存在可逆矩阵$\vb*{P},\vb*{Q}$，使得
+    \begin{equation*}
+        \vb*{P}\vb*{A}\vb*{Q}=
+        \begin{pmatrix}
+            \vb*{E}_r&\vb*{O}\\
+            \vb*{O}&\vb*{O}
+        \end{pmatrix}=\vb*{F}_{n}
+    \end{equation*}
+    使用反证法，假设$r<n$，由于$\vb*{F}_{n}$的第$\vb*{r}+1$行为零行向量，因此
+    \begin{Equation}
+        \vb*{e}_{r+1}^T\vb*{P}\vb*{A}\vb*{Q}=\vb*{0}^T
+    \end{Equation}
+    在上式两侧右乘$\vb*{Q}^{-1}$和$\vb*{B}$，即有
+    \begin{Equation}
+        \vb*{e}_{r+1}^T\vb*{P}\vb*{A}\vb*{Q}\vb*{Q}^{-1}\vb*{B}=\vb*{0}^T
+    \end{Equation}
+    由于$\vb*{Q}\vb*{Q}^{-1}=\vb*{E}$，根据条件有$\vb*{A}\vb*{B}=\vb*{E}$，因此
+    \begin{Equation}
+        \vb*{e}_{r+1}^T\vb*{P}=\vb*{0}^{T}
+    \end{Equation}
+    但是$\vb*{P}$又是可逆矩阵，可以在等式两侧约去，因此
+    \begin{Equation}
+        \vb*{e}_{r+1}^T=\vb*{0}^T
+    \end{Equation}
+    但是$\vb*{e}_{r+1}^T$作为单位行向量，其第$r+1$列应为$1$，这就与上式推出$\vb*{e}_{r+1}^T=\vb*{0}^T$相矛盾，因此假设不成立，故有$r=n$，此时相抵标准形$\vb*{F}_n=\vb*{E}$，这就证明了$\vb*{A}$的相抵标准形是单位矩阵，根据\Refx{定理}{矩阵可逆与相抵标准形}，这就说明$\vb*{A}$是可逆矩阵，充分性得证。
+\end{Proof}
+在以上三个定理的证明中，几乎都用到了\Refx{定理}{矩阵相抵的必要条件}的结论或其证明思路，即当$\vb*{A}\sim\vb*{B}$时存在可逆矩阵$\vb*{P},\vb*{Q}$使得$\vb*{P}\vb*{A}\vb*{Q}=\vb*{B}$，这是一个必要条件，那么自然会想到，这是否也为充分条件，这在之前是一个很难的问题，但是在有了上面证明的\Refx{定理}{矩阵可逆与初等矩阵}之后，问题就可以迎刃而解了，我们给出以下的定理。
+
+\begin{Theorem}[矩阵相抵的充要条件]
+    设$\vb*{A},\vb*{B}$均为$m\times n$型的矩阵。
+    
+    \begin{enumerate}
+        \item 矩阵$\vb*{A}\sim\vb*{B}$的充要条件是，存在$\vb*{P}_{m\times m}$和$\vb*{Q}_{n\times n}$，使得
+        \begin{Equation}[矩阵相抵的必要条件]
+            \vb*{P}\vb*{A}\vb*{Q}=\vb*{B}
+        \end{Equation}
+        \item 矩阵$\vb*{A}\xSim{r}\vb*{B}$的充要条件是，存在$m$阶可逆矩阵$\vb*{P}$使得$\vb*{P}\vb*{A}=\vb*{B}$。
+        \item 矩阵$\vb*{A}\xSim{c}\vb*{B}$的充要条件是，存在$n$\hspace{6pt}阶可逆矩阵$\vb*{Q}$使得$\vb*{A}\vb*{Q}=\vb*{B}$。
+    \end{enumerate}
+\end{Theorem}
+\begin{Proof}
+    以性质1为例证明，另外两条性质可以完全类似的证明。
+
+    必要性的证明已经由\Refx{定理}{矩阵相抵的必要条件}完成，现在证明充分性。
+
+    已知存在可逆矩阵$\vb*{P},\vb*{Q}$使得$\vb*{P}\vb*{A}\vb*{Q}=\vb*{B}$，根据\Refx{定理}{矩阵可逆与初等矩阵}，两者可以分别用初等矩阵的积表示为$\vb*{P}=\vb*{P}_1\vb*{P}_2\cdots\vb*{P}_r$和$\vb*{Q}=\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s$，即
+    \begin{Equation}[矩阵相抵的充要条件1]
+        \overbrace{\vb*{P}_1\vb*{P}_2\cdots\vb*{P}_r}^{\text{共$r$项}}\vb*{A}~\overbrace{\vb*{Q}_1\vb*{Q}_2\cdots\vb*{Q}_s}^{\text{共$s$项}}=\vb*{B}
+    \end{Equation}
+    从而在式\ref{式:矩阵可逆与初等矩阵1}两侧左乘$\vb*{P}_r^{-1}\cdots\vb*{P}_2^{-1}\vb*{P}_1^{-1}$并右乘$\vb*{Q}_{s}^{-1}\cdots\vb*{Q}_{2}^{-1}\vb*{Q}_{1}^{-1}$，得到
+    \begin{Equation}[矩阵相抵的充要条件2]
+        \vb*{A}=\overbrace{\vb*{P}_r^{-1}\cdots\vb*{P}_2^{-1}\vb*{P}_1^{-1}}^{\text{共$r$项}}\vb*{B}\overbrace{\vb*{Q}_{s}^{-1}\cdots\vb*{Q}_{2}^{-1}\vb*{Q}_{1}^{-1}}^{\text{共$s$项}}
+    \end{Equation}
+    根据\Refx{定理}{初等矩阵与初等变换}，上式右侧可以视为在矩阵$\vb*{B}$上完成了$r$次初等行变换和$s$次初等列变换并得到矩阵$\vb*{A}$，这就证明了$\vb*{A}$与$\vb*{B}$相抵，即$\vb*{A}\sim\vb*{B}$。
+\end{Proof}
+
+
+% 因此，\textbf{任何矩阵都唯一的对应一个相抵标准形}，当矩阵的大小$m\times n$确定时，其对应的相抵标准形就只关于$r$了，我们可以依据$r$的大小将$m\times n$的矩阵分为若干类。该数值$r$反映了矩阵的一个重要的内在性质，称为矩阵的秩，我们将会在下一节正式定义这一概念。\footnote{形象的说，矩阵的相抵标准形就像是“骨架”，矩阵在其相抵标准形上做的一系列形式各异的初等变换就构成了“血肉”。}
