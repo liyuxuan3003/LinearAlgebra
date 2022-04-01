@@ -1,0 +1,719 @@
+\section{矩阵的秩}
+在上一节中，我们提出了\Refx{定义}{相抵标准形}的概念，通过\Refx{定理}{相抵标准形与初等变换}我们知道任何矩阵都可以通过有限次初等变换化为相抵表征形，但当时遗留的问题是，矩阵的相抵标准形是否是唯一的？下面的定理将给出肯定的回答。
+\begin{Theorem}[相抵标准形的唯一性]
+    任意矩阵的相抵标准形唯一。
+\end{Theorem}
+\begin{Proof}
+    设$\vb*{A}$为$m\times n$的矩阵，根据\Refx{定理}{相抵标准形与初等变换}，其存在相抵标准形。
+
+    使用反证法，假设以下的两个矩阵均为$\vb*{A}$的相抵标准形，且$r\neq s$
+    \begin{equation*}
+        \vF_r=
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\qquad
+        \vF_s=
+        \begin{pmatrix}
+            \vE_s&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{equation*}
+    我们不妨设$r<s$，由于$\vA\sim\vF_r$且$\vA\sim\vF_s$，根据\Refx{定理}{矩阵相抵的充要条件}
+    \begin{equation*}
+        \vP_1\vA\vQ_1=
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\qquad
+        \vP_2\vA\vQ_2=
+        \begin{pmatrix}
+            \vE_s&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{equation*}
+    其中，$\vP_1,\vP_2$分别为$m$阶可逆方阵，$\vQ_1,\vQ_2$分别为$n$阶可逆方阵。
+
+    因此有（左式右式均等于$\vA$）
+    \begin{Equation}[相抵标准形唯一性1]
+        \vP_1^{-1}
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ_1^{-1}
+        =
+        \vP_2^{-1}
+        \begin{pmatrix}
+            \vE_s&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ_2^{-1}
+    \end{Equation}
+    上式\ref{式:相抵标准形唯一性1}两侧，左乘$\vP_2$，右乘$\vQ_2$
+    \begin{Equation}[相抵标准形唯一性2]
+        \vP_2\vP_1^{-1}
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ_1^{-1}\vQ_2=
+        \begin{pmatrix}
+            \vE_s&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{Equation}
+    我们分别记
+    \begin{Equation}[相抵标准形唯一性3]
+        \vP_2\vP_1^{-1}=\begin{pNiceMatrix}[first-row,last-col]
+            r&m-r&\\
+            \vP_{11}&\vP_{12}&r\\
+            \vP_{21}&\vP_{22}&m-r\\
+        \end{pNiceMatrix}\qquad
+        \vQ_1^{-1}\vQ_2=\begin{pNiceMatrix}[first-row,last-col]
+            r&n-r&\\
+            \vQ_{11}&\vQ_{12}&r\\
+            \vQ_{21}&\vQ_{22}&n-r\\
+        \end{pNiceMatrix}
+    \end{Equation}
+    将式\ref{式:相抵标准形唯一性3}代入式\ref{式:相抵标准形唯一性2}的左侧，展开得
+    \begin{align*}
+        \begin{pmatrix}
+            \vP_{11}&\vP_{12}\\
+            \vP_{21}&\vP_{22}
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vQ_{11}&\vQ_{12}\\
+            \vQ_{21}&\vQ_{22}
+        \end{pmatrix}
+        \hspace{-1pt}
+        =
+        \hspace{-1pt}
+        \begin{pmatrix}
+            \vP_{11}&\vO\\
+            \vP_{21}&\vO\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vQ_{11}&\vQ_{12}\\
+            \vQ_{21}&\vQ_{22}
+        \end{pmatrix}
+        \hspace{-1pt}
+        =
+        \hspace{-1pt}
+        \begin{pmatrix}
+            \vP_{11}\vQ_{11}&\vP_{11}\vQ_{12}\\
+            \vP_{21}\vQ_{11}&\vP_{21}\vQ_{12}
+        \end{pmatrix}
+    \end{align*}
+
+    将上式代入式\ref{式:相抵标准形唯一性2}
+    \begin{Equation}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&n-r&\\
+            r&\vP_{11}\vQ_{11}&\vP_{11}\vQ_{12}\\
+            m-r&\vP_{21}\vQ_{11}&\vP_{21}\vQ_{12}\\
+        \end{pNiceMatrix}=
+        \begin{pNiceMatrix}[first-row,last-col]
+            s&n-s&\\
+            \vE_s&\vO&s\\
+            \vO&\vO&m-s\\
+        \end{pNiceMatrix}
+    \end{Equation}
+    由于矩阵分块方式不一致，将$\vF_s$重分块为
+    \begin{Equation}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&n-r&\\
+            r&\vP_{11}\vQ_{11}&\vP_{11}\vQ_{12}\\
+            m-r&\vP_{21}\vQ_{11}&\vP_{21}\vQ_{12}\\
+        \end{pNiceMatrix}=
+        \begin{pNiceArray}{c|cc}[first-row,last-col]
+            r&s-r&n-s&\\
+            \vE_r&\vO&\vO&s\\ \hline
+            \vO&\vE_{s-r}&\vO&s-r\\
+            \vO&\vO&\vO&m-s
+        \end{pNiceArray}
+    \end{Equation}
+    因此$\vP_{11}\vQ_{11}=\vE_r$，$\vP_{11}\vQ_{12}=\vO$，$\vP_{21}\vQ_{11}=\vO$，而$\vP_{21}\vQ_{12}=\begin{pmatrix}
+        \vE_{s-r}&\vO\\
+        \vO&\vO\\
+    \end{pmatrix}$。
+
+    但由于$\vP_{11}\vQ_{11}=\vE_r$，根据\Refx{定理}{矩阵可逆的单边形式}，可以得出$\vP_{11},\vQ_{11}$均可逆，那么结合\Refx{定理}{可逆矩阵的消去律}以及$\vP_{11}\vQ_{12}=\vO$和$\vP_{21}\vQ_{11}=\vO$，这就可以分别得出$\vQ_{12}=\vO$和$\vP_{21}=\vO$的结论，那么两者的乘积应为$\vP_{21}\vQ_{12}=\vO$。
+
+    但是这就与上文$\vP_{21}\vQ_{12}=\begin{pmatrix}
+        \vE_{s-r}&\vO\\
+        \vO&\vO\\
+    \end{pmatrix}$的结论相矛盾了，故$r\neq s$不成立。
+
+    因此有$r=s$，即矩阵的相抵标准形唯一。
+\end{Proof}
+\Refx{定理}{相抵标准形的唯一性}指出，任何矩阵都对应一个唯一的相抵标准形
+\begin{equation*}
+    \vF_{m\times n}=\begin{pmatrix}
+        \vE_r&\vO\\
+        \vO&\vO\\
+    \end{pmatrix}
+\end{equation*}
+相抵标准形的三要素是$m,n,r$，每个矩阵都将唯一的对应这三个数值，其中$m,n$即为矩阵的行数和列数，那么$r$也可以视为矩阵的一个属性，我们将$r$定义为矩阵的秩。
+\begin{Definition}[矩阵的秩]
+    设矩阵$\vA$的相抵标准形为
+    \begin{equation*}
+        \begin{pmatrix}
+            \vE_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{equation*}
+    定义相抵标准形中$\vE_r$的$r$为矩阵$\vb*{A}$的\uwave{秩}，记为$r(\vA)$。
+\end{Definition}
+\Refx{定义}{矩阵的秩}中使用$r(\vA)$表示矩阵的秩是因为“秩”的英文rank。
+
+\subsection{矩阵的秩的基本性质}
+\begin{Theorem}[矩阵相抵与秩]
+    设$\vA,\vB$是两个同型的矩阵，那么$\A\sim\B$的充要条件是
+    \begin{Equation}[矩阵相抵与秩]
+        r(\A)=r(\B)
+    \end{Equation}
+    这就是说，同型矩阵相抵的充要条件是两者的秩相等。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\vb*{A}\sim\vb*{B}$，假设$\vb*{B}$的相抵标准形是$\vb*{F}$，这就有$\vb*{B}\sim\vb*{F}$，根据\Refx{定理}{矩阵相抵的性质}中的传递性，这就有$\vb*{A}\sim\vb*{F}$，因此$\vb*{A},\vb*{B}$具有相同的相抵标准形，故$r(\A)=r(\B)$。
+
+    \textbf{充分性}\quad 已知$r(\vb*{A})=r(\vb*{B})$，由于$\A,\B$同型，因此两者的相抵标准形相同，记为$\vF$，从而有$\A\sim\vF$和$\B\sim\vF$，根据\Refx{定理}{矩阵相抵的性质}中的传递性，这就有$\A\sim\B$。
+\end{Proof}
+\Refx{定理}{矩阵相抵与秩}揭示了矩阵相抵的本质即秩的相等。
+
+\Refx{定理}{矩阵相抵与秩}可以立即得出以下推论。
+
+\begin{Corollary}[初等变换的秩不变性]
+    初等变换不会改变矩阵的秩。
+\end{Corollary}
+\begin{Proof}
+    设矩阵$\vb*{A}$经过一次初等变换变为$\vb*{B}$，根据\Refx{定义}{矩阵的相抵}，这就有$\A\sim\B$，根据\Refx{定理}{矩阵相抵与秩}，这就有$r(\A)=r(\B)$，即初等变换不改变矩阵的秩。
+\end{Proof}
+\Refx{推论}{初等变换的秩不变性}指出初等变换作为一种矩阵变换，其深刻意义在于它并不改变矩阵的秩，同时又是这样的变换中最基元的形式，这就是初等变换的初等性所在。
+
+\Refx{推论}{初等变换的秩不变性}是关于初等变换的，但事实上分块初等变换也不改变秩。
+
+\Refx{定义}{相抵标准形}指出，对于矩阵$\vb*{A}_{m\times n}$，其秩满足$r(\vb*{A})\leq\cmin{m,n}$，也就是说，矩阵的秩总是小于等于行数和列数中较小的那个，或者说
+\begin{itemize}
+    \item 对于$\A_{m\times n}$，如果行数小于列数，即$m<n$，那么$r(\A)$的最大取值为行数$m$。
+    \item 对于$\A_{m\times n}$，如果行数大于列数，即$m>n$，那么$r(\B)$的最大取值为列数$n$。
+\end{itemize}
+下式分别列出了$m<n$和$m>n$时秩最大时的相抵标准形的示例
+\begin{equation*}
+    \begin{pmatrix}
+        1&0&0\\
+        0&1&0\\
+    \end{pmatrix}\qquad
+    \begin{pmatrix}
+        1&0\\
+        0&1\\
+        0&0\\
+    \end{pmatrix}
+\end{equation*}
+我们分别为$m<n$和$m>n$具有最大的秩的矩阵一个特殊的名称。
+\begin{Definition}[行满秩矩阵]
+    设矩阵$A$是一个$m\times n$的矩阵，且其行数小于列数$m<n$。
+
+    那么如果矩阵$\vb*{A}$的秩满足$r(\A)=m$，那么就称$\vA$是\uwave{行满秩矩阵}。
+\end{Definition}
+
+\begin{Definition}[列满秩矩阵]
+    设矩阵$A$是一个$m\times n$的矩阵，且其行数大于列数$m>n$。
+
+    那么如果矩阵$\vb*{A}$的秩满足$r(\A)=n$\hspace{3pt}，那么就称$\vA$是\uwave{列满秩矩阵}。
+\end{Definition}
+特别的，当矩阵的行数和列数相同时，即对于$n$阶方阵，我们还可以定义以下概念。
+\begin{Definition}[满秩矩阵]
+    设矩阵$A$是一个$n$阶方阵。
+
+    如果矩阵$\A$的秩满足$r(\A)=n$，那么就称其为\uwave{满秩矩阵}，否则称其为\uwave{降秩矩阵}。
+\end{Definition}
+\begin{Theorem}[可逆矩阵的秩]
+    设矩阵$\vA$是一个$n$阶可逆矩阵，那么其秩为
+    \begin{Equation}[可逆矩阵的秩]
+        r(\vA)=n
+    \end{Equation}
+    这就是说，可逆矩阵等同于满秩矩阵，不可逆局矩阵等同于降秩矩阵。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{矩阵可逆与相抵标准形}，矩阵可逆的充要条件是其相抵标准形为单位矩阵，这就是说，可逆矩阵必然满秩$r(\vA)=n$，不可逆矩阵必然降秩$r(\vA)<n$。
+\end{Proof}
+我们知道，秩被定义为矩阵相抵标准形中$1$的个数，但实际上，秩的计算并不需要将矩阵化为相抵标准形，下面的定理将给出一个更简便的计算矩阵的秩的方式。
+
+\begin{Theorem}[行阶梯矩阵的秩]
+    行阶梯矩阵的秩序等于其首非零元的个数。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定理}{初等行变换和行最简矩阵}，我们知道，通过初等变换将行阶梯矩阵变为行最简矩阵，并不会改变首非零元的个数，因此下面我们就来讨论行最简矩阵。
+
+    设$\vb*{A}_{m\times n}$是行最简矩阵，设其非零行共有$r$行，即首非零元总共有$r$个。
+    
+    对于第$x=1,2,\cdots,r$行的位于$(x,y)$的首非零元，实施初等列变换$c_{y}\leftrightarrow c_x$将第$x$行的首非零元从$(x,y)$换至$(x,x)$，这就使得矩阵$\vb*{A}$的左上角变为了$\vb*{E}_r$的单位矩阵。
+
+    对于第$y=r+1,r+2,\cdots,n$列，分别实施$r$次初等列变换$c_{y}-a_{yx}c_x$，其中$x$对于每一列的$y$依次取$x=1,2,\cdots,r$，每一次的初等列变换均会将$(x,y)$置为零，每列的$r$次初等列变换就会将该列的元素均置为零，这就最终使得$r+1,r+2,\cdots,n$列上的元素均为零。
+
+    由此可见，得到的相抵标准形中$\vb*{E}_r$的$r$与行最简矩阵的首非零元的个数$r$相等。
+\end{Proof}
+\Refx{定理}{行阶梯矩阵的秩}指出，相抵标准形中的$1$完全来自行阶梯矩阵中的首非零元，因此求矩阵的秩只需要将其变换为行阶梯矩阵，首非零元的个数即为矩阵的秩。
+
+\subsection{矩阵的秩的等式与不等式}
+本小节将介绍与矩阵的秩有关的若干重要的等式和不等式，首先定义一个新的概念。
+\begin{Definition}[子阵与余子阵]
+    设$\vA$是一个$m\times n$的矩阵，任意选取其中的$p$行$q$列。
+
+    定义矩阵$\A$中位于这$p$行$q$列的交叉点上的元素，依照其原先在矩阵$\A$中的相对位置构成的$p\times q$的矩阵，为矩阵$\A$的一个\uwave{子阵}。定义在矩阵$\A$中移除这$p$行$q$列上的所有元素后余下的元素依照相对位置构成的$(m-p)\times(n-q)$的矩阵，为矩阵$\A$的一个\uwave{余子阵}。
+\end{Definition}
+
+例如对于以下矩阵，选取第$1,3$行和第$1,3$列，则子阵为$\begin{pmatrix}
+    a_{11}&a_{13}\\
+    a_{31}&a_{33}
+\end{pmatrix}$，而余子阵为$\begin{pmatrix}
+    a_{22}
+\end{pmatrix}$。
+\begin{Equation}
+    \A=
+    \begin{pNiceMatrix}[first-row,last-col] 
+        1&2&3\\
+        a_{11}&a_{12}&a_{13}&1\\
+        a_{21}&a_{22}&a_{23}&2\\
+        a_{31}&a_{32}&a_{33}&3\\
+        \CodeAfter
+        \tikz \node [highlight = (1-1) (1-3)] {} ;
+        \tikz \node [highlight = (3-1) (3-3)] {} ;
+        \tikz \node [highlight = (1-1) (3-1)] {} ;
+        \tikz \node [highlight = (1-3) (3-3)] {} ;
+    \end{pNiceMatrix}
+\end{Equation}
+例如对于以下矩阵，选取第$2$行和第$2$列，则子阵为$\begin{pmatrix}
+    a_{22}
+\end{pmatrix}$，而余子阵为$\begin{pmatrix}
+    a_{11}&a_{13}\\
+    a_{31}&a_{33}
+\end{pmatrix}$。
+\begin{Equation}
+    \A=
+    \begin{pNiceMatrix}[first-row,last-col] 
+        1&2&3\\
+        a_{11}&a_{12}&a_{13}&1\\
+        a_{21}&a_{22}&a_{23}&2\\
+        a_{31}&a_{32}&a_{33}&3\\
+        \CodeAfter
+        \tikz \node [highlight = (1-2) (3-2)] {} ;
+        \tikz \node [highlight = (2-1) (2-3)] {} ;
+    \end{pNiceMatrix}
+\end{Equation}
+形象的说，选取$p$行$q$列就像是用一只荧光笔，横着涂上选取的$p$行，竖着涂上选取的$q$列，那么此时，被涂上两次颜色的元素就构成子阵，未涂色的元素就构成余子阵。
+
+\begin{Theorem}[矩阵的秩与子阵]
+    设矩阵$\A$具有子阵$\B$，那么
+    \begin{Equation}[矩阵的秩与子阵]
+        r(\B)\leq r(\A)
+    \end{Equation}
+    这就是说，矩阵子阵的秩必然小于等于矩阵自身的秩。
+\end{Theorem}
+\begin{Proof}
+    该证明超出线性代数的范围，证明从略。
+\end{Proof}
+
+\begin{Theorem}[矩阵的秩与准对角阵]
+    设矩阵$\A,\B$构成了以下的准对角矩阵，那么
+    \begin{Equation}[矩阵的秩与分块矩阵]
+        r
+        \begin{pmatrix}
+            \A&\vO\\
+            \vO&\B\\
+        \end{pmatrix}=
+        r(\A)+r(\B)
+    \end{Equation}
+    这就是说，矩阵秩的和等同于其构成的准对角矩阵的秩。
+\end{Theorem}
+\begin{Proof}
+    设$\A_{r\times s}$和$\B_{u\times v}$，设$r(\A)=a$和$r(\B)=b$，那么两者的相抵标准形
+    \begin{equation*}
+        \A_{r\times s}\sim
+        \begin{pNiceMatrix}[first-row,last-col]
+            a&s-a\\
+            \E_a&\vO&a\\
+            \vO&\vO&r-a\\
+        \end{pNiceMatrix}\qquad\quad
+        \B_{r\times s}\sim
+        \begin{pNiceMatrix}[first-row,last-col]
+            b&v-b\\
+            \E_b&\vO&b\\
+            \vO&\vO&u-b\\
+        \end{pNiceMatrix}
+    \end{equation*}
+    将两者变换为相抵标准形的初等变换作用于两者构成的准对角矩阵，从而有
+    \begin{Equation}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &s&v\\
+            r&\A&\vO\\
+            u&\vO&\B\\
+        \end{pNiceMatrix}\sim
+        \begin{pNiceArray}[first-row,last-col]{cc|cc}
+            a&s-a&b&v-b\\
+            \E_a&\vO&\Block{2-2}<\LARGE>{\vb*{O}}&&a\\
+            \vO&\vO&&&r-a\\ \hline
+            \Block{2-2}<\LARGE>{\vb*{O}}&&\E_b&\vO&b\\
+            &&\vO&\vO&u-b\\
+        \end{pNiceArray}
+    \end{Equation}
+    使得变量$i,j$依次取$i=r+1,~r+2,~\cdots,r+b$和$j=s+1,~s+2,~\cdots,s+b$，对于共$b$组的$(i,j)$，实施$b$次初等行变换$r_i\leftrightarrow r_{i-r+a}$和初等列变换$c_j\leftrightarrow c_{j-s+a}$，得到
+    \begin{Equation}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &s&v\\
+            r&\A&\vO\\
+            u&\vO&\B\\
+        \end{pNiceMatrix}\sim
+        \begin{pNiceArray}[first-row,last-col]{cc|cc}
+            a&\hphantom{-}b\hphantom{-}&\hphantom{-}&\hphantom{-}\hphantom{-}\hphantom{-}\\
+            \E_a&\vO&\Block{2-2}<\LARGE>{\vb*{O}}&&a\\
+            \vO&\E_b&&&b\\ \hline
+            \Block{2-2}<\LARGE>{\vb*{O}}&&\Block{2-2}<\LARGE>{\vb*{O}}\\
+            &&&&\hphantom{u-b}\\
+        \end{pNiceArray}
+    \end{Equation}
+    根据\Refx{定义}{矩阵的秩}，这一准对角矩阵的秩为$a+b$，即$r(\A)+r(\B)$。
+
+    以上的证明也可以通过分块初等变换实现。
+\end{Proof}
+\begin{Theorem}[秩的可逆矩阵相乘不变性]
+    设$\A$为$m\times n$的矩阵，而$\vP,\vQ$为可逆矩阵，则
+    \begin{Equation}[秩的可逆矩阵相乘不变性]
+        r(\vP\A\vQ)=r(\A)
+    \end{Equation}
+    这就是说，与可逆矩阵相乘并不改变矩阵的秩。
+\end{Theorem}
+\begin{Proof}
+    因为$\vP,\vQ$可逆，根据\Refx{定理}{矩阵相抵的充要条件}，有$\A\sim\vP\A\vQ$。根据\Refx{定理}{矩阵相抵与秩}，相抵矩阵具有相同的秩，故$r(\A)=r(\vP\A\vQ)$。
+\end{Proof}
+
+\begin{Theorem}[秩的数乘不变性]
+    设$\A$为$m\times n$的矩阵，那么
+    \begin{Equation}
+        r(k\A)=r(\A)
+    \end{Equation}
+    这就是说，矩阵的数乘并不会改变矩阵的秩。
+\end{Theorem}
+\begin{Proof}
+    对于矩阵$k\A$的每一行$x=1,2,\cdots,m$，做$m$次行倍法变换$k^{-1}r_x$得到矩阵$\A$，根据\Refx{定义}{矩阵的相抵}，有$\A\sim k\A$，根据\Refx{定理}{矩阵相抵与秩}，有$r(A)=r(k\A)$。
+\end{Proof}
+
+\begin{Theorem}[秩的转置不变性]
+    设$\vA$为$m\times n$的矩阵，那么
+    \begin{Equation}
+        r(\A^T)=r(\A)
+    \end{Equation}
+    这就是说，矩阵的转置并不会改变矩阵的秩。
+\end{Theorem}
+\begin{Proof}
+    设$\A$的相抵标准形为$\vF$
+    \begin{equation*}
+        \vF=\begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{equation*}
+    由于$\A\sim\vF$，根据\Refx{定理}{矩阵相抵的充要条件}，存在可逆矩阵$\vP,\vQ$，使得
+    \begin{equation*}
+        \vP\A\vQ=\vF
+    \end{equation*}
+    根据\Refx{定理}{矩阵转置运算的性质}
+    \begin{equation*}
+        \vF^{T}=(\vP\vA\vQ)^{T}=\vQ^T\vA^T\vP^T
+    \end{equation*}
+    根据\Refx{定理}{逆矩阵的运算律}，由于$\vP,\vQ$可逆，故其转置$\vP^T,\vQ^T$也可逆。根据\Refx{定理}{矩阵相抵的充要条件}，有$\vF^{T}\sim\vA^T$，故有$r(\vF^{T})=r(\vA^{T})$，而已知$r(\vF)=r(\vA)$，同时，显然相抵标准形$\vF$与其转置$\vF^T$具有相同的秩，因此就有$r(\A^T)=r(\A)$。
+\end{Proof}
+
+\begin{Theorem}[秩的加法不等式]
+    设$\vA,\vB$均为$m\times n$的矩阵，那么
+    \begin{Equation}
+        r(\A+\B)\leq r(\A)+r(\B)
+    \end{Equation}
+    这就是说，两个矩阵和的秩必然小于等于两者秩的和。
+\end{Theorem}
+\begin{Proof}
+    将$\A,\B$构成准对角矩阵$\vb*{G}_1$，进行以下的分块初等变换
+    \begin{equation*}
+        \vb*{G}_1=
+        \begin{pmatrix}
+            \A&\vO\\
+            \vO&\B\\
+        \end{pmatrix}
+        \xlongrightarrow{r_1+\E_mr_2}
+        \begin{pmatrix}
+            \A&\B\\
+            \vO&\B\\            
+        \end{pmatrix}
+        \xlongrightarrow{c_2+c_1\E_n}
+        \begin{pmatrix}
+            \A&\A+\B\\
+            \vO&\B\\            
+        \end{pmatrix}=\vb*{G}_2
+    \end{equation*}
+    根据\Refx{定理}{矩阵的秩与准对角阵}
+    \begin{equation*}
+        r(\A+\B)\leq r(\vb*{G}_1)
+    \end{equation*}
+    根据\Refx{定理}{矩阵的秩与子阵}
+    \begin{equation*}
+        r(\vb*{G}_2)=r(\A)+r(\B)
+    \end{equation*}
+    同时$\vb*{G}_1\sim\vb*{G}_2$，即$r(\vb*{G}_1)=r(\vb*{G}_2)$，这就可以得到$r(\A+\B)\leq r(\A)+r(\B)$。
+\end{Proof}
+
+\begin{Theorem}[秩的乘法不等式]
+    设$\A,\B$分别为$m\times s$和$s\times n$的矩阵，那么
+    \begin{Equation}
+        r(\A\B)=\cmin{r(\A),r(\B)}
+    \end{Equation}
+    这就是说说，两个矩阵积的秩必然小于等于两者中秩较小的那一个。
+\end{Theorem}
+\begin{Proof}
+    设$\A$的相抵标准形为
+    \begin{equation*}
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+    \end{equation*}
+    根据\Refx{定理}{矩阵相抵的充要条件}，存在可逆矩阵$\vP,\vQ$使得
+    \begin{equation*}
+        \A=\vP
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ
+    \end{equation*}
+    等式两侧同乘以$\B$
+    \begin{equation*}
+        \A\B=\vP
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ\B
+    \end{equation*}
+    相同的矩阵具有相同的秩，同时根据\Refx{定理}{秩的可逆矩阵相乘不变性}
+    \begin{Equation}[秩的乘法不等式1]
+        r(\A\B)=r
+        \qty[\vP\begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\vQ\B]
+        =r\qty[\begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\vQ\B]
+    \end{Equation}
+    在式\ref{式:秩的乘法不等式1}中，我们令$\vb*{Q}\vb*{B}$
+    \begin{Equation}[秩的乘法不等式2]
+        \vQ\B=
+        \begin{pNiceMatrix}[first-row,last-col]
+            s\\
+            \vB_1&r\\
+            \vB_2&m-r\\
+        \end{pNiceMatrix}
+    \end{Equation}
+    将式\ref{式:秩的乘法不等式2}代入式\ref{式:秩的乘法不等式1}
+    \begin{equation*}
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\vQ\B=
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vB_1\\
+            \vB_2
+        \end{pmatrix}=
+        \begin{pmatrix}
+            \vB_1\\
+            \vO
+        \end{pmatrix}
+    \end{equation*}
+    根据\Refx{定理}{矩阵的秩与准对角阵}
+    \begin{Equation}[秩的乘法不等式3]
+        r(\A\B)=r\qty[\begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\vQ\B]=r
+        \begin{pmatrix}
+            \vB_1\\
+            \vO
+        \end{pmatrix}=r(\B_1)
+    \end{Equation}
+    根据\Refx{定理}{矩阵的秩与子阵}
+    \begin{Equation}[秩的乘法不等式4]
+        r(\B_1)\leq r
+        \begin{pmatrix}
+            \B_1\\
+            \B_2
+        \end{pmatrix}\xlongequal{\text{式\ref{式:秩的乘法不等式2}}}
+        r(\vQ\B)=r(\B)
+    \end{Equation}
+    结合式\ref{式:秩的乘法不等式3}和\ref{式:秩的乘法不等式4}可得
+    \begin{Equation}
+        r(\A\B)\leq r(\B)
+    \end{Equation}
+    这就证明了矩阵乘积的秩必然小于等于右乘矩阵的秩。
+    
+    结合\Refx{定理}{秩的转置不变性}立即使用该结论
+    \begin{equation*}
+        r(\A\B)\xlongequal{\text{\Refx{定理}{秩的转置不变性}}}r((\A\B)^T)=r(\B^T\A^T)\leq r(\A^T)\xlongequal{\text{\Refx{定理}{秩的转置不变性}}}r(\A)
+    \end{equation*}
+    即有
+    \begin{Equation}[秩的乘法不等式4]
+        r(\A\B)\leq r(\A)
+    \end{Equation}
+    这就证明了矩阵乘积的秩必然小于等于左乘矩阵的秩，故$r(\A\B)=\cmin{r(\A),r(\B)}$。
+\end{Proof}
+
+\begin{Theorem}[秩与乘积为零矩阵]
+    设$\A,\B$为$m\times s$和$s\times n$的矩阵，若$\A\B=\vO$，那么
+    \begin{Equation}
+        r(\A)+r(\B)\leq s
+    \end{Equation}
+    即如果两个矩阵的积为零矩阵，那么两者秩的和小于等于左矩阵列数和右矩阵行数。
+\end{Theorem}
+\begin{Proof}
+    设$\A$的相抵标准形为
+    \begin{equation*}
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO
+        \end{pmatrix}
+    \end{equation*}
+    根据\Refx{定理}{矩阵相抵的充要条件}，存在可逆矩阵$\vP,\vQ$使得
+    \begin{equation*}
+        \A=\vP
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ
+    \end{equation*}
+    等式两侧同乘以$\B$，考虑到$\A\B=\vO$
+    \begin{equation*}
+        \A\B=\vO=\vP
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ\B
+    \end{equation*}
+    由于$\vP$是可逆矩阵，等式两侧同乘以$P^{-1}$
+    \begin{Equation}
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}
+        \vQ\B=\vO
+    \end{Equation}
+    为了使得上式成立$\vQ\vB$的前$r$行的元素必须均为零，即
+    \begin{equation*}
+        \vQ\B=
+        \begin{pNiceMatrix}[first-row,last-col]
+            n\\
+            \vO&r\\
+            \vB_2&s-r\\
+        \end{pNiceMatrix}
+    \end{equation*}
+    根据\Refx{定理}{矩阵的秩与准对角阵}
+    \begin{equation*}
+        r(\B)=r(\vQ\vB)\xlongequal{\text{\Refx{定理}{矩阵的秩与准对角阵}}}r(\B_2)\leq\cmin{n,s-r}\leq s-r
+    \end{equation*}
+    这就证明了$r(\B)\leq s-r$，而根据假设$r(\A)=r$，因此就有$r(\A)+r(\B)\leq s$。
+\end{Proof}
+
+在本小节的最后，我们明确一些特殊矩阵的秩。
+\begin{Theorem}[零矩阵的秩]
+    矩阵秩为$0$的充要条件是该矩阵为零矩阵。
+\end{Theorem}
+\begin{Proof}
+    零矩阵的秩显然为$0$，零矩阵不可能通过初等变换变化为非零矩阵，因此非零矩阵也不可能通过初等变换变化为零矩阵，即非零矩阵不与零矩阵相抵，故非零矩阵的秩不为$0$。
+\end{Proof}
+
+\begin{Theorem}[非零行列向量的秩]
+    非零的行向量和列向量的秩为$1$。
+\end{Theorem}
+\begin{Proof}
+    设行向量或列向量的秩为$r$，由于其$\cmin{m,n}=1$，因此有$0\leq r\leq 1$。
+
+    但条件称向量是非零的，根据\Refx{定理}{零矩阵的秩}有$r\neq 0$，因此只能取$r=1$。
+\end{Proof}
+
+\subsection{矩阵的秩与齐次线性方程组}
+在本节的最后，我们通过秩的观点对齐次线性方程组进行一些研究。
+
+我们知道，对于齐次线性方程组
+\begin{Equation}[齐次线性方程组]
+    \begin{cases}
+        a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=0\\ 
+        a_{21}x_1+a_{21}x_2+\cdots+a_{2n}x_n=0\\
+        ~\vdots\\
+        a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=0
+    \end{cases}
+\end{Equation}
+其可以用矩阵方程表示为$\A\vb*{x}=\vb*{0}$表示，现在我们来研究齐次线性方程组的解。
+
+对于任何的齐次线性方程组，因为$\A\vb*{0}=\vb*{0}$，因此其至少具有一个$x=\vb*{0}$的零解，同时如果其存在非零解$x=\vb*{x}_0$能使得$\A\vb*{x}_0=\vb*{0}$，那么$x=k\vb*{x}_0$显然也都是方程的解。
+
+对于齐次线性方程组，根据以上讨论，其解只有两类情况
+\begin{enumerate}
+    \item 具有一个零解。
+    \item 具有一个零解和无穷多个非零解。
+\end{enumerate}
+\begin{Theorem}[齐次线性方程组具有非零解的充要条件]
+    设$\A$是$m\times n$矩阵。
+    
+    那么线性方程组$\A\vb*{x}=\vb*{0}$具有非零解的充要条件是
+    \begin{Equation}[齐次线性方程组具有非零解的充要条件]
+        r(\A)<n
+    \end{Equation}
+    这就是说，若$\A$是行降秩矩阵，方程具有非零解，若$\A$是行满秩矩阵，方程只有零解。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\A\vb*{x}_0=\vb*{0}$具有非零解$\vb*{x}=\vb*{x}_0$，那么$\vb*{A}\vb*{x}_0=\vb*{0}$，根据\Refx{定理}{秩与乘积为零矩阵}和\Refx{定理}{非零行列向量的秩}，由于$A_{m\times n},~(\vb*{x}_0)_{n\times 1}$，且$\vb*{x}_0$为非零列向量
+    \begin{equation*}
+        r(\A)+r(\vb*{x}_0)=r(\A)+1\leq n
+    \end{equation*}
+    因此就有$r(\A)\leq n-1$成立，从而就可以得出$r(\A)<n$。
+
+    \textbf{充分性}\quad 已知$r(\A)<n$，设$\A$的相抵标准形为$\begin{pmatrix}
+        \E_r&\vO\\
+        \vO&\vO
+    \end{pmatrix}$，其中$r=r(\A)$。
+
+    根据\Refx{定理}{矩阵相抵的充要条件}，存在可逆矩阵$\vP,\vQ$使得
+    \begin{equation*}
+        \vP\A\vQ=
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}  
+    \end{equation*}
+    由于$r=r(\A)<n$，因此可以在上式两侧同乘$\vb*{e}_{r+1}$
+    \begin{equation*}
+        \vb*{P}\vb*{A}\vb*{Q}\vb*{e}_{r+1}=
+        \begin{pmatrix}
+            \E_r&\vO\\
+            \vO&\vO\\
+        \end{pmatrix}\vb*{e}_{r+1}=\vb*{0}  
+    \end{equation*}
+    由于$\vP$可逆，上式两侧同乘以$\vb*{P}^{-1}$即得$\A\vQ\vb*{e}_{r+1}=\vb*{0}$，这里若假设$\vb*{Q}\vb*{e}_{r+1}=\vb*{0}$，由于$\vQ$可逆从而推出$\vb*{e}_{r+1}=\vb*{0}$导致矛盾，因此假设不成立，从而这里应有$\vb*{Q}\vb*{e}_{r+1}\neq\vb*{0}$。
+    
+    那么$\vb*{x}_0=\vb*{Q}\vb*{e}_{r+1}$就是一个使得$\vb*{A}\vb*{x}_0=\vb*{0}$成立的非零解。
+\end{Proof}

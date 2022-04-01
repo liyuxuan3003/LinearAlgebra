@@ -182,7 +182,7 @@ x=x+k*y;                /* 消法变换 */
 \begin{Proof}
     通过将初等矩阵和矩阵$\vb*{A}$列出，即可很容易的观察到这一结论，此处证明从略。
 \end{Proof}
-\Refx{定理}{初等矩阵与初等变换}指出，矩阵的初等变换可以归结为与初等矩阵做矩阵乘法，行初等变换对应初等矩阵的左乘，列初等变换对应初等矩阵的右乘，这就使得我们将矩阵乘法和初等变换联系在一起，从而可以通过矩阵乘法的方式对初等变换进行更深入的研究\footnote{虽说“换法阵、倍法阵、消法阵”中的法阵两字\textbf{与魔法阵毫无关系}，但是也不妨这样来理解，试想初等变换事实上就是作用在矩阵上的某种奇妙的魔法，那么施法有两种模式，第一种便是直接对矩阵施加魔法，即矩阵的初等变换，第二种是先将魔法以魔法阵的形式存储在某种标准的魔法卷轴中，随后在用魔法卷轴对矩阵施加魔法，即矩阵与初等矩阵相乘。}。
+\Refx{定理}{初等矩阵与初等变换}指出，矩阵的初等变换可以归结为与初等矩阵做矩阵乘法，行初等变换对应初等矩阵的左乘，列初等变换对应初等矩阵的右乘，这就使得我们将矩阵乘法和初等变换联系在一起，从而可以通过矩阵乘法的方式对初等变换进行更深入的研究\footnote{虽说“换法阵、倍法阵、消法阵”中的法阵两字\textbf{与魔法阵毫无关系}，但是也不妨这样来理解，试想初等变换事实上就是作用在矩阵上的某种奇妙的魔法，那么施法有两种模式，第一种便是直接对矩阵施加魔法，即矩阵的初等变换，第二种是先将魔法以魔法阵的形式存储在某种标准的魔法卷轴中，随后再用魔法卷轴对矩阵施加魔法，即矩阵与初等矩阵相乘。}。
 
 下面我们来研究初等矩阵的一些性质。
 \begin{Theorem}[初等矩阵的可逆性]
@@ -492,7 +492,7 @@ x=x+k*y;                /* 消法变换 */
 
 我们将在第四章中进一步讨论线性方程组的求解问题。
 
-\subsection{相抵标准型}
+\subsection{相抵标准形}
 本小节将在上一小节的基础上，脱离线性方程组的背景和初等行变换的限制，讨论通过一般的初等变换，能否进一步将矩阵变为一种更为简单的形式，从而引出矩阵的一个重要性质。
 \begin{Definition}[相抵标准形]
     若矩阵$\vb*{F}$为$m\times n$矩阵，且
@@ -553,13 +553,13 @@ x=x+k*y;                /* 消法变换 */
     \right)
 \end{Equation}
 
-\begin{Theorem}[相抵标准型与初等变换]
+\begin{Theorem}[相抵标准形与初等变换]
     设矩阵$\vb*{A}$是任意$m\times n$型的矩阵，那么矩阵$\vb*{A}$总是可以通过有限次的初等变换，变为一个$m\times n$型的相抵标准形。
 \end{Theorem}
 \begin{Proof}
     若$\vb*{A}$是零矩阵，则其已经为相抵标准形。若$\vb*{A}$不是零矩阵，那么就对矩阵$\vb*{A}$的行数和列数的较小者运用数学归纳法，记$p$为行数和列数的较小者，即$p=\cmin{m,n}$。
 
-    当$p=1$时，矩阵$\vb*{A}$为行向量或列向量，此时$\vb*{A}$显然可以通过初等变换变为相抵标准型。
+    当$p=1$时，矩阵$\vb*{A}$为行向量或列向量，此时$\vb*{A}$显然可以通过初等变换变为相抵标准形。
     \begin{equation*}
         \vb*{A}^{*}=\begin{pmatrix}
             1&0&0&\cdots&0
@@ -573,7 +573,7 @@ x=x+k*y;                /* 消法变换 */
         \end{pmatrix}
     \end{equation*}
 
-    当$p=\cmin{m-1,n-1}$时，假设此时矩阵$\vb*{A}$可以通过有限次初等变换变为相抵标准型
+    当$p=\cmin{m-1,n-1}$时，假设此时矩阵$\vb*{A}$可以通过有限次初等变换变为相抵标准形
 
     当$p=\cmin{m,n}$时，由于矩阵$\vb*{A}$不是零矩阵，因此总能通过换法变换使得$a_{11}\neq 0$，进而可以通过倍法变换使得$a_{11}=1$，故不妨设$a_{11}=1$，现对矩阵$\vb*{A}$进行两轮初等变换。
     \begin{enumerate}
@@ -599,7 +599,7 @@ x=x+k*y;                /* 消法变换 */
 
     其中我们记$\vb*{A}_1$的$(m-1)\times(n-1)$的右下分块为$\vb*{F}_1$。
 
-    由于矩阵$\vb*{F}_1$是一个$(m-1)\times (n-1)$的矩阵，其$p=\cmin{m-1,n-1}$，根据归纳假设，矩阵$\vb*{F}_1$可以通过有限次初等变换变为相抵标准型$\vb*{F}_1^{*}$，且当$\vb*{F}_1$嵌入矩阵$\vb*{A}_1$，对应的初等行变换和初等列变换的实施，完全不会影响其左侧的列向量$\vb*{0}$和上侧的行向量$\vb*{0}^T$。
+    由于矩阵$\vb*{F}_1$是一个$(m-1)\times (n-1)$的矩阵，其$p=\cmin{m-1,n-1}$，根据归纳假设，矩阵$\vb*{F}_1$可以通过有限次初等变换变为相抵标准形$\vb*{F}_1^{*}$，且当$\vb*{F}_1$嵌入矩阵$\vb*{A}_1$，对应的初等行变换和初等列变换的实施，完全不会影响其左侧的列向量$\vb*{0}$和上侧的行向量$\vb*{0}^T$。
 
     如果我们记$\vb*{A}_1^{*}$为矩阵$\vb*{A}_1$经由其分块$\vb*{F}_1\rightarrow\vb*{F}_1^{*}$的初等变换后形成的矩阵，那么
     \begin{equation*}
@@ -612,10 +612,10 @@ x=x+k*y;                /* 消法变换 */
         \end{pNiceArray}
     \end{equation*}
 
-    不难看出$\vb*{A}_{1}^{*}$也是相抵标准型，这就证明了$p=\cmin{m,n}$的矩阵也可以通过有限次初等变换变为相抵标准型，根据数学归纳法的原理，这就证明了该定理是成立的。
+    不难看出$\vb*{A}_{1}^{*}$也是相抵标准形，这就证明了$p=\cmin{m,n}$的矩阵也可以通过有限次初等变换变为相抵标准形，根据数学归纳法的原理，这就证明了该定理是成立的。
 \end{Proof}
 
-\Refx{定理}{相抵标准型与初等变换}指出，任何矩阵都可以通过有限次初等变换变为相抵标准形，而在下一节中我们还会进一步证明每个矩阵变换得到的相抵标准形是唯一的。\footnote{为了本节剩余内容的证明，我们需要先暂时的承认这一点。}
+\Refx{定理}{相抵标准形与初等变换}指出，任何矩阵都可以通过有限次初等变换变为相抵标准形，而在下一节中我们还会进一步证明每个矩阵变换得到的相抵标准形是唯一的。\footnote{为了本节剩余内容的证明，我们需要先暂时的承认这一点。}
 
 \subsection{初等变换与可逆矩阵}
 本小节将给出矩阵可逆的若干充要条件，并给出利用初等变换求逆矩阵的实用方法。
@@ -630,7 +630,7 @@ x=x+k*y;                /* 消法变换 */
 
     \textbf{必要性}\quad 已知矩阵$\vb*{A}$可逆，欲证明矩阵$\vb*{A}$的相抵标准形是$n$阶单位矩阵$\vb*{E}$。
 
-    不妨设$\vb*{A}$的相抵标准型为$n$阶矩阵$\vb*{F}$
+    不妨设$\vb*{A}$的相抵标准形为$n$阶矩阵$\vb*{F}$
     \begin{equation*}
         \vb*{F}=\begin{pmatrix}
             \vb*{E}_r&\vb*{O}\\
@@ -679,7 +679,7 @@ x=x+k*y;                /* 消法变换 */
 
     \textbf{必要性}\quad 已知矩阵$\vb*{A}$可逆，欲证明矩阵$\vb*{A}$可以表示为有限个初等矩阵的乘积。
 
-    根据\Refx{定理}{矩阵可逆与相抵标准形}可知，可逆矩阵$\vb*{A}$的相抵标准型为单位矩阵$\vb*{E}$，这就可以推出$\vb*{A}\sim\vb*{E}$，即矩阵$\vb*{A}$可以通过有限次初等变换变为单位矩阵$\vb*{E}$。
+    根据\Refx{定理}{矩阵可逆与相抵标准形}可知，可逆矩阵$\vb*{A}$的相抵标准形为单位矩阵$\vb*{E}$，这就可以推出$\vb*{A}\sim\vb*{E}$，即矩阵$\vb*{A}$可以通过有限次初等变换变为单位矩阵$\vb*{E}$。
     
     根据\Refx{定理}{初等矩阵与初等变换}，存在初等矩阵$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$和$\vb*{Q}_1,\vb*{Q}_2,\cdots,\vb*{Q}_s$
     \begin{Equation}[矩阵可逆与初等矩阵1]
@@ -710,7 +710,7 @@ x=x+k*y;                /* 消法变换 */
 
     为了证明的简洁，这里假设已知条件是$\vb*{A}\vb*{B}=\vb*{E}$，对于$\vb*{B}\vb*{A}=\vb*{E}$的情况可以类似证明。
 
-    不妨设$\vb*{A}$的相抵标准型为$n$阶矩阵$\vb*{F}$
+    不妨设$\vb*{A}$的相抵标准形为$n$阶矩阵$\vb*{F}$
     \begin{equation*}
         \vb*{F}=\begin{pmatrix}
             \vb*{E}_r&\vb*{O}\\
@@ -774,5 +774,274 @@ x=x+k*y;                /* 消法变换 */
     根据\Refx{定理}{初等矩阵与初等变换}，上式右侧可以视为在矩阵$\vb*{B}$上完成了$r$次初等行变换和$s$次初等列变换并得到矩阵$\vb*{A}$，这就证明了$\vb*{A}$与$\vb*{B}$相抵，即$\vb*{A}\sim\vb*{B}$。
 \end{Proof}
 
+在本小节的最后，由\Refx{定理}{矩阵可逆的单边形式}推导一个实践中十分常用的结论。
+\begin{Theorem}[矩阵可交换的充分条件]
+    设$\vb*{A},\vb*{B}$为同阶方阵，若满足
+    \begin{Equation}
+        \vb*{A}\vb*{B}=\vb*{A}+\vb*{B}
+    \end{Equation}
+    那么，矩阵$\vb*{A},\vb*{B}$是可交换的，即$\vb*{A}\vb*{B}=\vb*{B}\vb*{A}$，同时矩阵$(\vb*{A}-\vb*{E})$和$(\vb*{B}-\vb*{E})$互逆。
+\end{Theorem}
+\begin{Proof}
+    研究$(\vb*{A}-\vb*{E})$和$(\vb*{B}-\vb*{E})$的乘积展开式，由于$\vb*{A}\vb*{B}=\vb*{A}+\vb*{B}$
+    \begin{equation*}
+        (\vb*{A}-\vb*{E})(\vb*{B}-\vb*{E})=\A\B-\A-\B+\E=\E
+    \end{equation*}
+    根据\Refx{定理}{矩阵可逆的单边形式}，矩阵$(\A-\E)$与$(\B-\E)$可逆且互为逆矩阵。
+
+    根据\Refx{定义}{逆矩阵}
+    \begin{equation*}
+        (\B-\E)(\A-\E)=\E
+    \end{equation*}
+    但上式左侧又可以展开为
+    \begin{equation*}
+        (\B-\E)(\A-\E)=\B\A-\B-\A+\E
+    \end{equation*}
+    对比上两式，关注到$\B\A=\B+\A$，结合$\A\B=\A+\B$，这就得到了$\A\B=\B\A$。
+\end{Proof}
+
+\subsection{初等变换求逆矩阵}
+% 在目前，逆矩阵主要通过待定系数法求解，随着矩阵阶数的上升，这种求解方法的复杂度是极高的。
+
+在这一小节，我们将给出一种用初等变换方法求逆矩阵的技巧。
+
+设$\A$是一个已知的$n$阶可逆矩阵，那么其逆矩阵$\vb*{A}^{-1}$也可逆，根据\Refx{定理}{矩阵可逆与初等矩阵}，存在初等矩阵$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$，使得$\vb*{A}^{-1}=\vb*{P}_1\vb*{P}_2\cdots\vb*{P}_r$，由于$\A^{-1}\A=\E$
+\begin{equation*}
+    \vb*{P}_1\vb*{P}_2\cdots\vb*{P}_r\vb*{A}=\E
+\end{equation*}
+如果将这一系列初等矩阵左乘单位矩阵$\E$
+\begin{equation*}
+    ~\vb*{P}_1\vb*{P}_2\cdots\vb*{P}_r\vb*{E}=\vb*{A}^{-1}
+\end{equation*}
+虽然我们并不知道$\vb*{P}_1,\vb*{P}_2,\cdots,\vb*{P}_r$具体是什么，但是由以上两个公式可以看出，如果同步的对$\A,\E$做初等行变换，当$\A$变换为$\E$，此时$\E$的变换结果即为所求逆矩阵$\A^{-1}$。
+
+为了保证$\A,\E$上的初等行变换是同步进行的，我们可以构造一个分块矩阵$(\A~\E)$，这样作用在这一分块矩阵上的初等行变换，将一致的作用于分块$\A,\E$上，这可以表示为\footnote{这一过程有些类似于钥匙的复制。}
+\begin{Equation}
+    \begin{pmatrix}
+        \A&\E
+    \end{pmatrix}\xlongrightarrow{\text{初等行变换}}\begin{pmatrix}
+        \E&\A^{-1}
+    \end{pmatrix}
+\end{Equation}
+这就实现了用初等行变换求解逆矩阵的过程。
+
+这种技巧也可以用于在$\A^{-1}$未知时求解矩阵方程$\A\vb*{X}=\B$（其解是$\vb*{X}=\vb*{A}^{-1}\vb*{B}$）
+\begin{Equation}
+    \begin{pmatrix}
+        \A&\B
+    \end{pmatrix}\xlongrightarrow{\text{初等行变换}}\begin{pmatrix}
+        \E&\A^{-1}\B
+    \end{pmatrix}
+\end{Equation}
+下面我们来看一个实例
+\begin{Example}[初等变换求逆矩阵的实例]
+    使用初等变换法求$\A^{-1}$，其中矩阵$\A$
+    \begin{Equation}
+        \A=
+        \begin{pmatrix}
+            0&1&1&1\\
+            1&0&1&1\\
+            1&1&0&1\\
+            1&1&1&0\\
+        \end{pmatrix}
+    \end{Equation}
+\end{Example}
+\begin{Solution}
+    构造$(\A~\E)$，通过在第$r_1$上依次加上第$r_2,r_3,r_4$行，使得第$r_1$行的全部元素转化为$1$
+    \begin{equation*}
+        \left(
+        \begin{array}{cccc|cccc}
+            0&1&1&1&1&0&0&0\\
+            1&0&1&1&0&1&0&0\\
+            1&1&0&1&0&0&1&0\\
+            1&1&1&0&0&0&0&1\\
+        \end{array}
+        \right)
+        \xlongrightarrow[\frac{1}{3}r_1]{r_1+r_2,~r_1+r_3,~r_1+r_4}
+        \left(
+        \begin{array}{cccc|cccc}
+            1&1&1&1&\frac{1}{3}&\frac{1}{3}&\frac{1}{3}&\frac{1}{3}\\
+            1&0&1&1&0&1&0&0\\
+            1&1&0&1&0&0&1&0\\
+            1&1&1&0&0&0&0&1\\
+        \end{array}
+        \right)
+    \end{equation*}
+    在第$r_2,r_3,r_4$上减去$r_1$行，再取负，使得主对角元上均为$1$，其余为$0$
+    \begin{equation*}
+        \xlongrightarrow[-r_2,~-r_3,~r_4]{r_2-r_1,~r_3-r_1,~r_4-r_1}
+        \left(
+        \begin{array}{cccc|cccc}
+            1&1&1&1&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
+            0&1&0&0&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
+            0&0&1&0&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}\\
+            0&0&0&1&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}\\
+        \end{array}
+        \right)
+    \end{equation*}
+    在第$r_1$行上减去$r_2,r_3,r_4$行，使得第一行的非主对角元均变为$0$
+    \begin{equation*}
+        \xlongrightarrow{r_1-r_2,~r_1-r_3,~r_1-r_4}
+        \left(
+        \begin{array}{cccc|cccc}
+            1&1&1&1&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
+            0&1&0&0&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
+            0&0&1&0&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}\\
+            0&0&0&1&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}\\
+        \end{array}
+        \right)
+    \end{equation*}
+    此时左侧的分块已经变为单位矩阵$\E$，那么右侧的分块即为所求的逆矩阵$\A^{-1}$。
+\end{Solution}
+
+\subsection{分块初等变换与分块初等矩阵}
+类似于矩阵的初等变换，我们也可以定义分块矩阵的初等变换。
+
+\begin{Definition}[分块初等变换]
+    设分块矩阵$\A=(\A_{ij})_{r\times s}$，其中分块$\A_{ij}$为$r_i\times s_i$矩阵。
+
+    将分块矩阵$\A=(\A_{ij})_{r\times s}$经过某种变换得到的分块矩阵记为$\B$。\vspace{5pt}
+
+    定义\uwave{换法行块变换}，为交换$\A$第$x$行的分块和第$y$行的分块，记为$\vb*{A}\xlongrightarrow{r_x\leftrightarrow r_y}\vb*{B}$。
+
+    定义\uwave{换法列块变换}，为交换$\A$第$x$列的分块和第$y$列的分块，记为$\vb*{A}\xlongrightarrow{c_x\leftrightarrow c_y}\vb*{B}$。
+
+    将换法行块变换和换法列块变换，统称为\uwave{分块换法变换}。\vspace{5pt}
+
+    定义\uwave{倍法行块变换}，为用$r_x$阶可逆方阵$\vb*{P}$左乘$\vb*{A}$的第$x$行的分块，记为$\vb*{A}\xlongrightarrow{\vb*{P}r_x}\vb*{B}$。
+
+    定义\uwave{倍法列块变换}，为用$c_x$阶可逆方阵$\vb*{Q}$右乘$\vb*{A}$的第$x$列的分块，记为$\vb*{A}\xlongrightarrow{c_x\vb*{Q}}\vb*{B}$。
+
+    将倍法行块变换和倍法列块变换，统称为\uwave{分块倍法变换}。\vspace{5pt}
+
+    定义\uwave{消法行块变换}，为在$\vb*{A}$的第$x$行的分块的基础上，加上由$r_x\times r_y$的矩阵$\vb*{P}$左乘$\vb*{A}$的第$y$行的分块，其中$[\vb*{P}_{r_x\times r_y}(\vb*{A}_{y*})_{r_y\times c_{*}}]_{r_x\times c_{*}}$与$[\vb*{A}_{x*}]_{r_x\times c_{*}}$同型，记为$\vb*{A}\xlongrightarrow{r_x+\vb*{P}r_y}\vb*{B}$。
+
+    定义\uwave{消法列块变换}，为在$\vb*{A}$的第$x$列的分块的基础上，加上由$c_y\times c_x$的矩阵$\vb*{Q}$右乘$\vb*{A}$的第$y$行的分块，其中$[(\vb*{A}_{*y})_{r_{*}\times c_{y}}\vb*{Q}_{c_y\times c_x}]_{r_{*}\times c_{x}}$与$[\vb*{A}_{*x}]_{r_{*}\times c_{x}}$同型，记为$\vb*{A}\xlongrightarrow{c_x+c_y\vb*{Q}}\vb*{B}$。
+    
+    将消法行块变换和消法列块变换，统称为\uwave{分块消法变换}。\vspace{5pt}
+
+    将以上的行块变换统称为\uwave{初等行块变换}，将以上的列块变换统称为\uwave{初等列块变换}。
+    
+    将初等行块变换和初等列块变换，统称为\uwave{分块矩阵的初等变换}或\uwave{分块初等变换}。
+\end{Definition}
+
+\Refx{定义}{分块初等变换}中应注意，与对应的初等变换不同，分块倍法变换和分块消法变换由“乘以一个数”变为“乘以一个矩阵”，且行块和列块变换分别对应左乘和右乘，这是与分块矩阵的所有元素运算均为矩阵运算的特性是相符的，而且这对分块消法变换是必须的，通过数乘无法实现分块行数或列数的转化。此外在分块倍法变换中，如果希望将某一行或列的分块中的每一个元素都乘以$k$，那么可以通过左乘或右乘纯量矩阵$k\E$实现。
+
+\Refx{定义}{分块初等变换}中，注意分块倍法变换要求$\vb*{P},\vb*{Q}$可逆，这是为了保证分块初等变换的可逆性，因为对应的逆变换就是左乘或右乘$\vb*{P}^{-1},\vb*{Q}^{-1}$，这与倍法变换不能乘$0$的意义是一致的。而分块消法变换则没有$\vb*{P},\vb*{Q}$可逆的要求，因对于为分块消法变换，在一般情况下其$\vb*{P}_{r_x\times r_y},\vb*{Q}_{c_y\times c_x}$并不是方阵，而且其逆变换只要改为左乘或右乘$-\vb*{P},-\vb*{Q}$即可。
+
+\Refx{定义}{分块初等变换}中，注意分块换法变换会改变原矩阵的分块结果。
+
+与先前的\Refx{定义}{初等矩阵}，分块初等变换也可以通过与分块初等矩阵表示，分块初等矩阵是分块初等变换作用于分块单位阵上的结果，我们通常仅考虑二阶的分块初等矩阵。
+
+\begin{Definition}[分块初等矩阵]
+    设二阶分块单位矩阵$\vb*{E}$
+    \begin{Equation}
+        \vb*{E}=
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{E}_r&\vb*{O}\\
+            s&\vb*{O}&\vb*{E}_s\\
+        \end{pNiceMatrix}\qquad
+    \end{Equation}
+    定义由$\vb*{E}$经一次分块初等变换的矩阵为二阶\uwave{分块初等矩阵}，有且仅有以下五种。
+
+    在$\vb*{E}$上实施$r_1\leftrightarrow r_2$，得到二阶\uwave{分块换法阵}
+    \begin{Equation}
+        \vb*{E}\xlongrightarrow{r_1\leftrightarrow r_2}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            s&\vb*{O}&\vb*{E}_s\\
+            r&\vb*{E}_r&\vb*{O}\\
+        \end{pNiceMatrix}\qquad
+    \end{Equation}
+    在$\vb*{E}$上实施$\vb*{P}r_1$或$\vb*{P}r_2$，得到二阶\uwave{分块倍法阵}
+    \begin{Equation}
+        \vb*{E}\xlongrightarrow{\vb*{P}r_1}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{P}_r&\vb*{O}\\
+            s&\vb*{O}&\vb*{E}_s\\
+        \end{pNiceMatrix}\qquad
+        \vb*{E}\xlongrightarrow{\vb*{P}r_2}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{E}_r&\vb*{O}\\
+            s&\vb*{O}&\vb*{P}_s\\
+        \end{pNiceMatrix}
+    \end{Equation}
+    在$\vb*{E}$上实施$r_1+\vb*{P}r_2$或$r_2+\vb*{P}r_1$，得到二阶\uwave{分块消法阵}
+    \begin{Equation}
+        \vb*{E}\xlongrightarrow{r_1+\vb*{P}r_2}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{E}_r&\vb*{P}_{r\times s}\\
+            s&\vb*{O}&\vb*{E}_s\\
+        \end{pNiceMatrix}\qquad
+        \vb*{E}\xlongrightarrow{r_2+\vb*{P}r_1}
+        \begin{pNiceMatrix}[first-row,first-col]
+            &r&s\\
+            r&\vb*{E}_r&\vb*{O}\\
+            s&\vb*{P}_{s\times r}&\vb*{E}_s\\
+        \end{pNiceMatrix}
+    \end{Equation}
+    以上定义也可以由对应的初等列块变换实现，得到的结果是完全相同的。
+\end{Definition}
+根据\Refx{定义}{分块初等矩阵}不难验证，与初等矩阵类似
+\begin{itemize}
+    \item 对分块矩阵实施一次初等行块变换，等同于左乘对应的分块初等矩阵。
+    \item 对分块矩阵实施一次初等列块变换，等同于右乘对应的分块初等矩阵。
+\end{itemize}
+分块初等矩阵都是可逆矩阵，其逆矩阵可以通过想象其逆变换得到。
+
+二阶分块换法阵的逆矩阵
+\begin{Equation}
+    \begin{pmatrix}
+        \vb*{O}&\vb*{E}_s\\
+        \vb*{E}_r&\vb*{O}\\
+    \end{pmatrix}^{-1}=
+    \begin{pmatrix}
+        \vb*{O}&\vb*{E}_s\\
+        \vb*{E}_r&\vb*{O}\\
+    \end{pmatrix}
+\end{Equation}
+二阶分块倍法阵的逆矩阵
+\begin{Equation}
+    \begin{pmatrix}
+        \vb*{P}_r&\vb*{O}\\
+        \vb*{O}&\vb*{E}_s\\
+    \end{pmatrix}^{-1}=
+    \begin{pmatrix}
+        \vb*{P}_r^{-1}&\vb*{O}\\
+        \vb*{O}&\vb*{E}_s\\
+    \end{pmatrix}\qquad
+    \begin{pmatrix}
+        \vb*{E}_r&\vb*{O}\\
+        \vb*{O}&\vb*{P}_s\\
+    \end{pmatrix}^{-1}=
+    \begin{pmatrix}
+        \vb*{E}_r&\vb*{O}\\
+        \vb*{O}&\vb*{P}_s^{-1}\\
+    \end{pmatrix}
+\end{Equation}
+二阶分块消法阵的逆矩阵
+\begin{Equation}
+    \begin{pmatrix}
+        \vb*{E}_r&\vb*{P}_{r\times s}\\
+        \vb*{O}&\vb*{E}_s\\
+    \end{pmatrix}^{-1}=
+    \begin{pmatrix}
+        \vb*{E}_r&-\vb*{P}_{r\times s}\\
+        \vb*{O}&\vb*{E}_s\\
+    \end{pmatrix}\qquad
+    \begin{pmatrix}
+        \vb*{E}_r&\vb*{O}\\
+        \vb*{P}_{s\times r}&\vb*{E}_s\\
+    \end{pmatrix}^{-1}=
+    \begin{pmatrix}
+        \vb*{E}_r&\vb*{O}\\
+        -\vb*{P}_{s\times r}&\vb*{E}_s\\
+    \end{pmatrix}
+\end{Equation}
+以上结论也可以通过\Refx{表}{四分块矩阵的逆矩阵}得出。
 
 % 因此，\textbf{任何矩阵都唯一的对应一个相抵标准形}，当矩阵的大小$m\times n$确定时，其对应的相抵标准形就只关于$r$了，我们可以依据$r$的大小将$m\times n$的矩阵分为若干类。该数值$r$反映了矩阵的一个重要的内在性质，称为矩阵的秩，我们将会在下一节正式定义这一概念。\footnote{形象的说，矩阵的相抵标准形就像是“骨架”，矩阵在其相抵标准形上做的一系列形式各异的初等变换就构成了“血肉”。}
