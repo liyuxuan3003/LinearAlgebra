@@ -1,0 +1,471 @@
+\section{行列式的性质}
+在行列式的计算中，尽管理论上，我们总是可以根据的\Refx{定理}{行列式的按行展开}不断的的将高阶行列式降阶，从而计算出行列式的值。但实际上，这样的计算效率很低。
+
+可以证明，如果$n$阶行列式中没有零元素，将其完全展开将需要超过$n!$次乘法运算。作为直观的例子，当$n=25$时乘法运算次数将达到$1\times 10^{25}$的数量级，这一计算任务不可能被世界上任何一台计算机在合理时间内完成，因此研究行列式的性质以提高效率是有必要的。
+
+\subsection{行列式的转置不变性}
+\begin{Theorem}[行列式的转置不变性]
+    方阵转置的行列式等于原方程的行列式，即
+    \begin{Equation}[行列式的转置不变性]
+        |\A|=|\A^T|
+    \end{Equation}
+    其中矩阵$\A$是一个$n$阶方阵。
+\end{Theorem}
+\begin{Proof}
+    下面我们用数学归纳法证明$|\A|=|\A^T|$，当$n=1$时式\ref{式:行列式的转置不变性}显然成立。
+
+    假设式\ref{式:行列式的转置不变性}对于$n-1$阶行列式成立，现在要证明式\ref{式:行列式的转置不变性}对于$n$阶行列式也成立。我们不妨记$\A=(a_{ij})_{n\times n}$，那么$\A^T=(a_{ji})_{n\times n}$，现在我们将$\A^T$按照第$i$行展开，即
+    \begin{Equation}[行列式的转置1]
+        |\A^T|=\Sum{j=1}{n}{(-1)^{i+j}a_{ji}\abs{\A^T\smqty(i\\ j)}}
+    \end{Equation}
+    这里$\A^T\smqty(i\\ j)$表示的是将$\A^T$中的第$i$行和第$j$列去除后的余子阵，不难想象，这实际上等同于将原矩阵$\A$中的第$j$行和第$i$列去除后的余子阵$\A\smqty(j\\ i)$再转置得到的$\qty[\A\smqty(j\\ i)]^T$。
+
+    因此应有
+    \begin{Equation}[行列式的转置2]
+        \abs{\A^T\smqty(i\\ j)}=\abs{\qty[\A\smqty(j\\ i)]^T}
+    \end{Equation}
+    而这里的$\qty[\A\smqty(j\\ i)]^T$是一个$n-1$阶方阵，根据归纳假设，其行列式与$\A\smqty(j\\ i)$的行列式相等
+    \begin{Equation}[行列式的转置3]
+        \abs{\A^T\smqty(i\\ j)}=\abs{\A\smqty(j\\ i)}
+    \end{Equation}
+    将式\ref{式:行列式的转置3}代入式\ref{式:行列式的转置1}
+    \begin{Equation}[行列式的转置4]
+        |\A^T|=\Sum{j=1}{n}{(-1)^{i+j}a_{ji}\abs{\A\smqty(j\\ i)}}
+    \end{Equation}
+    现在右侧便完全关于矩阵$\A$了，但该展开式中的$i,j$与\Refx{定理}{行列式的按行展开}相比刚好倒置了，或者说，其实际是在以第$i$列展开$\A$。但是到这里我们尚且还不知道按列展开的结果与按行展开是否是相同的，因此，我们势必要将这里的按列展开化为按行展开。
+
+    在式\ref{式:行列式的转置1}中，我们是取了$\A^T$的第$i$行对$|\A^T|$进行展开，这里的第$i$行实际上可以取任意的一行，且展开的结果也均为$|\A^T|$，因此我们将$i$取遍每一行并加和，即得
+    \begin{Equation}[行列式的转置5]
+        |\A^T|=\frac{1}{n}\Sum{i=1}{n}{\Sum{j=1}{n}{(-1)^{i+j}a_{ji}\abs{\A^T\smqty(i\\ j)}}}
+    \end{Equation}
+    在上式中代入式\ref{式:行列式的转置4}
+    \begin{Equation}[行列式的转置6]
+        |\A^T|=\frac{1}{n}\Sum{i=1}{n}{\Sum{j=1}{n}{(-1)^{i+j}a_{ji}\abs{\A\smqty(j\\ i)}}}
+    \end{Equation}
+    这里的累加次序是可以相互交换的
+    \begin{Equation}[行列式的转置7]
+        |\A^T|=\frac{1}{n}\Sum{j=1}{n}{\Sum{i=1}{n}{(-1)^{i+j}a_{ji}\abs{\A\smqty(j\\ i)}}}
+    \end{Equation}
+    这样内层累加的意义就由式\ref{式:行列式的转置6}中按第$i$列展开变为式\ref{式:行列式的转置7}中按第$j$行展开。
+
+    从而我们就可以代入\Refx{定理}{行列式的按行展开}
+    \begin{equation*}
+        |\A^T|=\frac{1}{n}\Sum{j=1}{n}{|\A|}=|\A|
+    \end{equation*}
+    这就证明了式\ref{式:行列式的转置不变性}对于$n$阶行列式也成立，根据数学归纳法，其对任意阶方阵都成立。
+\end{Proof}
+\Refx{定理}{行列式的转置不变性}指出，\textbf{行列式中的行和列的地位相同，行所具有的那些性质对列也必然是成立的}，例如，我们可以由此证明行列式按列展开的结果与按行展开相同。
+\begin{Theorem}[行列式的按列展开]
+    设$\A=(a_{ij})_{n\times n}$是一个$n$阶方阵，设$j$为某一常数
+    \begin{Equation}[行列式的按列展开]
+        |\A|=\Sum{i=1}{n}{(-1)^{i+j}a_{ij}\abs{\A\smqty(i\\ j)}}\qquad(j=1,2,\cdots,n)
+    \end{Equation}
+    其中式\ref{式:行列式的按列展开}称为\uwave{行列式按列展开式}。
+\end{Theorem}
+
+% 通过\Refx{定理}{行列式的按行展开}与\Refx{定理}{行列式的按列展开}，可以得到以下推论。
+\begin{Corollary}[行列式的零行]
+    如果方阵$\A$中有一行或列的元素全为零，那么$|\A|=0$。
+\end{Corollary}
+\begin{Proof}
+    以行为零的情况为例，假设$\A$的第$i$行的全部元素为零，那么将$|\A|$按第$i$行展开
+    \begin{equation*}
+        |\A|=\Sum{j=1}{n}{(-1)^{i+j}a_{ij}\abs{\A\smqty(i\\ j)}}
+    \end{equation*}
+    由于$\A$的第$i$行元素$a_{i1},a_{i2},\cdots,a_{in}=0$，因此上式累加中的每一项均为零，故$|\A|=0$。
+\end{Proof}\vspace{-15pt}
+
+\subsection{行列式的换法变换}
+\begin{Theorem}[行列式的换法变换]
+    设方阵$\A$作一次换法变换后得到$\B$，那么
+    \begin{Equation}[行列式的换法变换]
+        |\B|=-|\A|
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    以行换法变换的情况为例证明。
+
+    1. 首先在交换相邻两行的情况下，即在$\A\xlongrightarrow{r_{x}\leftrightarrow r_{x+1}}\B$时证明式\ref{式:行列式的换法变换}。
+
+    由于$\A$通过$r_{x}\leftrightarrow r_{x+1}$得到$\B$，因此就有$b_{x+1,j}=a_{xj}$和$b_{xj}=a_{x+1,j}$成立，这就意味着
+    \begin{equation*}
+        \B\smqty(x+1\\ j)=\A\smqty(x\\ j)
+    \end{equation*}
+    从而将$|\B|$按照第$x+1$行展开
+    \begin{equation*}
+        |B|=\Sum{j=1}{n}{(-1)^{(x+1)+j}b_{x+1,j}\abs{\B\smqty(x+1\\ j)}}
+    \end{equation*}
+    在上式中代入$b_{x+1,j}=a_{xj}$和$\B\smqty(x+1\\ j)=\A\smqty(x\\ j)$
+    \begin{equation*}
+        |\B|=-\Sum{j=1}{n}{(-1)^{x+j}a_{xj}\abs{\A\smqty(x\\ j)}}
+    \end{equation*}
+    根据\Refx{定理}{行列式的按行展开}
+    \begin{equation*}
+        |\B|=-|\A|
+    \end{equation*}
+    2. 然后在交换任意两行的情况下，即在$\A\xlongrightarrow{r_{x}\leftrightarrow r_{y}}\B$时证明式\ref{式:行列式的换法变换}。交换任意两行的情况可以通过分解为逐次交换相邻两行化归，具体可以分为以下三个步骤（不妨假定$x<y$）
+    \begin{itemize}
+        \item 第一步，将第$x$行与它下面的第$x+1,x+2,\cdots,y-1$行依次进行相邻交换，
+        这样后，原来的第$x$行交换至第$y-1$行，原来的第$x+1,x+2,\cdots,y-1$行均上移一行。
+        \item 第二步，将第$y-1$行与第$y$行交换，原第$x$行至第$y$行就位，原第$y$行至$y-1$行。
+        \item 第三步，将第$y-1$行与它上面的第$y-2,y-3,\cdots,x$行依次进行相邻交换，这样后，原来的第$y$行至第$x$行就位，原来的第$x+1,x+2,\cdots,y-1$行在第一步中上移一行至第$x,x+1,\cdots,y-2$行的那些在该第三步中全部又下移一行，回到原来的位置。
+    \end{itemize}
+    这样，我们就通过相邻行的交换，将第$x$行和第$y$互换且没有改变两者中间的行，这个过程中，第一步和第三步分别交换了$y-x-1$次，第二步交换了$1$次，因而总共的相邻交换次数是$2y-2x-1$次，这是一个奇数，因而也有$|\B|=-|\A|$成立，定理证毕。
+\end{Proof}
+关于\Refx{定理}{行列式的换法变换}的证明，我们做一些说明，首先解释一下为何交换任意两行不能再使用交换相邻两行时的证明方法，这是因为如果交换了$x,y$两行，那么，只有当两者相邻时才有$\B\smqty(y\\ j)=\A\smqty(x\\ j)$，否则$\B\smqty(y\\ j)\neq\A\smqty(x\\ j)$，尽管$b_{yj}=a_{xj}$和$b_{xj}=a_{yj}$总是成立的。为了更直观的的说明这一点，我们以两个四阶的行列式$|\A|$和$|\B|$作为示例。
+
+例如$\A\xlongrightarrow{r_{1}\leftrightarrow r_2}\B$，那么$\A\smqty(1\\ j)$和$\B\smqty(2\\ j)$相等（下式中取$j=4$为例）
+\begin{equation*}
+    \begin{vNiceMatrix}
+        a_{11}&a_{12}&a_{13}&a_{14}\\
+        a_{21}&a_{22}&a_{23}&a_{24}\\
+        a_{31}&a_{32}&a_{33}&a_{34}\\
+        a_{41}&a_{42}&a_{43}&a_{44}\\
+        \CodeAfter
+        \tikz \node [highlight = (1-1) (1-4)] {} ;
+        \tikz \node [highlight = (1-4) (4-4)] {} ;
+    \end{vNiceMatrix}
+    \xlongrightarrow[\text{余子式相等}]{r_{1}\leftrightarrow r_2}
+    \begin{vNiceMatrix}
+        a_{21}&a_{22}&a_{23}&a_{24}\\
+        a_{11}&a_{12}&a_{13}&a_{14}\\
+        a_{31}&a_{32}&a_{33}&a_{34}\\
+        a_{41}&a_{42}&a_{43}&a_{44}\\
+        \CodeAfter
+        \tikz \node [highlight = (2-1) (2-4)] {} ;
+        \tikz \node [highlight = (1-4) (4-4)] {} ;
+    \end{vNiceMatrix}
+\end{equation*}
+例如$\A\xlongrightarrow{r_{1}\leftrightarrow r_3}\B$，那么$\A\smqty(1\\ j)$和$\B\smqty(3\\ j)$不等（下式中取$j=4$为例）
+\begin{equation*}
+    \begin{vNiceMatrix}
+        a_{11}&a_{12}&a_{13}&a_{14}\\
+        a_{21}&a_{22}&a_{23}&a_{24}\\
+        a_{31}&a_{32}&a_{33}&a_{34}\\
+        a_{41}&a_{42}&a_{43}&a_{44}\\
+        \CodeAfter
+        \tikz \node [highlight = (1-1) (1-4)] {} ;
+        \tikz \node [highlight = (1-4) (4-4)] {} ;
+    \end{vNiceMatrix}
+    \xlongrightarrow[\text{余子式不等}]{r_{1}\leftrightarrow r_3}
+    \begin{vNiceMatrix}
+        a_{31}&a_{32}&a_{33}&a_{34}\\
+        a_{21}&a_{22}&a_{23}&a_{24}\\
+        a_{11}&a_{12}&a_{13}&a_{14}\\
+        a_{41}&a_{42}&a_{43}&a_{44}\\
+        \CodeAfter
+        \tikz \node [highlight = (3-1) (3-4)] {} ;
+        \tikz \node [highlight = (1-4) (4-4)] {} ;
+    \end{vNiceMatrix}
+\end{equation*}
+由此可见，当交换非相邻行时，余子式会因为行顺序错位导致不等。
+
+另外\Refx{定理}{行列式的换法变换}的证明中关于如何用逐次交换相邻两行的方式实现交换任意两行的步骤叙述较为晦涩，下式较为直观的反映了这一点（为节约空间仅列第$j$列）
+\begin{equation*}
+    \begin{vNiceMatrix}
+        a_{xj}\\
+        a_{x+1,j}\\
+        a_{x+2,j}\\
+        \vdots\\
+        a_{y-2,j}\\
+        a_{y-1,j}\\
+        a_{yj}
+        \CodeAfter
+        \tikz \node [RHighlight = (1-1) (1-1)] {} ;
+        \tikz \node [BHighlight = (2-1) (6-1)] {} ;
+        \tikz \node [GHighlight = (7-1) (7-1)] {} ;
+    \end{vNiceMatrix}
+    \xlongrightarrow{\text{第一步}}
+    \begin{vNiceMatrix}
+        a_{x+1,j}\\
+        a_{x+2,j}\\
+        \vdots\\
+        a_{y-2,j}\\
+        a_{y-1,j}\\
+        a_{xj}\\
+        a_{yj}
+        \CodeAfter
+        \tikz \node [RHighlight = (6-1) (6-1)] {} ;
+        \tikz \node [BHighlight = (1-1) (5-1)] {} ;
+        \tikz \node [GHighlight = (7-1) (7-1)] {} ;
+    \end{vNiceMatrix}
+    \xlongrightarrow{\text{第二步}}
+    \begin{vNiceMatrix}
+        a_{x+1,j}\\
+        a_{x+2,j}\\
+        \vdots\\
+        a_{y-2,j}\\
+        a_{y-1,j}\\
+        a_{yj}\\
+        a_{xj}
+        \CodeAfter
+        \tikz \node [RHighlight = (7-1) (7-1)] {} ;
+        \tikz \node [BHighlight = (1-1) (5-1)] {} ;
+        \tikz \node [GHighlight = (6-1) (6-1)] {} ;
+    \end{vNiceMatrix}
+    \xlongrightarrow{\text{第三步}}
+    \begin{vNiceMatrix}
+        a_{yj}\\
+        a_{x+1,j}\\
+        a_{x+2,j}\\
+        \vdots\\
+        a_{y-2,j}\\
+        a_{y-1,j}\\
+        a_{xj}
+        \CodeAfter
+        \tikz \node [RHighlight = (7-1) (7-1)] {} ;
+        \tikz \node [BHighlight = (2-1) (6-1)] {} ;
+        \tikz \node [GHighlight = (1-1) (1-1)] {} ;
+    \end{vNiceMatrix}
+\end{equation*}
+\begin{Corollary}[行列式的相等行]
+    如果方阵$\A$中有两行或两列的元素对应相等，那么$|\A|=0$。
+\end{Corollary}
+\begin{Proof}
+    设方阵$\A$中第$x,y$两行的元素对应相等，那么现在将$\A$交换$x,y$两行后得$\B$，显然这里有$\B=\A$，因此$|\B|=|\A|$，而\Refx{定理}{行列式的换法变换}又指出$|\B|=-|\A|$。
+
+    为了使这两个式子同时成立，此处只能取$|\B|=|\A|=0$，推论得证。
+\end{Proof}
+
+\begin{Corollary}[行列式的错位展开]
+    设$\A=(a_{ij})$是一个$n$阶方阵。
+
+    那么（这里$s,i$是两个取定的常数，表示行）
+    \begin{Equation}[行列式的行错位展开]
+        \Sum{j=1}{n}{a_{sj}A_{ij}}=\Sum{j=1}{n}{(-1)^{i+j}a_{sj}\abs{\A\smqty(i\\ j)}}=
+        \begin{cases}
+            0,&s\neq i\\
+            |A|,&s=i
+        \end{cases}
+    \end{Equation}\vspace{-5pt}
+    同时（这里$s,j$是两个取定的常数，表示列）
+    \begin{Equation}[行列式的列错位展开]
+        \Sum{i=1}{n}{a_{is}A_{ij}}=\Sum{i=1}{n}{(-1)^{i+j}a_{is}\abs{\A\smqty(i\\ j)}}=
+        \begin{cases}
+            0,&s\neq j\\
+            |A|,&s=j
+        \end{cases}
+    \end{Equation}\vspace{-5pt}
+    这就是说，如果将行列式按某一行或列展开，却代入了另一行或列的元素，结果为零。
+\end{Corollary}
+\begin{Proof}
+    以行的错位展开的情况式\ref{式:行列式的行错位展开}为例证明，如果$s=i$，那么这就是\Refx{定理}{行列式的按行展开}的情况。现在考虑$s\neq i$，这就相当于是将$|\A|$按第$i$行展开时，代入的元素却是来自$|\A|$的第$s$行。这实际上与先将$|\A|$的第$i$行用第$s$行替换构成$|\B|$并再将$|\B|$按照第$i$行展开的结果是一致的。而这里$|\B|$的第$i,s$两行是相同的，根据先前的\Refx{推论}{行列式的相等行}就有$|\B|=0$，因此式\ref{式:行列式的行错位展开}在$s\neq i$时的结果就为$0$了，推论得证。
+\end{Proof}
+
+\subsection{行列式的倍法变换}
+\begin{Theorem}[行列式的倍法变换]
+    设方阵$\A$作一次倍法变换后得到$\B$，那么
+    \begin{Equation}[行列式的倍法变换]
+        |\B|=k|\A|
+    \end{Equation}
+    即将行列式中的某一行或某一列变为原来的$k$倍，那么行列式的值也随之变为$k$倍。
+\end{Theorem}
+\begin{Proof}
+    以行倍法变换的情况为例证明。
+
+    设这里$\A\xlongrightarrow{kr_x}\B$，那么将$|\B|$按照第$x$行展开，有
+    \begin{equation*}
+        |\B|=\Sum{j=1}{n}{(-1)^{x+j}b_{xj}\abs{\B\smqty(x\\ j)}}
+    \end{equation*}
+    考虑到$b_{xj}=ka_{xj}$且$\B,\A$关于第$x$行上元素的余子阵均相等$\B\smqty(x\\ j)=\A\smqty(x\\ j)$
+    \begin{equation*}
+        |\B|=\Sum{j=1}{n}{(-1)^{x+j}ka_{xj}\abs{\A\smqty(x\\ j)}}
+    \end{equation*}
+    根据\Refx{定理}{行列式的按行展开}
+    \begin{equation*}
+        |\B|=k|\A|
+    \end{equation*}
+    这就证明了式\ref{式:行列式的倍法变换}的结论。
+\end{Proof}
+
+\begin{Corollary}[行列式的等比行]
+    如果方阵$\A$中有两行或两列的元素对应成比例，那么$|\A|=0$。
+\end{Corollary}
+\begin{Proof}
+    设方阵$\A$中第$x,y$两行的元素对应成比例，假设其第$y$行是第$x$行的$k$倍，那么现在将$A$的第$x$行乘以$k$倍后得到$\B$，根据\Refx{定理}{行列式的倍法变换}有$|\B|=k|\A|$。
+    
+    但是$\B$中的第$x,y$行是相同的，由\Refx{推论}{行列式的相等行}得到$|\B|=0$。
+    
+    因此结合以上两个式子就有$|\A|=0$，推论得证。
+\end{Proof}\vspace{5pt}
+
+\begin{Theorem}[行列式的数乘性质]
+    设$\A$是一个$n$阶方阵，那么
+    \begin{equation*}
+        |k\A|=k^n|\A|
+    \end{equation*}
+    这就是说，一个方阵数乘$k$后的行列式的值等于该方阵行列式的$k^n$倍。
+\end{Theorem}
+\begin{Proof}
+    由于$k\A$可以视为对$\A$的每一行做倍法变换，即$\A\xlongrightarrow[i=1,2,\cdots,k]{kr_i}k\A$，这相当于总共完成了$n$次倍数为$k$的倍法变换，根据\Refx{定理}{行列式的倍法变换}得$|k\A|=k^n|\A|$。
+\end{Proof}
+
+\subsection{行列式的消法变换}
+\begin{Theorem}[行列式的消法变换]
+    设方阵$\A$作一次消法变换后得到$\B$，那么
+    \begin{Equation}[行列式的消法变换]
+        |\B|=|\A|
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    以行消法变换的情况为例证明。
+
+    设这里$\A\xlongrightarrow{r_x+kr_y}\B$，即将$\A$的第$y$行乘以$k$倍后\textbf{加到}第$x$行上所得矩阵记为$\B$，另外我们将方阵$\A$的第$y$行乘以$k$后\textbf{替换}第$x$行所得矩阵记为$\vC$，故$\A,\B,\vC$除第$x$行都相同。
+
+    因此我们就有
+    \begin{equation*}
+        \A\smqty(x\\ j)=\B\smqty(x\\ j)=\vC\smqty(x\\ j)\qquad (j=1,2,\cdots,n)
+    \end{equation*}
+    而这里$\vC$的第$x,y$行是成比例的，根据\Refx{推论}{行列式的等比行}
+    \begin{equation*}
+        |\vC|=0
+    \end{equation*}
+    现在将$|\B|$按照第$x$行展开
+    \begin{equation*}
+        |\B|=\Sum{j=1}{n}{(-1)^{x+j}b_{xj}\abs{\B\smqty(x\\ j)}}
+    \end{equation*}
+    由于$\B$的第$x$行是由$\A$的第$y$行的$k$倍加到第$x$行构成，因此$b_{xj}=a_{xj}+ka_{yj}$
+    \begin{equation*}
+        |\B|=\Sum{j=1}{n}{(-1)^{x+j}(a_{xj}+ka_{yj})\abs{\A\smqty(x\\ j)}}
+    \end{equation*}
+    由于$\vC$的第$x$行是由$\A$的第$y$行的$k$倍替换第$x$行构成，因此$c_{xj}=ka_{yj}$
+    \begin{equation*}
+        |\B|=\Sum{j=1}{n}{(-1)^{x+j}a_{xj}\abs{\A\smqty(x\\ j)}}+\Sum{j=1}{n}{(-1)^{x+j}c_{xj}\abs{\vC\smqty(x\\ j)}}
+    \end{equation*}
+    根据\Refx{定理}{行列式的按行展开}，并考虑到$|\vC|=0$
+    \begin{equation*}
+        |\B|=|\A|+|\vC|=|\A|
+    \end{equation*}
+    这就证明了式\ref{式:行列式的消法变换}的结论。
+\end{Proof}
+
+现在，通过以上\Refx{定理}{行列式的换法变换}和\Refx{定理}{行列式的倍法变换}和\Refx{定理}{行列式的消法变换}，我们已经对初等变换在行列式中的用法有了一定的了解，不难看出，\textbf{初等变换尽管不改变矩阵的秩，却会改变方阵的行列式的值}，这是需要注意的。
+
+\Refx{定义}{初等矩阵}是一个非常重要的概念，它是在单位矩阵$\E$上实施一次初等变换的结果，而根据\Refx{定理}{对角与三角行列式}可知$|\E|=1$，这就不难写出初等矩阵的行列式。
+\begin{Theorem}[初等矩阵的行列式]
+    初等矩阵的行列式的值为
+    \begin{Equation}[初等矩阵的行列式]
+        |\vP(x,y)|=-1\qquad
+        |\vP(x(k))|=k\qquad
+        |\vP(x,y(k))|=1
+    \end{Equation}
+    这就是说，换法阵的值均为$-1$，倍法阵的值均为$k$，消法阵的值均为$1$。
+\end{Theorem}
+
+\Refx{定理}{初等矩阵与初等变换}指出，对矩阵实施初等行列变换相当于在该矩阵上左乘或右乘对应初等矩阵，而由\Refx{定理}{初等矩阵的行列式}可知在行列式中也应有类似结论，即为，对行列式实施初等变换，相当于将该行列式的值乘以对应初等矩阵的行列式的值。
+\begin{Theorem}[初等矩阵与行列式的初等变换]
+    设$\A$是一个$n\times n$的方阵。
+
+    对$|\A|$实施一次初等变换，相当于在行列式$|\A|$上乘以对应初等矩阵的行列式的值
+    \begin{Equation}[初等矩阵与行列式的初等变换]
+        |\vP\A|=\abs{\vP}\abs{\A}\qquad
+        |\A\vQ|=\abs{\A}\abs{\vQ}
+    \end{Equation}
+    其中$\vP,\vQ$是任意与$\A$同阶的初等矩阵。
+\end{Theorem}
+\begin{Proof}
+    由\Refx{定理}{初等矩阵的行列式}可以立即证明。
+\end{Proof}
+
+\subsection{行列式与可逆矩阵}
+\begin{Definition}[奇异矩阵]
+    设矩阵$\A$是一个$n$阶方阵。
+
+    如果矩阵$\A$的行列式满足$|\A|=0$，那么就称为\uwave{奇异矩阵}，否则称为\uwave{非奇异矩阵}。
+\end{Definition}
+\begin{Theorem}[可逆矩阵的非奇异性]
+    设矩阵$\A$是一个$n$阶矩阵，那么$\A$可逆的充要条件是
+    \begin{Equation}
+        |\A|\neq 0
+    \end{Equation}
+    这就是说，可逆矩阵等同于非奇异矩阵，不可逆矩阵等同于奇异矩阵。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\A$可逆，欲证$|\A|\neq 0$。
+
+    由于$\A$可逆，根据\Refx{定理}{矩阵可逆与初等矩阵}，存在初等矩阵$\vP_1,\vP_2,\cdots,\vP_r$，使得
+    \begin{equation*}
+        A=\vP_1\vP_2\cdots\vP_r
+    \end{equation*}
+    根据\Refx{定理}{初等矩阵与行列式的初等变换}
+    \begin{equation*}
+        |\A|=|\vP_1\vP_2\cdots\vP_r|=|\vP_1||\vP_2|\cdots|\vP_r|
+    \end{equation*}
+    根据\Refx{定理}{初等矩阵的行列式}可知$|\vP_i|\neq 0$，因而
+    \begin{equation*}
+        |\A|\neq 0
+    \end{equation*}
+    这就证明了必要性。
+
+    \textbf{充分性}\quad 已知$|\A|\neq 0$，欲证$\A$可逆。
+
+    根据\Refx{定理}{相抵标准形与初等变换}，存在$\vP_1,\vP_2,\cdots,\vP_r$和$\vQ_1,\vQ_2,\cdots,\vQ_s$，使得
+    \begin{equation*}
+        \vP_r\cdots\vP_2\vP_1\A\vQ_1\vQ_2\cdots\vQ_s=\vF
+    \end{equation*}
+    其中$\vF$是$\A$的相抵标准形，这里要证明$\A$是可逆矩阵，我们用反证法，假设$\A$是不可逆矩阵，那么根据\Refx{定理}{矩阵可逆与相抵标准形}，在$\vF$中至少存在一行全为零，从而由\Refx{推论}{行列式的零行}可知，这里相抵标准形$\vF$的行列式满足$|\vF|=0$。
+
+    将上式两侧同时左乘$\vP_1^{-1}\vP_2^{-1}\cdots\vP_r^{-1}$并右乘$\vQ_s^{-1}\cdots\vQ_2^{-1}\vQ_1^{-1}$
+    \begin{equation*}
+        \A=\vP_1^{-1}\vP_2^{-1}\cdots\vP_r^{-1}\vF\vQ_s^{-1}\cdots\vQ_2^{-1}\vQ_1^{-1}
+    \end{equation*}
+    即有
+    \begin{equation*}
+        |\A|=|\vP_1^{-1}\vP_2^{-1}\cdots\vP_r^{-1}\vF\vQ_s^{-1}\cdots\vQ_2^{-1}\vQ_1^{-1}|
+    \end{equation*}
+
+    初等矩阵的逆阵$\vP_i^{-1},\vQ_j^{-1}$仍为初等矩阵，根据\Refx{定理}{初等矩阵与行列式的初等变换}
+    \begin{equation*}
+        |\A|=|\vP_1^{-1}||\vP_2^{-1}|\cdots|\vP_r^{-1}||\vF||\vQ_s^{-1}|\cdots|\vQ_2^{-1}||\vQ_1^{-1}|
+    \end{equation*}
+    又考虑到$|\vF|=0$，这里就有
+    \begin{equation*}
+        |\A|=0
+    \end{equation*}
+    但是充分性的证明中我们已知$|\A|\neq 0$，这里的$|\A|=0$就导致了矛盾，这就说明反证法中关于$\A$不可逆的假设不成立，因此$\A$是可逆矩阵，这就证明了充分性。
+\end{Proof}
+
+\begin{Theorem}[矩阵积的行列式]
+    设$\A,\B$为$n$阶方阵，那么
+    \begin{Equation}
+        |\A\B|=|\A||\B|
+    \end{Equation}
+    这就是说，两个方阵积的行列式，等于两者行列式的积。
+\end{Theorem}
+\begin{Proof}
+    就$\A$是否可逆进行分类讨论。
+
+    1. 若$\A$不可逆，那么$r(\A)<n$，根据\Refx{定理}{秩的乘法不等式}
+    \begin{equation*}
+        r(\A\B)=\cmin{r(\A),r(\B)}\leq r(\A)<n
+    \end{equation*}
+    这就有$r(\A\B)<n$即$\A\B$为不可逆矩阵，由\Refx{定理}{可逆矩阵的非奇异性}可知
+    \begin{equation*}
+        |\A\B|=0
+    \end{equation*}
+    这里$\A$也是不可逆的，故也有$|\A|=0$，因而
+    \begin{equation*}
+        |\A||\B|=0
+    \end{equation*}
+    这就在$\A$不可逆时证明了$|\A\B|=|\A||\B|$。
+
+    2. 若$\A$可逆，根据\Refx{定理}{矩阵可逆与初等矩阵}，存在初等矩阵$\vP_1,\vP_2,\cdots,\vP_r$
+    \begin{equation*}
+        \A=\vP_1\vP_2\cdots\vP_r
+    \end{equation*}
+    那么就有
+    \begin{equation*}
+        |\A\B|=|\vP_1\vP_2\cdots\vP_r\B|
+    \end{equation*}
+    两次运用\Refx{定理}{初等矩阵与行列式的初等变换}
+    \begin{equation*}
+        |\A\B|\xlongequal[\text{正向运用}]{\text{第一次}}
+        |\vP_1||\vP_2|\cdots|\vP_r||\B|
+        \xlongequal[\text{反向运用}]{\text{第二次}}
+        |\vP_1\vP_2\cdots\vP_r||\B|
+        =|\A||\B|
+    \end{equation*}
+    这就在$\A$可逆时证明了$|\A\B|=|\A||\B|$，定理证毕。
+\end{Proof}
