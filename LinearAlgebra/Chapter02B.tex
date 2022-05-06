@@ -469,3 +469,42 @@
     \end{equation*}
     这就在$\A$可逆时证明了$|\A\B|=|\A||\B|$，定理证毕。
 \end{Proof}
+
+值得注意的是，尽管$|\A\B|=|\A||\B|$成立，但是相仿的$|\A+\B|=|\A|+|\B|$却不成立。
+\begin{Theorem}[行列式的行列拆分]
+    设$\A,\B,\vC$为$n$阶方阵，若$\vC$的第$x$行元素是$\A,\B$的和
+    \begin{equation*}
+        c_{xj}=a_{xj}+b_{xj}
+    \end{equation*}
+    且三者除了第$x$行以外的元素都完全相同，那么就有
+    \begin{Equation}[行列式的行列拆分]
+        |\vC|=|\A|+|\B|
+    \end{Equation}
+    这是以行拆分的形式写出的，对应的列拆分的结论也是成立的。
+\end{Theorem}
+\begin{Proof}
+    由于$\A,\B,\vC$除了第$x$行的元素都完全相同，因此
+    \begin{equation*}
+        \A\smqty(x\\ j)=
+        \B\smqty(x\\ j)=
+        \vC\smqty(x\\ j)
+    \end{equation*}
+    现在将$\vC$以第$x$行展开，根据\Refx{定理}{行列式的按行展开}
+    \begin{equation*}
+        |\vC|=\Sum{j=1}{n}{(-1)^{x+j}c_{xj}\abs{\vC\smqty(x\\ j)}}
+    \end{equation*}
+    考虑到$c_{xj}=a_{xj}+b_{xj}$，且$        \A\smqty(x\\ j)=
+    \B\smqty(x\\ j)=
+    \vC\smqty(x\\ j)$
+    \begin{equation*}
+        |\vC|=
+        \Sum{j=1}{n}{(-1)^{x+j}a_{xj}\abs{\vA\smqty(x\\ j)}}+
+        \Sum{j=1}{n}{(-1)^{x+j}b_{xj}\abs{\vB\smqty(x\\ j)}}
+    \end{equation*}
+    此时右式就分别变为$|\A|,|\B|$的第$x$行展开了，故
+    \begin{equation*}
+        |\vC|=|\vA|+|\vB|
+    \end{equation*}
+    这就证明了式\ref{式:行列式的行列拆分}的结论。
+\end{Proof}
+\Refx{定理}{行列式的行列拆分}指出，行列式可以按行或按列拆分为两个行列式的和。

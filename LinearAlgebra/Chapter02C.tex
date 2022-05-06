@@ -1,0 +1,613 @@
+\vspace{60pt}
+\section{行列式的计算}
+通过上一节的内容，我们已经了解如何对行列式实施初等变换，只要我们通过初等变换将行列式变化为上三角行列式或下三角行列式，那么就可以应用\Refx{定理}{对角与三角行列式}通过对角线相乘直接计算出行列式的值，可以证明，这种做法可以将行列式的计算复杂度从\Refx{定理}{行列式的按行展开}的$O(n!)$降低到$O(n^3)$，显著提高了计算效率。
+
+将行列式通过初等变换转化为三角行列式是求解高阶行列式的一般方法，但是，对于某些形式非常特殊的行列式，它还有更为简单的求解公式，这就是本节的主要研究内容。
+\subsection{箭形行列式}
+\begin{Definition}[箭形行列式]
+    定义以下形式的行列式，为\uwave{箭形行列式}
+    \begin{Equation}[箭形行列式]
+        D_n=
+        \begin{vmatrix}
+            x_1&a&a&\cdots&a\\
+            b&x_2\\
+            b&&x_3\\
+            \vdots&&&\ddots\\
+            b&&&&x_n\\
+        \end{vmatrix}
+    \end{Equation}
+    即除了主对角线和第一行及第一列的元素非零，其余元素均为零，且在第一行和第一列中除左上角以外的元素都相同，因此有时也将其形象的简记为$|\hspace{-2.5pt}\nwarrow\hspace{-2.5pt}|$。这样的箭形行列式总共可以定义出四种$
+    |\hspace{-2.5pt}\nwarrow\hspace{-2.5pt}|,
+    |\hspace{-2.5pt}\searrow\hspace{-2.5pt}|,
+    |\hspace{-2.5pt}\nearrow\hspace{-2.5pt}|,
+    |\hspace{-2.5pt}\swarrow\hspace{-2.5pt}|
+    $，它们的性质是相似的，接下来我们主要以$|\hspace{-2.5pt}\nwarrow\hspace{-2.5pt}|$为例研究。
+\end{Definition}
+\begin{Theorem}[箭形行列式]
+    对于$n$阶箭形行列式
+    \begin{Equation}[箭形行列式的计算]
+        D_n=\qty(x_1-\Sum{i=2}{n}{\frac{ab}{x_i}})\Prod{i=2}{n}{x_i}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    依次考虑消法变换$r_1-ax_{i}^{-1}r_i~(i=2,3,\cdots,n)$，这会消掉第一行的所有$a$
+    \begin{equation*}
+        \begin{vmatrix}
+            x_1&a&a&\cdots&a\\
+            b&x_2\\
+            b&&x_3\\
+            \vdots&&&\ddots\\
+            b&&&&x_n\\
+        \end{vmatrix}
+        \xlongrightarrow[i=2,3,\cdots,n]{r_1-ax_{i}^{-1}r_i}
+        \begin{vmatrix}
+            x&0&0&\cdots&0\\
+            b&x_2\\
+            b&&x_3\\
+            \vdots&&&\ddots\\
+            b&&&&x_n\\
+        \end{vmatrix}
+    \end{equation*}
+    其中左上角处的$x$应为
+    \begin{equation*}
+        x=x_1-\Sum{i=2}{n}\frac{ab}{x_i}
+    \end{equation*}
+    这里已经化为了下三角行列式，根据\Refx{定理}{对角与三角行列式}
+    \begin{equation*}
+        D_n=x\Prod{i=2}{n}{x_i}=\qty(x_1-\Sum{i=2}{n}{\frac{ab}{x_i}})\Prod{i=2}{n}{x_i}
+    \end{equation*}
+    这就证明了式\ref{式:箭形行列式的计算}的结论。
+\end{Proof}
+
+\subsection{双三角形行列式}
+\begin{Definition}[第一类双三角形行列式]
+    定义以下形式的行列式，为\uwave{第一类双三角形行列式}
+    \begin{Equation}[第一类双三角形行列式]
+        D_n=
+        \begin{vmatrix}
+            x_1&u&u&\cdots&u\\
+            u&x_2&u&\cdots&u\\
+            u&u&x_3&&u\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            u&u&u&\cdots&x_n\\
+        \end{vmatrix}
+    \end{Equation}
+    即其特征为主对角线上下的三角形部分由同一元素填充。
+\end{Definition}
+\begin{Theorem}[第一类双三角形行列式]
+    对于$n$阶第一类双三角形行列式
+    \begin{Equation}[第一类双三角形行列式的计算]
+        D_n=\qty(x_1-\Sum{i=2}{n}{\frac{u(u-x_i)}{x_i-u}})\Prod{i=2}{n}{(x_i-u)}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    依次考虑消法变换$r_i-r_1~(i=2,3,\cdots,n)$，这会消掉所有非箭形位的$u$
+    \begin{equation*}
+        \begin{vmatrix}
+            x_1&u&u&\cdots&u\\
+            u&x_2&u&\cdots&u\\
+            u&u&x_3&&u\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            u&u&u&\cdots&x_n\\
+        \end{vmatrix}
+        \xlongrightarrow[(i=2,3,\cdots,n)]{r_i-r_1}
+        \begin{vmatrix}
+            x_1&u&u&\cdots&u\\
+            u-x_1&x_2-u&0&\cdots&0s\\
+            u-x_1&0&x_3-u&&0\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            u-x_1&0&0&\cdots&x_n-u\\
+        \end{vmatrix}
+    \end{equation*}
+    这就转化为了箭形行列式，根据\Refx{定理}{箭形行列式}就可以得到式\ref{式:第一类双三角形行列式的计算}的结论。
+\end{Proof}\vspace{5pt}
+
+\begin{Definition}[第二类双三角形行列式]
+    定义以下形式的行列式，为\uwave{第二类双三角形行列式}
+    \begin{Equation}[第一类双三角形行列式]
+        D_n=
+        \begin{vmatrix}
+            x_1&a&a&\cdots&a\\
+            b&x_2&a&\cdots&a\\
+            b&b&x_3&&a\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            b&b&b&\cdots&x_n\\
+        \end{vmatrix}
+    \end{Equation}
+    即其特征为主对角线上下的三角形部分别由两个不同元素填充。
+\end{Definition}
+\begin{Theorem}[第二类双三角形行列式]
+    对于$n$阶第二类双三角形行列式
+    \begin{Equation}[第二类双三角形行列式的计算]
+        D_n=\frac{1}{b-a}\qty[b\Prod{i=1}{n}{(x_i-a)}-a\Prod{i=1}{n}{(x_i-b)}]
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    将式\ref{式:第一类双三角形行列式}的第一行依据\Refx{定理}{行列式的行列拆分}拆开
+    \begin{equation*}
+        D_n=
+        \begin{vmatrix}
+            b&a&a&\cdots&a\\
+            b&x_2&a&\cdots&a\\
+            b&b&x_3&&a\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            b&b&b&\cdots&x_n\\
+        \end{vmatrix}
+        +
+        \begin{vmatrix}
+            x_1-b&0&0&\cdots&0\\
+            b&x_2&a&\cdots&a\\
+            b&b&x_3&&a\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            b&b&b&\cdots&x_n\\
+        \end{vmatrix}=P_1+P_2
+    \end{equation*}
+    对于第一项$P_1$，依次考虑消法变换$r_i-r_1~(i=2,3,\cdots,n)$，这会消掉第一列除了第一行处的所有的$b$，将下三角部分除了第一列变为$b-a$，将上三角部分除了第一行变为$0$
+    \begin{equation*}
+        P_1\xlongrightarrow[i=2,3,\cdots,n]{r_i-r_1}
+        \begin{vNiceMatrix}
+            b&a&a&\cdots&a\\
+            0&x_2-a&0&\cdots&0\\
+            0&b-a&x_3-a&&0\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            0&b-a&b-a&\cdots&x_n-a\\
+            \CodeAfter
+            \tikz \node [BHighlight = (1-1) (1-5)] {} ;
+            \tikz \node [BHighlight = (1-1) (5-1)] {} ;
+        \end{vNiceMatrix}=
+        b\Prod{i=2}{n}{(x_i-a)}
+    \end{equation*}
+    这里最后是一步是将行列式按照第一列展开，而在第一列中只有左上角$b$这一项非零，因此展开式只有一项，而左上角$b$处的余子式恰是一个下三角行列式，其值就是对角线乘积。
+
+    对于第二项$P_2$，将其以第一行展开，而第一行中只有左上角$x_1-b$非零
+    \begin{equation*}
+        P_2=
+        \begin{vNiceMatrix}
+            x_1-b&0&0&\cdots&0\\
+            b&x_2&a&\cdots&a\\
+            b&b&x_3&&a\\
+            \vdots&\vdots&&\ddots&\vdots\\
+            b&b&b&\cdots&x_n\\
+            \CodeAfter
+            \tikz \node [BHighlight = (1-1) (1-5)] {} ;
+            \tikz \node [BHighlight = (1-1) (5-1)] {} ;
+        \end{vNiceMatrix}
+        =(x_1-b)D_{n-1}
+    \end{equation*}
+    这里$D_{n-1}$代表的是左上角$(x_1-b)$的余子式，之所以我们将该余子式记作$D_{n-1}$，是因为这个余子式在实质上也是一个第二类双三角形行列式，只不过是$n-1$阶的。\footnote{这一点在这里不是非常重要，后续在推导时并没有用到$D_{n-1}$的特殊性，只需要将其当成一个普通的余子式就可以了。}
+
+    结合上两式，我们就有
+    \begin{Equation}[双三角行列式1]
+        D_n=b\Prod{i=2}{n}{(x_i-a)}+(x_1-b)D_{n-1}
+    \end{Equation}
+    而通过\Refx{定理}{行列式的转置不变性}可知转置不会改变行列式的值，因此将$D_n$转置后其值仍为$D_n$，而行列式中$a,b$相互交换了位置，因而将上式中的$a,b$交换其仍然成立
+    \begin{Equation}[双三角行列式2]
+        D_n=a\Prod{i=2}{n}{(x_i-b)}+(x_1-a)D_{n-1}
+    \end{Equation}
+    那么将式\ref{式:双三角行列式1}乘以$(x_1-a)$减去式\ref{式:双三角行列式2}乘以$(x_1-b)$，就可以约去未知的$D_{n-1}$
+    \begin{equation*}
+        (b-a)D_n=\qty[b(x_1-a)\Prod{i=2}{n}{(x_i-a)}]-\qty[a(x_1-b)\Prod{i=2}{n}{(x_i-b)}]
+    \end{equation*}
+    即
+    \begin{equation*}
+        D_n=\frac{1}{b-a}\qty[b\Prod{i=1}{n}{(x_i-a)}-a\Prod{i=1}{n}{(x_i-b)}]
+    \end{equation*}
+    这就证明了式\ref{式:第二类双三角形行列式的计算}的结论。
+\end{Proof}
+值得注意的是，尽管从形式上看第一类双三角形行列式可以视为第二类在$a=u,~b=u$的特例，但是后者的结论是不适用于前者的，关注到当$b=a$时会使得分母$b-a$为零。
+
+\subsection{双条线形行列式}
+\begin{Definition}[双条线形行列式]
+    定义以下形式的行列式，为\uwave{双条线形行列式}
+    \begin{Equation}[双条线形行列式]
+        D_n=
+        \begin{vmatrix}
+            x_1     &y_1    &0      &\cdots &0      &0      \\
+            0       &x_2    &y_2    &\cdots &0      &0      \\
+            0       &0      &x_3    &y_3    &       &0      \\
+            \vdots  &\vdots &       &\ddots &\ddots &\vdots \\
+            0       &0      &       &       &x_{n-1}&y_{n-1}\\
+            y_n     &0      &0      &\cdots &0      &x_n    \\
+        \end{vmatrix}
+    \end{Equation}
+    即除了主对角线和其上与之相邻的斜线（包含该斜线的折行元素）之外的元素均为零。
+\end{Definition}
+
+\begin{Theorem}[双条线形行列式]
+    对于$n$阶双条线形行列式
+    \begin{Equation}[双条线形行列式的计算]
+        D_n=\Prod{i=1}{n}{x_i}+(-1)^{n+1}\Prod{i=1}{n}{y_i}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    这一定理的证明是很容易的，考虑将其以第一列展开，非零元素只包含$x_1$和$y_n$。
+
+    在展开$x_1$时我们看到其余子式为以$x_2,x_3,\cdots,x_n$为对角线的上三角式，因而该项
+    \begin{equation*}
+        \begin{vNiceMatrix}
+            x_1     &y_1    &0      &\cdots &0      &0      \\
+            0       &x_2    &y_2    &\cdots &0      &0      \\
+            0       &0      &x_3    &y_3    &       &0      \\
+            \vdots  &\vdots &       &\ddots &\ddots &\vdots \\
+            0       &0      &       &       &x_{n-1}&y_{n-1}\\
+            y_n     &0      &0      &\cdots &0      &x_n    \\
+            \CodeAfter
+            \CodeAfter
+            \tikz \node [highlight = (1-1) (1-6)] {} ;
+            \tikz \node [highlight = (1-1) (6-1)] {} ;
+        \end{vNiceMatrix}\qquad
+        (-1)^{1+1}\Prod{i=1}{n}{x_i}
+    \end{equation*}
+    在展开$y_n$时我们看到其余子式为以$y_1,y_2,\cdots,y_{n-1}$为对角线的下三角式，因而该项
+    \begin{equation*}
+        \begin{vNiceMatrix}
+            x_1     &y_1    &0      &\cdots &0      &0      \\
+            0       &x_2    &y_2    &\cdots &0      &0      \\
+            0       &0      &x_3    &y_3    &       &0      \\
+            \vdots  &\vdots &       &\ddots &\ddots &\vdots \\
+            0       &0      &       &       &x_{n-1}&y_{n-1}\\
+            y_n     &0      &0      &\cdots &0      &x_n    \\
+            \CodeAfter
+            \tikz \node [highlight = (1-1) (6-1)] {} ;
+            \tikz \node [highlight = (6-1) (6-6)] {} ;
+        \end{vNiceMatrix}\qquad
+        (-1)^{n+1}\Prod{i=1}{n}{y_i}
+    \end{equation*}
+
+    考虑到$(-1)^{1+1}=1$，将上两式相加即有式\ref{式:双条线形行列式的计算}的结论。
+\end{Proof}
+
+\subsection{三对角形行列式}
+\begin{Definition}[三对角形行列式]
+    定义以下形式的行列式，为\uwave{三对角形行列式}
+    \begin{Equation}[三对角形行列式]
+        D_n=
+        \begin{vmatrix}
+            b       &a      &0      &\cdots &0      &0      \\
+            c       &b      &a      &       &       &       \\
+            0       &c      &b      &\ddots &       &       \\
+            \vdots  &       &\ddots &\ddots &a      &       \\
+            0       &       &       &c      &b      &a      \\
+            0       &       &       &       &c      &b      \\
+        \end{vmatrix}
+    \end{Equation}
+    即主对角线和其上下与之相邻的斜线中的元素分别相等，其余元素均为零。
+\end{Definition}
+\begin{Theorem}[三对角形行列式]
+    对于$n$阶三对角形行列式
+    \begin{Equation}[三对角形行列式的计算]
+        D_n=\frac{x_1^{n+1}-x_2^{n+1}}{x_1-x_2}
+    \end{Equation}
+    其中$x_1,x_2$分别为方程$x^2-bx+ac=0$的两个解，该公式只适用于$b^2+4ac>0$的情况。
+\end{Theorem}
+\begin{Proof}
+    这是一种具有递推结构的行列式，我们尝试将其以第一列展开。
+
+    当展开第一列$(1,1)$的$b$时，观察到其余子式即为$D_{n-1}$
+    \begin{equation*}
+        \begin{vNiceMatrix}
+            b       &a      &0      &\cdots &0      &0      \\
+            c       &b      &a      &       &       &       \\
+            0       &c      &b      &\ddots &       &       \\
+            \vdots  &       &\ddots &\ddots &a      &       \\
+            0       &       &       &c      &b      &a      \\
+            0       &       &       &       &c      &b      \\
+            \CodeAfter
+            \tikz \node [highlight = (1-1) (6-1)] {} ;
+            \tikz \node [highlight = (1-1) (1-6)] {} ;
+        \end{vNiceMatrix}
+    \end{equation*}
+
+    当展开第一列$(2,1)$的$c$时，观察到其余子式仍然较为复杂，故将这一余子式再立即按照其第一行展开，而这一行中只有一个原先在$(1,2)$的非零元素$a$，而它的余子式恰为$D_{n-2}$
+    \begin{equation*}
+        \begin{vNiceMatrix}
+            b       &a\vphantom{b}&0      &\cdots &0      &0      \\
+            c\vphantom{b}       &b      &a      &       &       &~      \\
+            0       &c      &b      &\ddots &       &       \\
+            \vdots  &       &\ddots &\ddots &a      &       \\
+            0       &       &       &c      &b      &a      \\
+            0       &~      &       &       &c      &b      \\
+            \CodeAfter
+            \tikz \node [BHighlight = (1-1) (6-1)] {} ;
+            \tikz \node [BHighlight = (2-1) (2-6)] {} ;
+            \tikz \node [RHighlight = (1-2) (6-2)] {} ;
+            \tikz \node [RHighlight = (1-1) (1-6)] {} ;
+        \end{vNiceMatrix}
+    \end{equation*}
+
+    上式中，展开$c$时余子式前符号为负，展开$a$时余子式前符号为正。
+
+    因而这里$D_n$的展开式就可以写作
+    \begin{Equation}[三对角形行列式1]
+        D_n=bD_{n-1}-acD_{n-2}
+    \end{Equation}
+    这是一个二阶递推式，其对应的特征根方程为
+    \begin{Equation}[三对角形行列式2]
+        x^2-bx+ac=0
+    \end{Equation}
+    当判别式$b^2-4ac>0$时，该特征方程有两个根
+    \begin{Equation}[三对角形行列式3]
+        x_1=\frac{b+\sqrt{b^2-4ac}}{2}\qquad
+        x_2=\frac{b-\sqrt{b^2-4ac}}{2}
+    \end{Equation}
+    根据递推式的理论，此时递推式的通解即为
+    \begin{Equation}[三对角形行列式4]
+        D_n=C_1x_1^n+C_2x_2^n
+    \end{Equation}
+    这里的递推式需要满足$D_1=b=(x_1+x_2)$以及$D_2=b^2-ac=(x_1+x_2)^2-(x_1x_2)$的初值条件，理论上这就可以直接解出$C_1,C_2$的表达式了，但这个过程较为复杂，可以证明
+    \begin{Equation}[三对角形行列式5]
+        C_1=\frac{x_1}{x_1-x_2}\qquad
+        C_2=\frac{-x_2}{x_1-x_2}    
+    \end{Equation}
+    上式的结论是先验得出的，我们这里仅将该结论在$D_1$和$D_2$进行验证。
+
+    我们看到
+    \begin{align*}
+        &n=1,\quad D_1=\frac{x_1^2-x_2^2}{x_1-x_2}=\frac{(x_1-x_2)(x_1+x_2)}{x_1-x_2}=x_1+x_2\\[3mm]
+        &n=2,\quad D_2=\frac{x_1^3-x_2^3}{x_1-x_2}=\frac{(x_1-x_2)(x_1^2+x_1x_2+x_2^2)}{x_1-x_2}=(x_1+x_2)^2-(x_1x_2)
+    \end{align*}
+    因此式\ref{式:三对角形行列式5}的结论是符合初值条件的，将其代入通解\ref{式:三对角形行列式4}
+    \begin{equation*}
+        D_n=C_1x_1^n+C_2x_2^n=\frac{x_1^{n+1}-x_2^{n+1}}{x_1-x_2}
+    \end{equation*}
+    这就证明了式\ref{式:三对角形行列式的计算}的结论。
+\end{Proof}
+
+\subsection{范德蒙德行列式}
+\begin{Definition}[范德蒙德行列式]
+    定义以下形式的行列式，为\uwave{范德蒙德行列式}
+    \begin{Equation}[范德蒙德行列式]
+        V_n=
+        \begin{vmatrix}
+            1&1&1&\cdots&1\\
+            x_1&x_2&x_3&\cdots&x_n\\
+            x_1^2&x_2^2&x_3^2&\cdots&x_n^2\\
+            \vdots&\vdots&\vdots&&\vdots\\
+            x_1^{n-1}&x_2^{n-1}&x_3^{n-1}&\cdots&x_{n}^{n-1}
+        \end{vmatrix}
+    \end{Equation}
+    即其特征为第$j$列是一个以$x_j$为公比的等比数列$a_{ij}=x_j^{i-1}$。
+\end{Definition}
+\begin{Theorem}[范德蒙德行列式]
+    对于$n$阶范德蒙德行列式
+    \begin{Equation}[范德蒙德行列式的计算]
+        V_n=\Prod{i=2}{n}{\Prod{j=1}{i}{(x_i-x_j)}}=\hspace{-5pt}\Prod{1\leq j<i\leq n}{}{(x_i-x_j)}
+    \end{Equation}
+\end{Theorem}
+\begin{Proof}
+    对行列式的阶数$n$运用数学归纳法。
+
+    当$n=2$时，我们看到式\ref{式:范德蒙德行列式的计算}的结论是成立的
+    \begin{equation*}
+        V_2=
+        \begin{vmatrix}
+            1&1\\
+            x_1&x_2\\
+        \end{vmatrix}
+        =x_2-x_1
+        =\Prod{i=2}{2}{\Prod{j=1}{i}{(x_i-x_j)}}
+    \end{equation*}
+    当$n-1$阶时我们假定式\ref{式:范德蒙德行列式的计算}是成立的，现在要证明$n$阶是式\ref{式:范德蒙德行列式的计算}也是成立的，为此，我们可以对$n$阶范德蒙德行列式$V_n$依次做消法变换$r_{i}-x_1r_{i-1}~(k=n,\cdots,2,1)$
+    \begin{equation*}
+        V_n\xlongrightarrow[k=n,\cdots,2,1]{r_{i}-x_1r_{i-1}}
+        \begin{vNiceMatrix}
+            1&1&1&\cdots&1\\
+            0&x_2-x_1&x_3-x_1&\cdots&x_n\\
+            0&x_2^2-x_1x_2&x_3^2-x_1x_3&\cdots&x_n^2-x_1\\
+            \vdots&\vdots&\vdots&&\vdots\\
+            0&x_2^{n-1}-x_1x_2^{n-2}&x_3^{n-1}-x_1x_3^{n-2}&\cdots&x_{n}^{n-1}-x_1x_n^{n-2}
+        \end{vNiceMatrix}
+    \end{equation*}
+    如上式所示，这一系列消法变换可以使得矩阵的第一列除左上角元素均变为零。
+
+    将其以第一列展开，这就得到一个$n-1$阶的行列式
+    \begin{equation*}
+        V_n=
+        \begin{vNiceMatrix}
+            x_2-x_1&x_3-x_1&\cdots&x_n-x_1\\
+            x_2^2-x_1x_2&x_3^2-x_1x_3&\cdots&x_n^2-x_1x_n\\
+            \vdots&\vdots&&\vdots\\
+            x_2^{n-1}-x_1x_2^{n-2}&x_3^{n-1}-x_1x_3^{n-2}&\cdots&x_{n}^{n-1}-x_1x_n^{n-2}
+        \end{vNiceMatrix}
+    \end{equation*}
+
+    将行列式的项进行适当的整理
+    \begin{equation*}
+        V_n=
+        \begin{vNiceMatrix}
+            x_2-x_1&x_3-x_1&\cdots&x_n-x_1\\
+            x_2(x_2-x_1)&x_3(x_3-x_1)&\cdots&x_n(x_n-x_1)\\
+            \vdots&\vdots&&\vdots\\
+            x_2^{n-2}(x_2-x_1)&x_3^{n-2}(x_3-x_1)&&x_n^{n-2}(x_n-x_1)
+        \end{vNiceMatrix}
+    \end{equation*}
+
+    依据\Refx{定理}{行列式的倍法变换}，提取每一列的公因子$(x_2-x_1),(x_3-x_1),\cdots,(x_n-x_1)$
+    \begin{equation*}
+        V_n=\Prod{i=2}{n}{(x_i-x_1)}
+        \begin{vNiceMatrix}
+            1&1&\cdots&1\\
+            x_2&x_3&\cdots&x_n\\
+            \vdots&\vdots&&\vdots\\
+            x_2^{n-2}&x_3^{n-2}&\cdots&x_n^{n-2}\\
+        \end{vNiceMatrix}
+    \end{equation*}
+    关注到上式中的行列式是一个$n-1$阶的范德蒙德行列式，根据归纳假设
+    \begin{align*}
+        V_n
+        &=
+        \Prod{i=2}{n}{(x_i-x_1)}
+        \Prod{i=3}{n}{\Prod{j=2}{i}{(x_i-x_j)}}\\
+        &=(x_2-x_1)
+        \Prod{i=3}{n}{(x_i-x_1)}
+        \Prod{i=3}{n}{\Prod{j=2}{i}{(x_i-x_j)}}\\
+        &=(x_2-x_1)
+        \Prod{i=3}{n}{\Prod{j=1}{i}{(x_i-x_j)}}\\
+        &=
+        \Prod{i=2}{n}{\Prod{j=1}{i}{(x_i-x_j)}}
+    \end{align*}
+    这就在$n$阶时证明了式\ref{式:范德蒙德行列式的计算}成立，根据数学归纳法，其对任意阶行列式都成立。
+\end{Proof}
+
+\subsection{行列式升阶法}
+在某些情况下，行列式本身不能很好的化简，这时我们可以应用“加边升阶”的方法。
+\begin{Example}[升阶法的示例]
+    求解以下的行列式的表达式
+    \begin{Equation}[升阶法的示例]
+        D_n=
+        \begin{vmatrix}
+            1+x_1^2&x_1x_2&x_1x_3&\cdots&x_1x_n\\
+            x_2x_1&1+x_2^2&x_2x_3&\cdots&x_2x_n\\
+            x_3x_1&x_3x_2&1+x_3^2&\cdots&x_3x_n\\
+            \vdots&\vdots&\vdots&&\vdots\\
+            x_nx_1&x_nx_2&x_nx_3&\cdots&1+x_n^2\\
+        \end{vmatrix}
+    \end{Equation}
+    该行列式的特征是，当$i\neq j$时有$a_{ij}=x_ix_j$，当$i=j$时有$a_{ij}=1+x_ix_j$。
+\end{Example}
+
+\begin{Proof}
+    我们将$D_n$通过恰当的加边，升阶为$n+1$阶行列式，且不改变$D_n$的值
+    \begin{equation*}
+        D_n=
+        \begin{vmatrix}
+            1&x_1&x_2&x_3&\cdots&x_n\\
+            0&1+x_1^2&x_1x_2&x_1x_3&\cdots&x_1x_n\\
+            0&x_2x_1&1+x_2^2&x_2x_3&\cdots&x_2x_n\\
+            0&x_3x_1&x_3x_2&1+x_3^2&\cdots&x_3x_n\\
+            \vdots&\vdots&\vdots&\vdots&&\vdots\\
+            0&x_nx_1&x_nx_2&x_nx_3&\cdots&1+x_n^2\\
+        \end{vmatrix}
+    \end{equation*}
+
+    依次考虑$r_{i+1}-x_ir_1~(i=1,2,\cdots,n)$，这将把主对角元变为$1$的同时消去非箭形位，因为此时第一行对应的恰好是每一列的列公因子$x_j$，而又乘上了每一行的行公因子$x_i$
+    \begin{equation*}
+        D_n\xlongrightarrow[i=1,2,\cdots,n]{r_{i+1}-x_ir_1}
+        \begin{vmatrix}
+            1&x_1&x_2&x_3&\cdots&x_n\\
+            -x_1&1&0&0&\cdots&0\\
+            -x_2&0&1&0&\cdots&0\\
+            -x_3&0&0&1&&\vdots\\
+            \vdots&\vdots&\vdots&&\ddots&\vdots\\
+            -x_n&0&0&\cdots&\cdots&1\\
+        \end{vmatrix}
+    \end{equation*}
+
+    依次考虑$r_{1}-x_ir_{i+1}~(i=1,2,\cdots,n)$，这将把第一行除左上角的元素消去
+    \begin{equation*}
+        D_n\xlongrightarrow[i=1,2,\cdots,n]{r_{1}-x_ir_{i+1}}
+        \begin{vmatrix}
+            x&0&0&0&\cdots&0\\
+            -x_1&1&0&0&\cdots&0\\
+            -x_2&0&1&0&\cdots&0\\
+            -x_3&0&0&1&&\vdots\\
+            \vdots&\vdots&\vdots&&\ddots&\vdots\\
+            -x_n&0&0&\cdots&\cdots&1\\
+        \end{vmatrix}
+    \end{equation*}
+
+    其中$x=1+x_1^2+x_2^2+\cdots+x_n^2$，而这时行列式已经被转化为了下三角行列式，故
+    \begin{Equation}[升阶法的示例结论]
+        D_n=1+\Sum{i=1}{n}{x_i^2}
+    \end{Equation}
+    这就是该例所求的表达式。
+\end{Proof}\vspace{5pt}
+
+\subsection{行列式与分块矩阵}
+\begin{Theorem}[分块对角与三角行列式]
+    设$\vA,\vD$分别为$r$阶和$s$阶方阵，那么
+    \begin{Equation}[分块对角与三角行列式]
+        \begin{vmatrix}
+            \vA&\vO\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        \begin{vmatrix}
+            \vA&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        \begin{vmatrix}
+            \A&\vO\\
+            \vC&\vD\\
+        \end{vmatrix}=
+        |\vA||\vD|
+    \end{Equation}
+    这就是说，分块对角行列式和三角行列式的值也为主对角元的行列式的值的积。
+\end{Theorem}
+\begin{Proof}
+    我们以分块上三角行列式的情况为例，现在要证明
+    \begin{equation*}
+        \begin{vmatrix}
+            \vA&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        |\vA||\vD|
+    \end{equation*}
+    对于矩阵$\vD$，根据\Refx{定理}{初等行变换和行阶梯矩阵}可知必然可以通过有限次初等行变换将方阵$\vD$转化为上三角阵$\vU$，而且如果我们仔细考察证明过程，会发现实际上只需要用到行消法变换和行换法变换，根据\Refx{定理}{行列式的消法变换}和\Refx{定理}{行列式的换法变换}，前者不改变行列式的值，后者每次将带来一个负号，假定进行$x$次行换法变换
+    \begin{equation*}
+        |\vD|=(-1)^{x}|\vU|=(-1)^{x}u_1u_2\cdots u_n
+    \end{equation*}
+    其中$u_1,u_2,\cdots,u_n$为上三角阵$\vU$的主对角元。
+
+    现在我们也将相同的行变换施加在以下构造的分块上三角行列式上
+    \begin{equation*}
+        \begin{vmatrix}
+            \vE&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        (-1)^x
+        \begin{vmatrix}
+            \vE&\vB\\
+            \vO&\vU\\
+        \end{vmatrix}
+    \end{equation*}
+    这就将其变为了一个真正的上三角行列式，根据\Refx{定理}{对角与三角行列式}
+    \begin{equation*}
+        \begin{vmatrix}
+            \vE&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        (-1)^xu_1u_2\cdots u_n=|\vD|
+    \end{equation*}
+    这就得到了
+    \begin{equation*}
+        \begin{vmatrix}
+            \vE&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=|\vD|
+    \end{equation*}
+    类似可得
+    \begin{equation*}
+        \begin{vmatrix}
+            \vA&\vB\\
+            \vO&\vE\\
+        \end{vmatrix}=|\vA|
+    \end{equation*}
+    从而根据\Refx{定理}{矩阵积的行列式}和\Refx{定理}{分块矩阵的乘法}
+    \begin{equation*}
+        \begin{vmatrix}
+            \vA&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}=
+        \abs
+        {
+            \begin{pmatrix}
+                \vE&\vB\\
+                \vO&\vD\\
+            \end{pmatrix}
+            \begin{pmatrix}
+                \vA&\vB\\
+                \vO&\vE\\
+            \end{pmatrix}
+        }=
+        \begin{vmatrix}
+            \vE&\vB\\
+            \vO&\vD\\
+        \end{vmatrix}
+        \begin{vmatrix}
+            \vA&\vB\\
+            \vO&\vE\\
+        \end{vmatrix}=
+        |\vD||\vA|
+    \end{equation*}
+    这就证明了分块上三角的情况，分块下三角是类似的，分块对角可以视为特殊情形。
+\end{Proof}

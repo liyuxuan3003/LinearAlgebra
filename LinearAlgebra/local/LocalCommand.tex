@@ -19,11 +19,13 @@
 \newcommand{\vA}{\vb*{A}}
 \newcommand{\vB}{\vb*{B}}
 \newcommand{\vC}{\vb*{C}}
+\newcommand{\vD}{\vb*{D}}
 \newcommand{\vE}{\vb*{E}}
 \newcommand{\vF}{\vb*{F}}
 \newcommand{\vP}{\vb*{P}}
 \newcommand{\vQ}{\vb*{Q}}
 \newcommand{\vO}{\vb*{O}}
+\newcommand{\vU}{\vb*{U}}
 \newcommand{\vL}{\vb*{\Lambda}}
 
 \makeatletter
@@ -74,3 +76,8 @@
 \tikzset{RHighlight/.style={rectangle, fill=red!15, blend mode = multiply, rounded corners = 0.5 mm, inner sep=1pt, fit = #1}}
 
 \tikzset{GHighlight/.style={rectangle, fill=green!25, blend mode = multiply, rounded corners = 0.5 mm, inner sep=1pt, fit = #1}}
+
+\NewDocumentCommand{\Prod}{mmm}
+{
+    \prod_{#1}^{#2}#3
+}
