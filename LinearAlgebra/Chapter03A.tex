@@ -1,0 +1,623 @@
+\vspace{-5pt}
+\section{线性空间的定义与性质}
+
+\begin{Definition}[线性空间]
+    设$F$是一个数域，而$\vb*{V}$是定义了以下两种运算的非空集合
+    \begin{enumerate}
+        \item 对于$\vb*{V}$中任意两个元素$\vb*{\alpha},\vb*{\beta}$，如果按照某种对应法则，使得其在$\vb*{V}$中存在唯一确定的元素$\vb*{\gamma}$与之对应，那么我们就称在$\vb*{V}$上定义了\uwave{向量加法运算}或\uwave{向量加法}，记作
+        \begin{Equation}[向量加法运算]
+            \vb*{\gamma}=\vb*{\alpha}+\vb*{\beta}   
+        \end{Equation}
+        \item 对于$\vb*{V}$中任意元素$\vb*{\alpha}$和$F$中任意的数$k$，如果按照某种法则，使其在$\vb*{V}$中存在唯一的元素$\vb*{\gamma}$与之对应，那么我们就称在$\vb*{V}$上定义了\uwave{向量数乘运算}或\uwave{向量数乘}，记作
+        \begin{Equation}[向量数乘运算]
+            \vb*{\gamma}=k\cdot\vb*{\alpha}=k\vb*{\alpha}
+        \end{Equation}
+    \end{enumerate}
+    其中，我们将$F$中的元素为\uwave{标量}，而将$\vb*{V}$中的元素称为\uwave{向量}。
+
+    进一步的，如果对于$\forall ~ k,l\in F$以及$\forall ~ \vb*{\alpha},\vb*{\beta},\vb*{\gamma}\in\vb*{V}$，以上两种运算满足以下八条公理\vspace{-5pt}
+    \begin{enumerate}
+        \item 向量加法交换律\quad $\vb*{\alpha}+\vb*{\beta}=\vb*{\beta}+\vb*{\alpha}$
+        \item 向量加法结合律\quad $\vb*{\alpha}+(\vb*{\beta}+\vb*{\gamma})=(\vb*{\alpha}+\vb*{\beta})+\vb*{\gamma}$
+        \item 向量加法的幺元\quad $\exists\vb*{0}\in\vb*{V},\forall\vb*{\alpha}\in\vb*{V}$，有$\vb*{\alpha}+\vb*{0}=\vb*{\alpha}$，称$\vb*{0}$为$\vb*{V}$的\uwave{零元素}。
+        \item 向量加法的逆元\quad $\forall\vb*{\alpha}\in\vb*{V},\exists\vb*{\beta}\in\vb*{V}$，有$\vb*{\alpha}+\vb*{\beta}=\vb*{0}$，称$\vb*{\beta}$为$\vb*{\alpha}$的\uwave{负元素}，记作$$\vb*{\beta}=-\vb*{\alpha}$$
+        \item 向量数乘与数域乘法的相容性\quad $k(l\vb*{\alpha})=(kl)\vb*{\alpha}$
+        \item 向量数乘对向量加法的分配律\quad $k(\vb*{\alpha}+\vb*{\beta})=k\vb*{\alpha}+k\vb*{\beta}$
+        \item 向量数乘对数域加法的分配律\quad $(k+l)\vb*{\alpha}=k\vb*{\alpha}+l\vb*{\alpha}$
+        \item 向量数乘的幺元\quad $\exists 1\in F,\forall\vb*{\alpha}\in\vb*{V}$，有$1\cdot\vb*{\alpha}=\vb*{\alpha}$，称$1$为$F$的\uwave{数乘单位元}。
+    \end{enumerate}
+    那么，我们就称非空集合$\vb*{V}$是定义在数域$F$上的\uwave{线性空间}或\uwave{向量空间}。
+\end{Definition}
+
+\Refx{定义}{线性空间}中，前四条公理实质是说明装备了向量加法运算的集合$\vb*{V}$构成\uwave{交换群}，后四条公理规定了有关向量数乘运算的有关性质。另外需要注意，虽然向量加法与域加法，以及向量数乘与域乘法，使用了相同的运算符“$+$”和“$\cdot$”，但它们实质是不同的运算。
+
+传统意义上的向量，是指$n$个有次序的数构成的数组$(x_1,x_2,\cdots,x_n)$，称为$n$维向量，而这样的向量的全体称为$n$维向量空间，记作$\R^{n}$，我们不难验证$\R^{n}$是关于向量加法和向量数乘定义并定义在数域$\R$上的线性空间，线性空间的概念其实就是抽象自此处，线性空间也因此被称为向量空间。但是在这里，向量和向量空间的概念都有了进一步的推广。
+
+向量未必再是通常意义下的有序数组了，它可以是向量、矩阵、实数、复数、函数、多项式等任何一切可能的数学对象，简单的说，向量在这里只是一种对空间中元素的抽象统称。
+
+向量空间上定义的向量加法和向量数乘也未必是我们熟悉的那种“加法”和“乘法”，只要这种运算满足封闭性和有关线性运算的八条公理，那我们就可以这样称呼这种运算。
+
+\begin{Example}[线性空间的示例1]
+    将次数不超过$n$次的多项式的全体，记作$P[x]_n$，即
+    \begin{Equation}
+        P[x]_n=
+        \qty{\vb*{p}=a_nx^n+\cdots+a_1x+a_0~\mid~a_n,\cdots,a_1,a_0\in\R}
+    \end{Equation}
+    其中，将多项式的加法定义为向量加法，将多项式与实数的乘法定义为向量数乘，这里的运算显然是线性的，满足八条线性运算的公理，其中向量加法的幺元是零多项式$0$。
+
+    这里只需要简单验证两项运算的封闭性（或者说是验证它们是可以\textbf{定义}在$P[x]_n$上的）
+    \begin{align*}
+        \vb*{p}_a+\vb*{p}_b
+        &=(a_nx^n+\cdots+a_1x+a_0)+(b_nx^n+\cdots+b_1x+b_0)\\
+        &=(a_n+b_n)x^n+\cdots+(a_1+b_1)x+(a_0+b_0)\in P[x]_n\\[3mm]
+        k\vb*{p}_a
+        &=k(a_nx^n+\cdots+a_1x+a_0)=(ka_n)x^n+\cdots+(ka_1)x+(ka_0)\in P[x]_n
+    \end{align*}
+    因此$P[x]_n$是一个关于多项式加法和多项式数乘，定义在$\R$上的向量空间。
+\end{Example}
+
+这里我们在给出一些其他的示例。
+
+\begin{Example}[线性空间的示例2]
+    定义域为闭区间$[a,b]$的全体连续实函数$f(x),x\in[a,b]$构成的集合$C[a,b]$是关于函数的加法和函数与实数的乘法，定义在实数域$\R$上的线性空间。
+\end{Example}
+
+\begin{Example}[线性空间的示例3]
+    ~
+    
+    实数集$\R$是关于实数加法和实数乘法，定义在实数域$\R$上的线性空间。
+\end{Example}
+
+\begin{Example}[线性空间的示例4]
+    ~
+    
+    复数集$\C$是关于复数加法和复数乘法，定义在复数域$\C$上的线性空间。
+\end{Example}
+
+\begin{Example}[线性空间的示例5]
+    ~    
+    
+    全体同型实矩阵的集合$\R^{m\times n}$是关于矩阵加法和矩阵数乘，定义在实数域$\R$上的线性空间。
+\end{Example}
+检验一个集合是否构成向量空间，当然不能像\Refx{例}{线性空间的示例1}那样仅检验集合对向量加法和向量数乘运算的封闭性，如果定义的加法和数乘运算不是通常意义的加法和数乘，就应仔细的检验这些运算是否满足八条线性运算公理，考虑以下例子。
+
+\begin{Example}[线性空间的示例6]
+    在正实数集$\R^{+}$上定义加法以及数乘运算为
+    \begin{Equation}
+        a\oplus b=ab\quad (a,b\in\R^{+})\qquad\quad
+        \lambda\odot a=a^\lambda\quad (a\in\R^{+},~\lambda\in\R)
+    \end{Equation}
+    现在我们来验证$\R^{+}$对于上述向量加法和向量数乘是否在实数域$\R$上构成线性空间。
+
+    对向量加法封闭\quad 对于任意的$a,b\in\R^{+}$，有$a\oplus b=ab\in\R^{+}$。
+
+    对向量数乘封闭\quad 对于任意的$a\in\R^{+},~\lambda\in\R$，有$\lambda\odot a=a^\lambda\in\R^{+}$。
+
+    \begin{enumerate}
+        \item $a\oplus b=ab=ba=b\oplus a$
+        \item $a\oplus(b\oplus c)=a(bc)=(ab)c=(a\oplus b)\oplus c$
+        \item 存在零元素$1\in\R^{+}$，对于任何$a\in\R^{+}$，有$a\oplus 1=a\cdot 1=a$
+        \item 对于任何$a\in\R^{+}$，存在负元素$a^{-1}\in\R^{+}$，有$a\oplus a^{-1}=aa^{-1}=1$
+        \item $\lambda\odot(\mu\odot b)=\lambda\odot a^{\mu}=(a^{\mu})^{\lambda}=a^{\lambda\mu}=(\lambda\mu)\odot a$
+        \item $\lambda\odot(a\oplus b)=\lambda\odot(ab)=(ab)^{\lambda}=a^\lambda b^{\lambda}=a^{\lambda}\oplus b^{\lambda}=(\lambda\odot a)\oplus(\lambda\odot b)$
+        \item $(\lambda+\mu)\odot a=a^{\lambda+\mu}=a^{\lambda}a^{\mu}=a^{\lambda}\ominus a^{\mu}=(\lambda\odot a)\oplus(\mu\odot a)$
+        \item $\exists 1\in \R$，有$1\odot a=a^1=a$
+    \end{enumerate}
+    因此正实数集$\R^{+}$对于这里定义的向量加法和向量数乘在实数域$\R$上构成线性空间。
+\end{Example}
+
+由此可见，线性空间的概念是集合和集合上的线性运算的结合。
+\begin{itemize}
+    \item 如果能在同一个集合定义两种不同线性运算，就构成两种不同的线性空间。
+    \item 如果定义的运算不是线性运算，就不构成线性空间。
+\end{itemize}
+因此，\textbf{定义的线性运算是线性空间的本质}，而在线性空间中的向量具体是什么，究竟是实数、函数、向量、矩阵，并不是很重要，因此线性空间的名称相较于向量空间是更为恰当的。
+
+下面给出两条有关线性空间的重要性质。\vspace{5pt}
+\begin{Theorem}[零元素的唯一性]
+    线性空间中的零元素是唯一的。
+\end{Theorem}
+\begin{Proof}
+    设$\vb*{0}_1,\vb*{0}_2$是线性空间$\vb*{V}$中的两个零向量。
+
+    由于$\vb*{0}_1$是零向量，因此对于$\forall\vb*{\alpha}\in\vb*{V}$，有$\vb*{\alpha}+\vb*{0}_1=\vb*{\alpha}$，当$\vb*{\alpha}=\vb*{0}_2$时就有
+    \begin{equation*}
+        \vb*{0}_2+\vb*{0}_1=\vb*{0_2}
+    \end{equation*}
+    由于$\vb*{0}_2$是零向量，因此对于$\forall\vb*{\alpha}\in\vb*{V}$，有$\vb*{\alpha}+\vb*{0}_2=\vb*{\alpha}$，当$\vb*{\alpha}=\vb*{0}_1$时就有
+    \begin{equation*}
+        \vb*{0}_1+\vb*{0}_2=\vb*{0_1}
+    \end{equation*}
+    比较上两式的左式，即有$\vb*{0}_2=\vb*{0}_1$，因此零向量必然是唯一的。
+\end{Proof}
+
+\begin{Theorem}[负元素的唯一性]
+    线性空间中任意元素的负元素是唯一的。
+\end{Theorem}
+\begin{Proof}
+    设$\vb*{\alpha}$是线性空间$\vb*{V}$中的任意元素，而$\vb*{\beta}_1,\vb*{\beta}_2$是其两个负元素。
+
+    由于$\vb*{\beta}_1$是$\vb*{\alpha}$的负向量，即有$\vb*{\alpha}+\vb*{\beta}_1=\vb*{0}$，因此
+    \begin{equation*}
+        \vb*{\beta}_2=\vb*{\beta}_2+\vb*{0}=\vb*{\beta}_2+(\vb*{\alpha}+\vb*{\beta}_1)
+    \end{equation*}
+    由于$\vb*{\beta}_2$是$\vb*{\alpha}$的负向量，即有$\vb*{\alpha}+\vb*{\beta}_2=\vb*{0}$，因此
+    \begin{equation*}
+        \vb*{\beta}_1=\vb*{\beta}_1+\vb*{0}=\vb*{\beta}_1+(\vb*{\alpha}+\vb*{\beta}_2)
+    \end{equation*}
+    比较上两式的右式，即有$\vb*{\beta}_1=\vb*{\beta}_2$，因此同一元素的负元素必然是唯一的。
+\end{Proof}
+
+在\Refx{例}{线性空间的示例5}中，我们看到，由全体$m\times n$的实矩阵构成的集合$\R^{m\times n}$是关于矩阵加法和矩阵数乘，定义在实数域$\R$上的线性空间，其中有一些特殊的情形
+\begin{itemize}
+    \item 对于由全体$n$维行向量构成的线性空间$\R^{1\times n}$，称为~\uwave{$n$维行向量空间}。
+    \item 对于由全体$n$维列向量构成的线性空间$\R^{n\times 1}$，称为~\uwave{$n$维列向量空间}。
+\end{itemize}
+两者可以统称为~\uwave{$n$维向量空间}，记作$\R^n$。\footnote{在线性代数我们研究的较多的是列向量，因此之后如果没有特别说明，记号$\R^n$往往指的是$n$维列向量空间$\R^{n\times 1}$。}
+
+\vspace{-5pt}
+\section{线性相关性}
+\vspace{-5pt}
+
+\subsection{向量的线性组合}
+\begin{Definition}[线性组合]
+    设$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_r,\vb*{\beta}\in\vb*{V}$，而$k_1,k_2,\cdots,k_r\in F$。
+
+    如果$\vb*{\beta}$满足
+    \begin{Equation}[线性组合]
+        \vb*{\beta}=k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+k_r\vb*{\alpha}_r
+    \end{Equation}
+    我们就称$\vb*{\beta}$是向量组$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_r$的\uwave{线性组合}，或称$\vb*{\beta}$可以由$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_r$\uwave{线性表示}。
+\end{Definition}
+
+\Refx{定义}{线性组合}中，我们为何可以肯定按式\ref{式:线性组合}定义的$\vb*{\beta}$必然也在线性空间$\vb*{V}$中？这实际是由于\Refx{定义}{线性空间}中向量加法和向量数乘的封闭性所致，因此，线性空间中的若干向量构成的向量组的线性组合$k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+k_r\vb*{\alpha}_r$必然也在该线性空间中。
+
+在$n$维向量空间中的$\R^n$中的任意一个$n$维向量$\vb*{\alpha}=(a_1,a_2,\cdots,a_n)^{T}$都可以由$n$维单位向组$\vb*{e}_1,\vb*{e}_2,\cdots,\vb*{e}_n$唯一线性表示，并且有$\vb*{\alpha}=a_1\vb*{e}_1+a_2\vb*{e}_2+\cdots+a_n\vb*{e}_n$。
+
+\subsection{向量组的线性相关性}
+\begin{Definition}[线性相关性]
+    设$\vcg\in\vb{V}$。
+
+    若存在不全为零的$k_1,k_2,\cdots,k_r\in F$，使得
+    \begin{Equation}
+        k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+k_r\vb*{\alpha}_r=\vb*{0}
+    \end{Equation}
+    那么我们就称$\vcg$是\uwave{线性相关}的，否则就称$\vcg$是\uwave{线性无关}的。
+\end{Definition}
+
+\Refx{定义}{线性相关性}中，如果我们将$k_1,k_2,\cdots,k_r$视为未知量，那么
+\begin{itemize}
+    \item 若$k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+k_r\vb*{\alpha}_r=\vb*{0}$存在非零解，那么$\vcg$是线性相关的。
+    \item 若$k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+k_r\vb*{\alpha}_r=\vb*{0}$只具有零解，那么$\vcg$是线性无关的。
+\end{itemize}
+另外，若向量组$\vcg$是线性相关，那么使其线性相关的$\ncg$并不是唯一的，这是因为如果$\ncg$是满足条件的，那么$\ncg{\lambda}$也都满足条件。
+
+\Refx{定义}{线性相关性}中，线性相关和线性无关是对立的概念，两者是非此即彼的，也就是说，向量组要么是线性相关的，向量组要么是线性无关的，不存在两者之外的其他情况的。
+
+这里列举了一些在特殊情形下，有关线性相关性的结论
+\begin{itemize}
+    \item 如果向量组包含零向量，那么它一定是线性相关的。
+    \item 如果向量组中只有一个向量$\vb*{\alpha}_1$，那么其线性相关的充要条件是$\vb*{\alpha_1}$为零向量。
+    \item 如果向量组中只有两个向量$\vb*{\alpha}_2,\vb*{\alpha_2}$，那么其线性相关的充要条件是$\vb*{\alpha}_1,\vb*{\alpha}_2$成比例。
+\end{itemize}
+
+下面我们来研究线性相关性的判定和性质，有些讨论是一般的，有些讨论是局限在$\R^n$中的。
+
+\subsubsection{线性相关性与秩的关系}
+\begin{Theorem}[线性相关的秩判别法]
+    设$\vcg\in\R^n$是一个$n$维列向量组。
+
+    记$\A_{n\times r}=(\vcg)$，则$\vcg$\textbf{线性相关}的充要条件是$\A$为\textbf{列降秩矩阵}
+    \begin{Equation}
+        r(\A)=r(\vcg)<r
+    \end{Equation}
+    特别的当$n=r$时这充要条件可以表述为方阵$\A$\textbf{降秩、不可逆、奇异}，或$|\A|=0$。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{线性相关性}，向量组$\vcg$线性相关的充要条件是使得等式$\vcg{k}<+>=\vb*{0}$存在非零解，即矩阵方程$\vb*{A}\vb*{k}=\vb*{0}$存在非零解，根据\Refx{定理}{齐次线性方程组具有非零解的充要条件}，当$r(A)<r$时该方程存在非零解。
+\end{Proof}\vspace{5pt}
+
+\begin{Theorem}[线性无关的秩判别法]
+    设$\vcg\in\R^n$是一个$n$维列向量组。
+
+    记$\A_{n\times r}=(\vcg)$，则$\vcg$\textbf{线性无关}的充要条件是$\A$为\textbf{列满秩矩阵}
+    \begin{Equation}
+        r(\A)=r(\vcg)=r
+    \end{Equation}
+    特别的当$n=r$时这充要条件可以表述为方阵$\A$\textbf{满秩、可逆、非奇异}，或$|\A|\neq 0$。
+\end{Theorem}
+\begin{Proof}
+    根据\Refx{定义}{线性相关性}，向量组$\vcg$线性无关的充要条件是使得等式$\vcg{k}<+>=\vb*{0}$只具有零解，即矩阵方程$\vb*{A}\vb*{k}=\vb*{0}$只具有零界，根据\Refx{定理}{齐次线性方程组具有非零解的充要条件}，当$r(A)=r$时该方程仅具有零解。
+\end{Proof}
+
+\subsubsection{线性相关性与向量的加长}
+\begin{Theorem}[线性无关与向量的加长]
+    设$\vcg\in\R^n$是一个$n$维列向量组。
+
+    记向量$\vb*{\alpha_i}=(a_{i1},a_{i2},\cdots,a_{ir})^T$，那么定义向量组$\vb*{\beta}_i=(a_{i1},a_{i2},\cdots,a_{ir},b_i)$，即每个$\vb*{\beta}_i$是在与之对应的$\vb*{\alpha}_i$加长了一个维度的向量，其中额外的那个维度上的值为任意值$b_i$。
+    
+    那么当向量组$\vcg$线性无关时，其每个向量加长后的$\vcg[\beta]$也线性无关。
+\end{Theorem}
+\begin{Proof}
+    使用反证法，假设$\vcg[\beta]$是线性相关而不是线性无关的。
+    
+    根据\Refx{定义}{线性相关性}，存在不全为零的$\ncg$，使得
+    \begin{equation*}
+        \vcg{k}[\beta]<+>=\vb*{0}_{n+1}
+    \end{equation*}
+    我们将上式的每个列向量的最后一行，也就是加长的那一行去除
+    \begin{equation*}
+        \vcg{k}[\alpha]<+>=\vb*{0}_{n}
+    \end{equation*}
+    这就说明$\vcg$线性相关，但是已知$\vcg$线性无关。
+    
+    这就产生了矛盾，因此假设不成立，即$\vcg[\beta]$线性无关。
+\end{Proof}
+
+\subsubsection{线性相关性与向量组的扩充和缩减}
+\begin{Theorem}[线性相关与向量组扩充]
+    设$\vcg\in\vb*{V}$是一个向量组。
+
+    那么当向量组$\vcg$线性相关，其扩充后的向量组$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_{r+t}$也线性相关。
+\end{Theorem}
+\begin{Proof}
+    由于$\vcg$线性相关，存在不全为零的$\ncg$，使得
+    \begin{equation*}
+        \vcg{k}<+>=\vb*{0}
+    \end{equation*}
+    从而，我们就有不全为零的$\ncg,0,\cdots,0$，使得
+    \begin{equation*}
+        \vcg{k}<+>+0\vb*{\alpha}_{r+1}+0\vb*{\alpha}_{r+2}+\cdots+0\vb*{\alpha}_{r+t}=\vb*{0}
+    \end{equation*}
+    因此向量组$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_{r+t}$也是线性相关的。
+\end{Proof}\vspace{5pt}
+\begin{Corollary}[线性无关与向量组缩减]
+    设$\vcg\in\vb*{V}$是一个向量组。
+
+    那么当向量组$\vcg$线性无关，其缩减后的向量组$\vb*{\alpha}_1,\vb*{\alpha}_2,\cdots,\vb*{\alpha}_{r-t}$也线性无关。
+\end{Corollary}
+\begin{Proof}
+    该推论即是\Refx{定理}{线性相关与向量组扩充}的逆否命题。
+\end{Proof}
+
+\subsubsection{线性相关性与向量的线性表示}
+\begin{Theorem}[线性相关与线性表示]
+    设$\vcg\in\vb*{V}$是一个向量组。
+
+    那么其线性相关的充要条件是，至少存在一个向量$\vb*{\alpha}_i$可以由其他向量线性表示。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{必要性}\quad 已知$\vcg$线性相关，欲证存在$\vb*{\alpha}_i$可以由其他向量线性表示。
+
+    根据\Refx{定义}{线性相关性}，存在不全为零的$\ncg$，使得
+    \begin{equation*}
+        \vcg{k}<+>=\vb*{0}
+    \end{equation*}
+    假定$k_i\neq 0$，那我们就可以将$k_i\vb*{\alpha}_i$移至一侧，随后同除$k_i$
+    \begin{equation*}
+        \vb*{\alpha}_i=-(k_1/k_i)\vb*{\alpha}_1-(k_2/k_i)\vb*{\alpha}_2-\cdots-(k_r/k_i)\vb*{\alpha}_r
+    \end{equation*}
+
+    \textbf{充分性}\quad 已知存在$\vb*{\alpha}_i$可以由其他向量线性表示，欲证$\vcg$线性相关。
+
+    根据\Refx{定义}{线性组合}，我们不妨设
+    \begin{equation*}
+        \vcg{k}<+>=\vb*{\alpha_i}
+    \end{equation*}
+    移项得到
+    \begin{equation*}
+        k_1\vb*{\alpha}_1+k_2\vb*{\alpha}_2+\cdots+(-1)\vb*{\alpha}_i+\cdots+\vb*{\alpha}_r=\vb*{0}
+    \end{equation*}
+    这里的$\ncg$虽然未必不全为零，但$\vb*{\alpha}_i$前的系数$-1$不为零。
+    
+    因此根据\Refx{定义}{线性相关性}，这里的$\vcg$线性相关，充分性得证。
+\end{Proof}
+
+\Refx{定理}{线性相关与线性表示}中需要注意的是，如果一个向量组是线性相关的，那么可以说明其中至少存在一个向量可以由其他向量线性表示，但并不是所有的向量都可以，例如
+\begin{equation*}
+    \vb*{\alpha}_1=
+    \begin{pmatrix}
+        1\\
+        1
+    \end{pmatrix}\qquad
+    \vb*{\alpha}_2=
+    \begin{pmatrix}
+        1\\
+        0
+    \end{pmatrix}\qquad
+    \vb*{\alpha}_3=
+    \begin{pmatrix}
+        -1\\
+        0
+    \end{pmatrix}
+\end{equation*}
+在这里有$0\vb*{\alpha_1}+1\vb*{\alpha}_2+1\vb*{\alpha}_3=\vb*{0}$，因此这三个向量是线性相关的，其中$\vb*{\alpha}_2$和$\vb*{\alpha}_3$都可以被另外两个向量线性表示，即$\vb*{\alpha}_2=-\vb*{\alpha}_3$和$\vb*{\alpha}_3=-\vb*{\alpha}_2$，但是$\vb*{\alpha}_1$则无法被线性表示。\vspace{10pt}
+
+\begin{Theorem}[唯一线性表示的充要条件]
+    设$\vcg,\vb*{\beta}\in\vb*{V}$是一个线性相关的向量组。
+
+    那么$\vb*{\beta}$可以由$\vcg$唯一线性表示的充要条件是$\vcg$线性无关。
+\end{Theorem}
+\begin{Proof}
+    ~
+
+    \textbf{充分性}\quad 已知$\vcg$线性无关，欲证$\vb*{\beta}$可以由$\vcg$唯一线性表示。
+
+    由于$\vcg,\beta$线性相关，故存在不全为零的$\ncg,k$使得
+    \begin{equation*}
+        \vcg{k}<+>+k\vb*{\beta}=\vb*{0}
+    \end{equation*}
+    使用反证法，假如这里$k=0$，那么就存在不全为零的$\ncg$使得
+    \begin{equation*}
+        \vcg{k}<+>=\vb*{0}
+    \end{equation*}
+    这就说明$\vcg$线性相关，而我们却已知$\vcg$线性无关，矛盾，假设不成立，因此$k\neq 0$，从而就可以有$\vb*{\beta}=-(k_1/k)\vb*{\alpha}_1-(k_2/k)\vb*{\alpha}_2-\cdots-(k_n/k)\vb*{\alpha}_r$。
+
+    这就证明了$\vb*{\beta}$可以由$\vcg$线性表示，那么这种表示十分是唯一的？
+
+    我们假设$\vb*{\beta}$可以以两种方式被$\vcg$线性表示
+    \begin{align*}
+        \vb*{\beta}=\vcg{k}<+>\qquad
+        \vb*{\beta}=\vcg{l}<+>
+    \end{align*}
+    那么将两式相减即得
+    \begin{equation*}
+        \vb*{\beta}-\vb*{\beta}=(k_1-l_1)\vb*{\alpha}_1+(k_2-l_2)\vb*{\alpha}_2+\cdots+(k_r-l_r)\vb*{\alpha_r}=\vb*{0}
+    \end{equation*}
+    这里$\vcg$是线性无关的，因此上式只有零解，因而$k_1=l_1,k_2=l_2,\cdots,k_r=l_r$。
+    
+    这就证明了$\vb*{\beta}$被$\vcg$的线性表示是唯一的，充分性得证。\vspace{5pt}
+
+    \textbf{必要性}\quad 已知$\vb*{\beta}$可以由$\vcg$唯一线性表示，欲证$\vcg$线性无关。
+
+    这里我们尚不知道$\vcg$是否是线性相关的，但是下式总是可以成立的，这是因为即便它是线性无关的，也至少有零解使其成立，下面我们就将证明该式只有零解
+    \begin{Equation}[唯一线性表示的充要条件0]
+        \vcg{k}<+>=\vb*{0}
+    \end{Equation}
+    由于$\vb*{\beta}$可以由$\vcg$唯一线性表示，即
+    \begin{Equation}[唯一线性表示的充要条件1]
+        \vb*{\beta}=\vcg{l}<+>
+    \end{Equation}
+    将式\ref{式:唯一线性表示的充要条件0}与式\ref{式:唯一线性表示的充要条件1}相加，逐项合并
+    \begin{Equation}[唯一线性表示的充要条件2]
+        \vb*{\beta}=(k_1+l_1)\vb*{\alpha}_1+(k_2+l_2)\vb*{\alpha}_2+\cdots+(k_r+l_r)\vb*{\alpha_r}
+    \end{Equation}
+    而由于式\ref{式:唯一线性表示的充要条件1}的线性表示是是唯一的，因此式\ref{式:唯一线性表示的充要条件2}中只能取$k_1,k_2,\cdots,k_n=0$。
+
+    这就说明式\ref{式:唯一线性表示的充要条件0}不存在非零解，因而$\vcg$线性无关，必要性得证。
+\end{Proof}\vspace{-10pt}
+
+\subsection{向量组的等价性}
+这一小节我们再来讨论一些向量的线性表示的问题。
+
+如果向量$\vb*{\beta}$可以通过$\vcg$线性表示，那么就存在不全为零的$\ncg$使得等式$\vb*{\beta}=\vcg{k}<+>$成立，这可以用矩阵乘法的形式表示为下式
+\begin{Equation}[向量的线性表示等式]
+    \vb*{\beta}=
+    \begin{pmatrix}
+        \vb*{\alpha}_1&\vb*{\alpha}_2&\cdots&
+        \vb*{\alpha}_r
+    \end{pmatrix}
+    \begin{pmatrix}
+        k_1\\
+        k_2\\
+        \vdots\\
+        k_r
+    \end{pmatrix}
+\end{Equation}\vspace{-5pt}
+如果向量组$\vcg[\beta][s]$中的每个向量都可以用向量组$\vcg$线性表示，那么
+\begin{Equation}[向量的线性表示等式]
+    \begin{pmatrix}
+        \vb*{\beta}_1&\vb*{\beta}_2&\cdots&
+        \vb*{\beta}_s
+    \end{pmatrix}=
+    \begin{pmatrix}
+        \vb*{\alpha}_1&\vb*{\alpha}_2&\cdots&
+        \vb*{\alpha}_r
+    \end{pmatrix}
+    \begin{pmatrix}
+        k_{11}&k_{12}&\cdots&k_{1s}\\
+        k_{21}&k_{22}&\cdots&k_{2s}\\
+        \vdots&\vdots&\ddots&\vdots\\
+        k_{r1}&k_{r2}&\cdots&k_{rs}
+    \end{pmatrix}
+\end{Equation}\vspace{-5pt}
+其中$\vb*{\beta}_i$对应的系数是$k_{1i},k_{2j},\cdots,k_{rj}$。
+
+这样我们就将\Refx{定义}{线性组合}中，通过向量组的线性组合表示一个向量的线性表示的概念，推广到了两个向量组之间的线性表示关系，并且通过上面的讨论我们还看到，对于那些在$\R^n$中的向量组之间的线性表示关系，我们还可以通过矩阵乘法的方式来研究。
+
+\begin{Definition}[向量组的线性表示]
+    ~
+
+    设向量组(A)~$\vcg\in\vb*{V}$和向量组(B)~$\vcg[\beta][s]\in\vb*{V}$。
+
+    如果(A)中的每个向量都能由(B)线性表示，那么称向量组(A)能由向量组(B)~\uwave{线性表示}。
+\end{Definition}
+
+\begin{Definition}[向量组的等价]
+    ~
+
+    设向量组(A)~$\vcg\in\vb*{V}$和向量组(B)~$\vcg[\beta][s]\in\vb*{V}$。
+
+    如果(A)和(B)可以相互线性表示，那么称向量组(A)与向量组(B)~\uwave{等价}。
+\end{Definition}
+
+\begin{Theorem}[向量组的线性表示与矩阵乘法]
+    设$\A,\B,\vC$是满足下式的矩阵，那么$$\vC=\A\B$$
+
+    矩阵$\vC$的行向量组可以由$\B$的行向量组线性表示。
+
+    矩阵$\vC$的列向量组可以由$\A$的列向量组线性表示。
+\end{Theorem}
+\begin{Proof}
+    证明是容易的（式\ref{式:向量组的等价与矩阵乘法1}与式\ref{式:向量组的等价与矩阵乘法2}中的$\A,\B,\vC$的行列数是不同的）。
+
+    如果将矩阵$\vC$视为由行向量$(\vb*{\gamma}_1,\vb*{\gamma}_2,\cdots,\vb*{\gamma}_r)^{T}$构成，那么
+    \begin{Equation}[向量组的等价与矩阵乘法1]
+        \begin{pmatrix}
+            \vb*{\gamma}_1\\
+            \vb*{\gamma}_2\\
+            \vdots\\
+            \vb*{\gamma}_r\\
+        \end{pmatrix}=\vb*{A}\vb*{B}=
+        \begin{pmatrix}
+            a_{11}&a_{12}&\cdots&a_{1s}\\
+            a_{21}&a_{22}&\cdots&a_{2s}\\
+            \vdots&\vdots&\ddots&\vdots\\
+            a_{r1}&a_{r2}&\cdots&a_{rs}
+        \end{pmatrix}
+        \begin{pmatrix}
+            \vb*{\beta}_1\\
+            \vb*{\beta}_2\\
+            \vdots\\
+            \vb*{\beta}_s\\
+        \end{pmatrix}
+    \end{Equation}
+    其中行向量$\vb*{\gamma}_i$是由行向量组$\vcg[\beta][s]$的线性组合，其系数为$a_{i1},a_{i2},\cdots,a_{is}$。
+
+    如果将矩阵$\vC$视为由列向量$(\vb*{\gamma}_1,\vb*{\gamma}_2,\cdots,\vb*{\gamma}_r)$构成，那么
+    \begin{Equation}[向量组的等价与矩阵乘法2]
+        \begin{pmatrix}
+            \vb*{\gamma}_1&
+            \vb*{\gamma}_2&
+            \cdots&
+            \vb*{\gamma}_r\\
+        \end{pmatrix}=\vb*{A}\vb*{B}=
+        \begin{pmatrix}
+            \vb*{\alpha}_1&
+            \vb*{\alpha}_2&
+            \cdots&
+            \vb*{\alpha}_s
+        \end{pmatrix}
+        \begin{pmatrix}
+            b_{11}&b_{12}&\cdots&b_{1r}\\
+            b_{21}&b_{22}&\cdots&b_{2r}\\
+            \vdots&\vdots&\ddots&\vdots\\
+            b_{s1}&b_{s2}&\cdots&b_{sr}
+        \end{pmatrix}
+    \end{Equation}
+    其中列向量$\vb*{\gamma}_i$是由列向量组$\vcg[\alpha][s]$的线性组合，其系数为$b_{1i},b_{2i},\cdots,b_{si}$。
+\end{Proof}\vspace{10pt}
+
+\begin{Corollary}[向量组的等价与初等变换]
+    设$\A,\B$是同型的矩阵。
+
+    如果$\A$可以通过初等行变换转化为$\B$，那么$\A$的行向量组与$\B$的行向量组等价。
+
+    如果$\A$可以通过初等列变换转化为$\B$，那么$\A$的列向量组与$\B$的行向量组等价。
+\end{Corollary}
+\begin{Proof}
+    证明的关键在于初等变换总是可逆的。
+
+    若$\A$可以通过初等行变换转化为$\B$，那么就存在可逆矩阵$\vb*{P}$通过左乘使得
+    \begin{equation*}
+        \A=\vP\B\qquad \B=\vP^{-1}\A
+    \end{equation*}
+    根据\Refx{定理}{向量组的线性表示与矩阵乘法}，这就可以说明矩阵$\A,\B$的行向量组可以相互线性表示，根据\Refx{定义}{向量组的等价}，这就相当于$\A,\B$的行向量组等价。
+
+    若$\A$可以通过初等列变换转化为$\B$，那么就存在可逆矩阵$\vb*{Q}$通过右乘使得
+    \begin{equation*}
+        \A=\B\vQ\qquad \B=\A\vQ^{-1}
+    \end{equation*}
+    根据\Refx{定理}{向量组的线性表示与矩阵乘法}，这就可以说明矩阵$\A,\B$的列向量组可以相互线性表示，根据\Refx{定义}{向量组的等价}，这就相当于$\A,\B$的列向量组等价。
+\end{Proof}
+
+下面我们仍然主要以$\R^n$中的列向量组的情况为例讨论。
+
+\begin{Theorem}[向量组的线性表示与秩]
+    设$\R^n$中的向量组$\vcg$和$\vcg[\beta][s]$。
+
+    如果$\vcg$可以被$\vcg[\beta][s]$线性表示，那么
+    \begin{Equation}[向量组的线性表示与秩]
+        r(\A)\leq r(\B)
+    \end{Equation}
+    其中$\A=(\vcg)$而$\B=(\vcg[\beta][s])$。
+
+    这就是说，向量组在线性表示的过程中，秩会保持不变或减小。
+\end{Theorem}
+\begin{Proof}
+    这里$\vcg$可以被$\vcg[\beta][s]$线性表示，这相当于是$\A$的列向量组可以被$\B$的列向量组线性表示，根据\Refx{定理}{向量组的线性表示与矩阵乘法}，存在$\vb*{K}$使得
+    \begin{equation*}
+        \vb*{A}=\vb*{B}\vb*{K}
+    \end{equation*}
+    根据\Refx{定理}{秩的乘法不等式}
+    \begin{equation*}
+        r(\A)=\cmin{r(\B),r(\vb*{K})}\leq r(\B)
+    \end{equation*}
+    这就证明了\ref{式:向量组的线性表示与秩}中的不等式。
+\end{Proof}\vspace{5pt}
+
+\begin{Corollary}[向量组的等价与秩相等]
+    设$\R^n$中的向量组$\vcg$和$\vcg[\beta][s]$。
+
+    如果$\vcg$与$\vcg[\beta][s]$等价，那么
+    \begin{Equation}[向量组的等价与秩相等]
+        r(\A)=r(\B)
+    \end{Equation}
+    其中$\A=(\vcg)$而$\B=(\vcg[\beta][s])$。
+
+    这就是说，向量组如果是等价的，那么它们的秩一定是相同的。
+\end{Corollary}
+\begin{Proof}
+    根据\Refx{定义}{向量组的等价}，这里$\A,\B$中的列向量组可以相互线性表示。
+
+    由于$\B$的列向量组可以线性表示$\A$的列向量组，因此有$r(\A)\leq r(\B)$。
+
+    由于$\A$的列向量组可以线性表示$\B$的列向量组，因此有$r(\B)\leq r(\A)$。
+
+    为了使这两个不等式同时成立，这里就有$r(\A)=r(\B)$。
+\end{Proof}
+
+\begin{Theorem}[线性无关与向量数目]
+    设$\R^n$中的向量组$\vcg$和$\vcg[\beta][s]$。
+
+    如果$\vcg$线性无关且可以被$\vcg[\beta][s]$线性表示，那么
+    \begin{Equation}[向量组的线性表示与秩]
+        r\leq s
+    \end{Equation}
+    其中$\A=(\vcg)$而$\B=(\vcg[\beta][s])$。
+
+    这就是说，如果一个向量组线性表示的向量组线性无关，那么向量数目会保持不变或减小。
+\end{Theorem}
+\begin{Proof}
+    我们知道，矩阵的秩总是小于等于其行数和列数中较小的那个，因此
+    \begin{equation*}
+        r(\vb*{B})\leq\cmin{n,s}\leq s
+    \end{equation*}
+    根据\Refx{定理}{线性无关的秩判别法}，由于$\A$的列向量组线性无关，因此其必然列满秩
+    \begin{equation*}
+        r(\A)=r
+    \end{equation*}
+    根据\Refx{定理}{向量组的线性表示与秩}，结合上两式
+    \begin{equation*}
+        r=r(\A)\leq r(\B)\leq s
+    \end{equation*}
+    这就证明了式\ref{式:向量组的线性表示与秩}中的不等式。
+\end{Proof}
+
+\begin{Corollary}[线性无关等价向量组]
+    设$\R^n$中的向量组$\vcg$和$\vcg[\beta][s]$。
+
+    如果$\vcg$和$\vcg[\beta][s]$等价且两者均是线性无关的，那么
+    \begin{Equation}[向量组的线性表示与秩]
+        r=s
+    \end{Equation}
+    其中$\A=(\vcg)$而$\B=(\vcg[\beta][s])$。
+
+    这就是说，如果两个线性无关的向量组等价，那么它们的向量数目必然是相同的。
+\end{Corollary}
+
+在\Refx{定理}{线性无关与向量数目}中，或许会有这样的困惑，虽然说由于$\A$的列向量组线性无关，故$\A$应列满秩，即$r(\A)=r$，但是，我们又知道，矩阵的秩总是小于等于行数和列数较小的那个，$\A$的列数是向量个数$r$，$\A$的行数即为$\R^n$的维度$n$，那么现在的我们问题就是，假如现在向量空间$\R^n$的维度$n<r$，那么是否就应改有$r(\A)=n$成立？
+
+这个问题的答案是否定的，这个疑问源于对\Refx{定义}{列满秩矩阵}的理解不够透彻，首先应肯定\Refx{定理}{线性无关的秩判别法}中有关线性无关向量组构成的矩阵应列满秩的结论是正确的，但列满秩具有一个重要前提，即矩阵的列数必须小于等于行数，对应到这里的列向量组，这就是说，如果向量个数$r$大于等于维度$n$，那么该向量组首先就不可能线性无关。
+\begin{Corollary}[线性无关的必要条件]
+    设$\R^n$中的向量组$\vcg$。
+
+    向量组$\vcg$线性无关的必要条件是，向量的数目$r$小于向量的维度$n$，即
+    \begin{Equation}
+        r\leq n
+    \end{Equation}
+
+    换言之，在$\R^{n}$中具有超过$n+1$个向量的向量组必然是线性相关的。
+\end{Corollary}

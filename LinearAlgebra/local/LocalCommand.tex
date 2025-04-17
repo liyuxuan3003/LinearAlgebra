@@ -81,3 +81,18 @@
 {
     \prod_{#1}^{#2}#3
 }
+
+\NewDocumentCommand{\ncg}{G{}O{k}O{r}}
+{
+    #1{#2}_1,#1{#2}_2,\cdots,#1{#2}_{#3}
+}
+\NewDocumentCommand{\vcg}{gO{\alpha}O{r}D<>{,}}
+{
+    \IfNoValueTF{#1}
+    {
+        \vb*{#2}_1#4\vb*{#2}_2#4\cdots #4\vb*{#2}_{#3}
+    }
+    {
+        #1_1\vb*{#2}_1#4#1_2\vb*{#2}_2#4\cdots #4#1_{#3}\vb*{#2}_{#3}
+    }
+}

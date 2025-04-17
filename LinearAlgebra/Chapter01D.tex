@@ -869,7 +869,7 @@ x=x+k*y;                /* 消法变换 */
     \end{equation*}
     在第$r_2,r_3,r_4$上减去$r_1$行，再取负，使得主对角元上均为$1$，其余为$0$
     \begin{equation*}
-        \xlongrightarrow[-r_2,~-r_3,~r_4]{r_2-r_1,~r_3-r_1,~r_4-r_1}
+        \xlongrightarrow[-r_2,~-r_3,~-r_4]{r_2-r_1,~r_3-r_1,~r_4-r_1}
         \left(
         \begin{array}{cccc|cccc}
             1&1&1&1&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
@@ -884,7 +884,7 @@ x=x+k*y;                /* 消法变换 */
         \xlongrightarrow{r_1-r_2,~r_1-r_3,~r_1-r_4}
         \left(
         \begin{array}{cccc|cccc}
-            1&1&1&1&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
+            1&0&0&0&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
             0&1&0&0&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}\\
             0&0&1&0&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}&\hphantom{-}\frac{1}{3}\\
             0&0&0&1&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&\hphantom{-}\frac{1}{3}&-\frac{2}{3}\\
