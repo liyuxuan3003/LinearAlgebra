@@ -301,11 +301,11 @@
     \begin{equation*}
         \begin{vNiceMatrix}
             b       &a\vphantom{b}&0      &\cdots &0      &0      \\
-            c\vphantom{b}       &b      &a      &       &       &~      \\
+            c\vphantom{b}       &b      &a      &       &       &\hphantom{6}\vphantom{6}      \\
             0       &c      &b      &\ddots &       &       \\
             \vdots  &       &\ddots &\ddots &a      &       \\
             0       &       &       &c      &b      &a      \\
-            0       &~      &       &       &c      &b      \\
+            0       &\hphantom{6}\vphantom{6}            &       &       &c      &b      \\
             \CodeAfter
             \tikz \node [BHighlight = (1-1) (6-1)] {} ;
             \tikz \node [BHighlight = (2-1) (2-6)] {} ;

@@ -326,7 +326,7 @@
             &\vdots&&&&&&\ddots\\
             k&a_{k1}&&&&&&&a_{kk}\\
             &\vdots&&&&&&&&\ddots\\
-            &a_{n1}&~&~&~&~&\hphantom{a_{ij}}&~&~&~&a_{nn}\\
+            &a_{n1}&~&~&~&~&\hphantom{a_{ij}}&~&\hphantom{a_{ij}}&~&a_{nn}\\
             \CodeAfter
             \tikz \node [below left=5pt,blue] at (10-1) {$[\varepsilon=0]$};
             \tikz \node [below=5pt,blue] at (10-6) {$(j-\varepsilon)$};
@@ -384,14 +384,14 @@
             &&&&&&j&&k\\
             1&a_{11}&a_{12}&\cdots&a_{1i}&\cdots&a_{1j}&\cdots&a_{1k}&\cdots&a_{1n}&\textcolor{blue}{(1)}\\
             2&a_{21}&a_{22}&&&&&\textcolor{blue}{\leftarrow}&\vdots&\textcolor{blue}{\rightarrow}&\vdots&\\
-            \vdots&\vdots&&\ddots&~&~&\vdots&~&~&&\vdots\\
+            \vdots&\vdots&&\ddots&~&~&\vdots&~&\hphantom{a_{ij}}\vphantom{a_{ij}}&&\vdots\\
             i&a_{i1}&\cdots&\cdots&a_{ii}&\cdots&a_{ij}&\hphantom{a_{ij}}\vphantom{a_{ij}}&\hphantom{a_{ij}}\vphantom{a_{ij}}&\hphantom{a_{ij}}\vphantom{a_{ij}}&a_{in}\\
             &\vdots&&&&\ddots&\vdots&~&\hphantom{a_{ij}}\\
             &a_{j1}&&&&&a_{jj}\\
             &\vdots&&&&&&\ddots\\
             k&a_{k1}&&&&&&&a_{kk}\\
             &\vdots&&&&&&&&\ddots\\
-            &a_{n1}&~&~&~&~&\hphantom{a_{ij}}&~&~&~&a_{nn}\\
+            &a_{n1}&~&~&~&~&\hphantom{a_{ij}}&~&\hphantom{a_{ij}}&~&a_{nn}\\
             \CodeAfter
             \tikz \node [below left=5pt,blue] at (10-1) {$[\varepsilon=1]$};
             \tikz \node [below=5pt,blue] at (10-8) {$(k+\varepsilon-1)$};

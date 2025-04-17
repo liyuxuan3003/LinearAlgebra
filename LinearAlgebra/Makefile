@@ -16,8 +16,21 @@ TEXS:=\
 	lib/ExtensionMathSymb.tex\
 	lib/ExtensionMathEnv.tex\
 	local/LocalPackage.tex \
-	local/LocalCommand.tex	${PROJECT}.tex \
-	Chapter01.tex
+	local/LocalCommand.tex \
+	${PROJECT}.tex \
+	Chapter01.tex \
+	Chapter01A.tex \
+	Chapter01B.tex \
+	Chapter01C.tex \
+	Chapter01D.tex \
+	Chapter01E.tex \
+	Chapter02.tex \
+	Chapter02A.tex \
+	Chapter02B.tex \
+	Chapter02C.tex \
+	Chapter02D.tex \
+	Chapter03.tex \
+	Chapter03A.tex
 
 default: ${BUILD_DIR} ${OUTPUT}
 	@echo Makefile: Done!
